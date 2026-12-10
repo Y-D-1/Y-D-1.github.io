@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN" class="modern-html" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" id="themeColorMeta">
+  <meta name="description" content="鱼栋一的个人主页。华东师范大学数学与应用数学专业在读，分享课程笔记与 LaTeX 模板。">
+  <title>鱼栋一 · 个人主页</title>
+  <script src="/assets/theme.js"></script>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="icon" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png">
+  <link rel="manifest" href="/images/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Orbitron:wght@500;600;700&amp;display=swap">
+  <style>.social-icon::before { content: attr(data-fallback); font-style: normal; }</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <noscript><style>.section { opacity: 1; transform: none; }</style></noscript>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body class="modern-site is-home">
+  <div class="site-cursor" aria-hidden="true">
+    <span class="site-cursor-ring"></span>
+    <span class="site-cursor-dot"></span>
+  </div>
+  <div id="particles-js" aria-hidden="true"></div>
+  <div class="glow-orb orb-1" aria-hidden="true"></div>
+  <div class="glow-orb orb-2" aria-hidden="true"></div>
+
+  <div id="app">
+    <nav class="navbar" aria-label="主导航">
+      <a class="nav-brand" href="/">鱼栋一</a>
+      <div class="nav-links" id="navLinks">
+        <a href="/#about">关于</a>
+        <a href="/notes/">笔记</a>
+        <a href="/#contact">联系</a>
+      </div>
+      <div class="navbar__tools">
+        <button class="theme-toggle" type="button" aria-label="切换日间/夜间模式" title="切换日间/夜间模式">◐</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="导航菜单">☰</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-content">
+        <div class="avatar-container">
+          <div class="avatar-ring" aria-hidden="true"></div>
+          <img class="avatar" src="/images/image.jpg" alt="鱼栋一的头像" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="avatar-fallback" aria-hidden="true">鱼</div>
+        </div>
+        <div class="glitch-wrap">
+          <h1 class="glitch-name" data-text="鱼栋一">鱼栋一</h1>
+        </div>
+        <p class="title">
+          <span id="typedText" data-texts="我思故我在||怀疑一切||大道至简">我思故我在</span><span class="cursor" aria-hidden="true">|</span>
+        </p>
+        <p class="subtitle">华东师范大学 · 数学与应用数学</p>
+        <p class="bio">23 级在读本科生。爱好数学、合唱、吉他与睡觉。这个站点主要用来存放课程笔记。</p>
+        <div class="social-links">
+          <a class="social-link" href="https://github.com/Y-D-1" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <i class="social-icon ri-github-fill" aria-hidden="true" data-fallback="GH"></i>
+          </a>
+          <a class="social-link" href="https://www.zhihu.com/people/xuan-xiao-yu-dong-yi" target="_blank" rel="noopener noreferrer" title="知乎" aria-label="知乎">
+            <i class="social-icon ri-zhihu-fill" aria-hidden="true" data-fallback="知"></i>
+          </a>
+          <a class="social-link" href="https://xhslink.com/m/1XftYIhDQDS" target="_blank" rel="noopener noreferrer" title="小红书" aria-label="小红书">
+            <i class="social-icon ri-heart-line" aria-hidden="true" data-fallback="♡"></i>
+          </a>
+          <a class="social-link" href="mailto:jp20103117@163.com" title="Email" aria-label="Email">
+            <i class="social-icon ri-mail-fill" aria-hidden="true" data-fallback="✉"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="about" class="section" aria-labelledby="about-title">
+        <div class="section-header">
+          <i class="ri-user-star-line" aria-hidden="true"></i>
+          <h2 id="about-title">关于我</h2>
+          <span class="section-line"></span>
+        </div>
+        <div class="about-intro"><p>主页东西很少，随缘施工ing</p></div>
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-icon"><i class="ri-book-2-line" aria-hidden="true"></i></div>
+            <h3>课程笔记</h3>
+            <p>涵盖数学分析、泛函分析、复分析等本科核心课程，持续更新中。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"><i class="ri-pencil-ruler-2-line" aria-hidden="true"></i></div>
+            <h3>LaTeX 排版</h3>
+            <p>笔记采用 LaTeX 编写，开源模板可在 GitHub 获取。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"><i class="ri-music-2-line" aria-hidden="true"></i></div>
+            <h3>合唱 &amp; 吉他</h3>
+            <p>课余喜欢参加合唱排练，也会弹一点吉他。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"><i class="ri-building-line" aria-hidden="true"></i></div>
+            <h3>ECNU 数学</h3>
+            <p>23级非师范，上海土著。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"><i class="ri-wechat-line" aria-hidden="true"></i></div>
+            <h3>联系交流</h3>
+            <p>微信号：rszx_zkhud</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"><i class="ri-github-line" aria-hidden="true"></i></div>
+            <h3>开源分享</h3>
+            <p>笔记模板与部分代码托管在 GitHub，欢迎交流与指正。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="stats" class="section section-stats" aria-label="站点数据">
+        <div class="stats-grid">
+          <div class="stat-item"><div class="stat-number">7</div><div class="stat-label">门课程笔记</div></div>
+          <div class="stat-item"><div class="stat-number">2023</div><div class="stat-label">入学年份</div></div>
+          <div class="stat-item"><div class="stat-number">ECNU</div><div class="stat-label">就读院校</div></div>
+          <div class="stat-item"><div class="stat-number" id="busuanzi_value_site_uv">—</div><div class="stat-label">访客数</div></div>
+        </div>
+      </section>
+
+      <section class="section section-poetry" aria-label="今日诗句">
+        <div class="poetry-box">
+          <i class="ri-quill-pen-line" aria-hidden="true"></i>
+          <p id="poetry">书山有路勤为径，学海无涯苦作舟。</p>
+        </div>
+      </section>
+
+      <section id="links" class="section" aria-labelledby="links-title">
+        <div class="section-header">
+          <i class="ri-link" aria-hidden="true"></i>
+          <h2 id="links-title">资源链接</h2>
+          <span class="section-line"></span>
+        </div>
+        <div class="links-grid">
+          <a class="link-card" href="/notes/">
+            <i class="ri-book-open-line" aria-hidden="true"></i>
+            <span>课程笔记</span><p>浏览全部笔记</p>
+          </a>
+          <a class="link-card" href="https://github.com/Y-D-1/template" target="_blank" rel="noopener noreferrer">
+            <i class="ri-file-code-line" aria-hidden="true"></i>
+            <span>笔记模板</span><p>LaTeX 模板</p>
+          </a>
+          <a class="link-card" href="https://github.com/Y-D-1" target="_blank" rel="noopener noreferrer">
+            <i class="ri-github-fill" aria-hidden="true"></i>
+            <span>GitHub</span><p>开源仓库</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <div class="footer-content">
+        <div class="footer-info">
+          <h3>鱼栋一</h3>
+          <p>存放笔记，分享数学</p>
+        </div>
+        <div class="footer-contact">
+          <h4>Connect</h4>
+          <div class="contact-items">
+            <a href="https://github.com/Y-D-1" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill" aria-hidden="true"></i> GitHub</a>
+            <a href="https://www.zhihu.com/people/xuan-xiao-yu-dong-yi" target="_blank" rel="noopener noreferrer"><i class="ri-zhihu-fill" aria-hidden="true"></i> 知乎</a>
+            <a href="https://xhslink.com/m/1XftYIhDQDS" target="_blank" rel="noopener noreferrer"><i class="ri-heart-line" aria-hidden="true"></i> 小红书</a>
+            <a href="mailto:jp20103117@163.com"><i class="ri-mail-fill" aria-hidden="true"></i> Email</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-main">© 2026 鱼栋一</p>
+        <p class="copyright-sub"><a href="https://github.com/Y-D-1/Y-D-1.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+        <p class="design-credits">界面设计参考
+          <a href="https://github.com/wexuo/home" target="_blank" rel="noopener noreferrer">wexuo/home</a>
+          与 <a href="https://github.com/JieYueGo/me" target="_blank" rel="noopener noreferrer">JieYueGo/me</a>（MIT）。
+        </p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

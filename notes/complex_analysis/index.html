@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN" class="modern-html" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" id="themeColorMeta">
+  <meta name="description" content="ECNU · 复分析(H)课程笔记，可在线预览或下载 PDF。">
+  <title>复分析(H) · 鱼栋一</title>
+  <script src="/assets/theme.js"></script>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="icon" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png">
+  <link rel="manifest" href="/images/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Orbitron:wght@500;600;700&amp;display=swap">
+  <style>.social-icon::before { content: attr(data-fallback); font-style: normal; }</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/notes.css">
+  <noscript><style>.section { opacity: 1; transform: none; }</style></noscript>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body class="modern-site">
+  <div class="site-cursor" aria-hidden="true">
+    <span class="site-cursor-ring"></span>
+    <span class="site-cursor-dot"></span>
+  </div>
+  <div id="particles-js" aria-hidden="true"></div>
+  <div class="glow-orb orb-1" aria-hidden="true"></div>
+  <div class="glow-orb orb-2" aria-hidden="true"></div>
+
+  <div id="app">
+    <nav class="navbar" aria-label="主导航">
+      <a class="nav-brand" href="/">鱼栋一</a>
+      <div class="nav-links" id="navLinks">
+        <a href="/#about">关于</a>
+        <a href="/notes/" aria-current="page">笔记</a>
+        <a href="/#contact">联系</a>
+      </div>
+      <div class="navbar__tools">
+        <button class="theme-toggle" type="button" aria-label="切换日间/夜间模式" title="切换日间/夜间模式">◐</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="导航菜单">☰</button>
+      </div>
+    </nav>
+
+  <main class="main-content page-shell notes-shell" id="main">
+    <header class="page-header">
+      <nav class="notes-trail" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/notes/">课程笔记</a></nav>
+      <h1 class="page-title">复分析(H)</h1>
+      <div class="page-meta"><span>ECNU</span><time datetime="2026-01-13">2026-01-13</time><span>Undergraduate course</span></div>
+    </header>
+    <section class="note-pdf-viewer" aria-label="复分析(H) PDF 预览">
+      <div class="note-pdf-viewer__toolbar">
+        <h2>PDF 预览</h2>
+        <div class="note-pdf-viewer__actions">
+          <a class="note-pdf-viewer__btn" href="/files/Complex-Analysis.pdf" target="_blank" rel="noopener noreferrer">全屏预览</a>
+          <a class="note-pdf-viewer__btn" href="/files/Complex-Analysis.pdf" download>下载 PDF</a>
+        </div>
+      </div>
+      <iframe src="/files/Complex-Analysis.pdf#view=FitH&amp;toolbar=0&amp;navpanes=0" title="复分析(H) PDF 笔记" loading="lazy" allowfullscreen></iframe>
+    </section>
+  </main>
+    <footer id="contact" class="footer">
+      <div class="footer-content">
+        <div class="footer-info">
+          <h3>鱼栋一</h3>
+          <p>存放笔记，分享数学</p>
+        </div>
+        <div class="footer-contact">
+          <h4>Connect</h4>
+          <div class="contact-items">
+            <a href="https://github.com/Y-D-1" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill" aria-hidden="true"></i> GitHub</a>
+            <a href="https://www.zhihu.com/people/xuan-xiao-yu-dong-yi" target="_blank" rel="noopener noreferrer"><i class="ri-zhihu-fill" aria-hidden="true"></i> 知乎</a>
+            <a href="https://xhslink.com/m/1XftYIhDQDS" target="_blank" rel="noopener noreferrer"><i class="ri-heart-line" aria-hidden="true"></i> 小红书</a>
+            <a href="mailto:jp20103117@163.com"><i class="ri-mail-fill" aria-hidden="true"></i> Email</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-main">© 2026 鱼栋一</p>
+        <p class="copyright-sub"><a href="https://github.com/Y-D-1/Y-D-1.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+        <p class="design-credits">界面设计参考
+          <a href="https://github.com/wexuo/home" target="_blank" rel="noopener noreferrer">wexuo/home</a>
+          与 <a href="https://github.com/JieYueGo/me" target="_blank" rel="noopener noreferrer">JieYueGo/me</a>（MIT）。
+        </p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

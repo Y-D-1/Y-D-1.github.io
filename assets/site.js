@@ -2,7 +2,6 @@
   "use strict";
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia("(pointer: fine)").matches;
 
   function initNav() {
     var toggle = document.querySelector(".nav-toggle");
@@ -49,26 +48,19 @@
   }
 
   function initCustomCursor() {
-    if (reducedMotion || !finePointer) return;
-
+    var cursorPreference = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
     var cursor = document.querySelector(".site-cursor");
     var dot = document.querySelector(".site-cursor-dot");
     if (!cursor || !dot) return;
 
-    document.body.classList.add("has-custom-cursor");
-
-    var mouseX = window.innerWidth / 2;
-    var mouseY = window.innerHeight / 2;
+    var frame = null;
+    var mouseX = 0;
+    var mouseY = 0;
     var ringX = mouseX;
     var ringY = mouseY;
     var dotOffsetX = 0;
     var dotOffsetY = 0;
     var maxDrift = 5;
-
-    document.addEventListener("mousemove", function (e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
 
     function clampDotOffset(dx, dy) {
       var dist = Math.sqrt(dx * dx + dy * dy);
@@ -110,34 +102,40 @@
       dotOffsetY = offset.y;
 
       applyCursorPosition();
-      requestAnimationFrame(animateCursor);
+      frame = requestAnimationFrame(animateCursor);
     }
 
-    snapCursorToMouse();
-    animateCursor();
-
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener("resize", snapCursorToMouse);
-      window.visualViewport.addEventListener("scroll", snapCursorToMouse);
+    function hideCursor() {
+      if (frame === null) return;
+      cancelAnimationFrame(frame);
+      frame = null;
+      document.body.classList.remove("has-custom-cursor", "is-cursor-active");
     }
-    window.addEventListener("resize", snapCursorToMouse);
 
-    document.querySelectorAll("a, button, .link-card, .note-card, .social-link").forEach(function (el) {
-      el.addEventListener("mouseenter", function () {
-        document.body.classList.add("is-cursor-active");
-      });
-      el.addEventListener("mouseleave", function () {
-        document.body.classList.remove("is-cursor-active");
-      });
-    });
+    function trackPointer(event) {
+      if (!cursorPreference.matches || event.pointerType !== "mouse" ||
+          event.target.closest("input, textarea, select, [contenteditable]:not([contenteditable=false]), iframe")) {
+        hideCursor();
+        return;
+      }
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      document.body.classList.toggle("is-cursor-active", Boolean(event.target.closest("a[href], button:enabled")));
+      if (frame === null) {
+        snapCursorToMouse();
+        document.body.classList.add("has-custom-cursor");
+        frame = requestAnimationFrame(animateCursor);
+      }
+    }
 
-    document.addEventListener("mouseleave", function () {
-      cursor.style.opacity = "0";
+    document.addEventListener("pointerover", trackPointer);
+    document.addEventListener("pointermove", trackPointer);
+    document.addEventListener("pointerout", function (event) {
+      if (!event.relatedTarget) hideCursor();
     });
-
-    document.addEventListener("mouseenter", function () {
-      cursor.style.opacity = "1";
-    });
+    window.addEventListener("blur", hideCursor);
+    document.addEventListener("visibilitychange", hideCursor);
+    cursorPreference.addEventListener("change", hideCursor);
   }
 
   function initTypeWriter() {
@@ -217,8 +215,8 @@
         if (!particle.__vanishing) continue;
 
         stillVanishing = true;
-        particle.opacity.value = Math.max(0, particle.opacity.value - 0.045);
-        if (particle.opacity.value <= 0.02) {
+        particle.opacity = Math.max(0, particle.opacity - 0.045);
+        if (particle.opacity <= 0.02) {
           particles.splice(i, 1);
         }
       }
@@ -353,7 +351,7 @@
     for (var i = 0; i < pJS.particles.array.length; i += 1) {
       if (pJS.particles.array[i].__vanishing) continue;
       pJS.particles.array[i].color.rgb = hexToRgb(colors[i % colors.length]);
-      pJS.particles.array[i].opacity.value = config.particles.opacity.value;
+      pJS.particles.array[i].opacity = config.particles.opacity.value;
     }
 
     trimParticlesToMax(pJS, getParticleMax(theme));
@@ -395,33 +393,6 @@
     sections.forEach(function (section) {
       observer.observe(section);
     });
-  }
-
-  function loadPoetry() {
-    var el = document.getElementById("poetry");
-    if (!el) return;
-
-    var script = document.createElement("script");
-    script.src = "https://sdk.jinrishici.com/v2/browser/jinrishici.js";
-    script.onload = function () {
-      if (window.jinrishici) {
-        window.jinrishici.load(function (result) {
-          el.textContent = result.data.content;
-        });
-      }
-    };
-    script.onerror = function () {
-      el.textContent = "书山有路勤为径，学海无涯苦作舟。";
-    };
-    document.body.appendChild(script);
-  }
-
-  function loadBusuanzi() {
-    if (!document.getElementById("busuanzi_value_site_uv")) return;
-    var script = document.createElement("script");
-    script.src = "//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js";
-    script.async = true;
-    document.body.appendChild(script);
   }
 
   function initTheme() {
@@ -497,7 +468,5 @@
     initTypeWriter();
     initParticles();
     initScrollReveal();
-    loadPoetry();
-    loadBusuanzi();
   });
 })();

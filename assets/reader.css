@@ -47,12 +47,13 @@
 .note-reading img[src$=".svg"] { background: transparent; }
 .note-reading figure { margin: 1.3rem 0; text-align: center; break-inside: avoid; }
 .note-reading figure > img { margin: .25rem 0; }
-.note-reading figure > img[src$=".svg"] { width: min(22rem, 100%); }
+.note-reading figure > img[src$=".svg"] { width: min(var(--diagram-width, 22rem), 100%); }
 .note-reading figure > img[src*="/schwarz-lantern-"] { width: min(34rem, 100%); }
 .note-reading figure > img[src*="/koch"] { width: min(9rem, 100%); }
 .note-reading figcaption { margin-top: .4rem; color: var(--text-secondary); font-size: .9rem; }
 @media screen {
   [data-theme="dark"] .note-reading img[src$=".svg"] { filter: invert(1); }
+  [data-theme="dark"] .note-reading img.diagram-color-key { filter: invert(1) hue-rotate(180deg); }
 }
 .note-reading table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1rem 0; }
 .note-reading th,.note-reading td { border-bottom: 1px solid var(--border); padding: .25rem .55rem; }

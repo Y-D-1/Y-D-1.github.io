@@ -7,7 +7,7 @@
   try { key = decodeURIComponent(key); } catch {}
   const changed = {};
   const url = Object.hasOwn(changed, key) ? changed[key]
-    : ["week-13","ex:8.49"].includes(key) ? "/notes/analysis-on-manifold-exercises/" + location.hash : "/notes/analysis-on-manifold-exercises/#chapter-11";
+    : ["week-13","ex:8.49","proof-11-1"].includes(key) ? "/notes/analysis-on-manifold-exercises/" + location.hash : "/notes/analysis-on-manifold-exercises/#chapter-11";
   const next = new URL(url, location.href);
   next.search = location.search;
   location.replace(next.href);

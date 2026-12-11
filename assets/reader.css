@@ -44,6 +44,13 @@
 .note-reading ol,.note-reading ul { padding-inline-start: 1.55rem; }
 .note-reading ol ol,.note-reading ul ul { margin-block: .3rem; }
 .note-reading img { display: inline-block; height: auto; max-width: 100%; vertical-align: middle; background: white; }
+.note-reading figure { margin: 1.3rem 0; text-align: center; break-inside: avoid; }
+.note-reading figure > img { margin: .25rem 0; }
+.note-reading figure > img[src$=".svg"] { width: min(22rem, 100%); background: transparent; }
+.note-reading figcaption { margin-top: .4rem; color: var(--text-secondary); font-size: .9rem; }
+@media screen {
+  [data-theme="dark"] .note-reading figure > img[src$=".svg"] { filter: invert(1); }
+}
 .note-reading table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1rem 0; }
 .note-reading th,.note-reading td { border-bottom: 1px solid var(--border); padding: .25rem .55rem; }
 .note-reading .math.display { display: block; max-width: 100%; overflow-x: auto; padding: .5em 0; margin: .25em 0; }

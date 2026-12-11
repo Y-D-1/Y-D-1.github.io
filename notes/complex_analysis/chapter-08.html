@@ -7,7 +7,7 @@
   try { key = decodeURIComponent(key); } catch {}
   const changed = {};
   const url = Object.hasOwn(changed, key) ? changed[key]
-    : ["解析延拓","解析延拓的定义","def:8.1.1","nt:8.1","eg:8.1","def:8.1.2","prop:8.1.1","eg:8.2","解析延拓的幂级数方法","mjx-eqn:$*$","eg:8.3","eg:8.4","对称原理","th:8.3.1","proof-8-1","eg:8.5","proof-8-2","def:8.3.1","th:8.3.2","proof-8-3","th:8.3.3","lem:8.3.1","proof-8-4","lem:8.3.2","proof-8-5","proof-8-6"].includes(key) ? "/notes/complex_analysis/" + location.hash : "/notes/complex_analysis/#chapter-08";
+    : ["解析延拓","解析延拓的定义","def:8.1.1","nt:8.1","eg:8.1","def:8.1.2","prop:8.1.1","fig:ch8-disk-chain","eg:8.2","解析延拓的幂级数方法","mjx-eqn:$*$","eg:8.3","eg:8.4","对称原理","th:8.3.1","fig:ch8-reflection","proof-8-1","eg:8.5","proof-8-2","def:8.3.1","fig:ch8-path-elements","th:8.3.2","proof-8-3","th:8.3.3","lem:8.3.1","proof-8-4","lem:8.3.2","proof-8-5","proof-8-6"].includes(key) ? "/notes/complex_analysis/" + location.hash : "/notes/complex_analysis/#chapter-08";
   const next = new URL(url, location.href);
   next.search = location.search;
   location.replace(next.href);

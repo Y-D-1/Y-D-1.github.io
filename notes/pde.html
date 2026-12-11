@@ -7,7 +7,7 @@
   try { key = decodeURIComponent(key); } catch {}
   const changed = {};
   const url = Object.hasOwn(changed, key) ? changed[key]
-    : ["回顾和准备","def:0.1.1","prop:0.1.1","th:0.1.1","def:0.1.2","def:0.1.3","eg:0.1","def:0.1.4","eg:0.2","def:0.1.5","def:0.1.6","nt:0.1","th:0.1.2","eg:0.3","proof-1-1","eg:0.4","def:0.1.7","prop:0.1.2","th:0.1.3"].includes(key) ? "/notes/pde/" + location.hash : "/notes/pde/";
+    : key ? "/notes/pde/" + location.hash : "/notes/pde/";
   const next = new URL(url, location.href);
   next.search = location.search;
   location.replace(next.href);

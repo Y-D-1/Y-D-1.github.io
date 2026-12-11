@@ -7,7 +7,7 @@
   try { key = decodeURIComponent(key); } catch {}
   const changed = {};
   const url = Object.hasOwn(changed, key) ? changed[key]
-    : ["基础知识","复数的代数性质","def:1.1.1","def:1.1.2","nt:1.1","复数的几何表示","def:1.2.1","nt:1.2","def:1.2.2","nt:1.3","def:1.2.3","nt:1.4","eg:1.1","nt:1.5","def:1.2.4","eg:1.2","eg:1.3","nt:1.6","eg:1.4","eg:1.5","复平面上的点集拓扑","eg:1.6","def:1.3.1","复变函数的基本概念","def:1.4.1","nt:1.7","eg:1.7","eg:1.8","eg:1.9","def:1.4.2","nt:1.8","th:1.4.1","proof-1-1","def:1.4.3","eg:1.10","th:1.4.2","nt:1.9","无穷远点的概念","def:1.5.1"].includes(key) ? "/notes/complex_analysis/" + location.hash : "/notes/complex_analysis/";
+    : key ? "/notes/complex_analysis/" + location.hash : "/notes/complex_analysis/";
   const next = new URL(url, location.href);
   next.search = location.search;
   location.replace(next.href);

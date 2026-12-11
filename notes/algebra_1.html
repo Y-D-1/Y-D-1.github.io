@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>代数学I(H)（仅半学期）</title><link rel="canonical" href="/notes/algebra_1/">
+<title>代数学I(H)（部分）</title><link rel="canonical" href="/notes/algebra_1/">
 <script>
 (() => {
   let key = location.hash.slice(1);
   try { key = decodeURIComponent(key); } catch {}
   const changed = {};
   const url = Object.hasOwn(changed, key) ? changed[key]
-    : ["预备知识","集合论公理","ax:1.1.1","def:1.1.1","ax:1.1.2","ax:1.1.3","def:1.1.2","ax:1.1.4","ax:1.1.5","th:1.1.1","def:1.1.3","ax:1.1.6","ax:1.1.7","cor:1.1.1","proof-1-1","ax:1.1.8","def:1.1.4","def:1.1.5","def:1.1.6","ax:1.1.9","def:1.1.7","def:1.1.8","选择公理良序公理与zorn引理","def:1.2.1","lem:1.2.1","ax:1.2.1","th:1.2.1","proof-1-2","th:1.2.2","proof-1-3"].includes(key) ? "/notes/algebra_1/" + location.hash : "/notes/algebra_1/";
+    : key ? "/notes/algebra_1/" + location.hash : "/notes/algebra_1/";
   const next = new URL(url, location.href);
   next.search = location.search;
   location.replace(next.href);
 })();
-</script></head><body><main><p><a href="/notes/algebra_1/">阅读代数学I(H)（仅半学期）</a></p></main></body></html>
+</script></head><body><main><p><a href="/notes/algebra_1/">阅读代数学I(H)（部分）</a></p></main></body></html>

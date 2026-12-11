@@ -4,7 +4,8 @@
   if (!article) return;
   const nearby = new Set();
   let library;
-  let queue = Promise.resolve();
+  const dirty = new Set();
+  const inlineFormulas = new WeakMap();
   let frame = 0;
 
   const units = article.matches(".course-book") ? ".course-chapter > *"
@@ -41,22 +42,42 @@
     if (performance.getEntriesByType("navigation")[0]?.type !== "back_forward") trackAnchor();
   }
 
-  function schedule() {
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const updates = [];
-      for (const container of nearby) {
-        for (const span of container.querySelectorAll("span.math.inline")) {
-          const formula = span.querySelector(":scope > mjx-container, :scope > math");
-          const parent = span.closest("p, li, dd, td, th, .note-reading");
-          if (!formula || !parent?.clientWidth) continue;
-          const wide = formula.getBoundingClientRect().width > parent.clientWidth + 1;
-          if (span.classList.contains("wide-formula") !== wide) updates.push([span, wide]);
-        }
+  function measureSoon(container) {
+    dirty.add(container);
+    if (!frame) frame = requestAnimationFrame(measure);
+  }
+
+  function measure() {
+    frame = 0;
+    const updates = [];
+    const widths = new Map();
+    for (const block of dirty) {
+      if (!nearby.has(block)) continue;
+      let formulas = inlineFormulas.get(block);
+      if (!formulas) {
+        formulas = Array.from(block.querySelectorAll("span.math.inline"), span => ({
+          span,
+          parent: span.closest("p, li, dd, td, th, .note-reading")
+        }));
+        inlineFormulas.set(block, formulas);
       }
-      for (const [span, wide] of updates) span.classList.toggle("wide-formula", wide);
-    });
+      for (const {span, parent} of formulas) {
+        // MathJax replaces the math child. The surrounding inline span is stable.
+        const formula = span.firstElementChild;
+        if (!parent || !formula?.matches("math, mjx-container")) continue;
+        if (!widths.has(parent)) widths.set(parent, parent.clientWidth);
+        const available = widths.get(parent);
+        if (!available) continue;
+        const wide = formula.getBoundingClientRect().width > available + 1;
+        if (span.classList.contains("wide-formula") !== wide) updates.push([span, wide]);
+      }
+    }
+    dirty.clear();
+    for (const [span, wide] of updates) span.classList.toggle("wide-formula", wide);
+  }
+
+  function remeasureNearby() {
+    for (const block of nearby) measureSoon(block);
   }
 
   function load() {
@@ -77,40 +98,63 @@
     return library;
   }
 
-  const scheduled = new WeakSet();
-  function typeset(container) {
-    if (scheduled.has(container) || !container.querySelector(".math > math")) return;
-    scheduled.add(container);
-    queue = queue.then(async () => {
+  const pending = new Set();
+  const rendered = new WeakSet();
+  let running = false;
+
+  async function renderPending() {
+    if (running || !pending.size) return;
+    running = true;
+    let batch = [];
+    try {
       await load();
-      if (!nearby.has(container)) return;
-      await window.MathJax.typesetPromise([container]);
-      schedule();
+      // Select after startup so a fragment jump or a scroll can cancel old work.
+      batch = Array.from(pending).slice(0, 8);
+      for (const block of batch) pending.delete(block);
+      if (!batch.length) return;
+      await window.MathJax.typesetPromise(batch);
+      for (const block of batch) rendered.add(block);
       await document.fonts.ready;
-      schedule();
-      container.dispatchEvent(new Event("notes:typeset"));
-    }).catch(schedule).finally(() => scheduled.delete(container));
+      for (const block of batch) {
+        if (nearby.has(block)) measureSoon(block);
+        block.dispatchEvent(new Event("notes:typeset"));
+      }
+    } catch {
+      // The native MathML remains readable if the optional renderer fails to load.
+      if (!batch.length) pending.clear();
+      for (const block of batch) if (nearby.has(block)) measureSoon(block);
+    } finally {
+      running = false;
+      if (pending.size) requestAnimationFrame(renderPending);
+    }
   }
 
-  window.addEventListener("resize", schedule, {passive: true});
+  function enter(block) {
+    nearby.add(block);
+    measureSoon(block);
+    if (!rendered.has(block) && block.querySelector(".math > math")) pending.add(block);
+  }
+
+  window.addEventListener("resize", remeasureNearby, {passive: true});
+  document.fonts?.addEventListener("loadingdone", remeasureNearby);
   if (units && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       for (const {target, isIntersecting} of entries) {
         if (isIntersecting) {
-          nearby.add(target);
-          typeset(target);
+          enter(target);
         } else {
           nearby.delete(target);
+          pending.delete(target);
+          dirty.delete(target);
         }
       }
-      schedule();
+      renderPending();
     }, {rootMargin: "600px 0px"});
     for (const block of article.querySelectorAll(units)) {
       if (block.querySelector(".math")) observer.observe(block);
     }
   } else {
-    nearby.add(article);
-    typeset(article);
-    schedule();
+    enter(article);
+    renderPending();
   }
 })();

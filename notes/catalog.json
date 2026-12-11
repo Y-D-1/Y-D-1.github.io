@@ -17,19 +17,19 @@
           "number": 1,
           "order": 1,
           "title": "集和直线上点集",
-          "url": "/notes/real-analysis/#chapter-01"
+          "url": "/notes/real-analysis/chapter-01.html#chapter-01"
         },
         {
           "number": 2,
           "order": 2,
           "title": "拓扑与可测空间",
-          "url": "/notes/real-analysis/#chapter-02"
+          "url": "/notes/real-analysis/chapter-02.html#chapter-02"
         },
         {
           "number": 3,
           "order": 3,
           "title": "可测函数与积分",
-          "url": "/notes/real-analysis/#chapter-03"
+          "url": "/notes/real-analysis/chapter-03.html#chapter-03"
         }
       ],
       "url": "/notes/real-analysis/"
@@ -51,49 +51,49 @@
           "number": 1,
           "order": 2,
           "title": "欧式空间ℝn",
-          "url": "/notes/analysis_3/#chapter-02"
+          "url": "/notes/analysis_3/chapter-02.html#chapter-02"
         },
         {
           "number": 2,
           "order": 3,
           "title": "多元映射的连续性",
-          "url": "/notes/analysis_3/#chapter-03"
+          "url": "/notes/analysis_3/chapter-03.html#chapter-03"
         },
         {
           "number": 3,
           "order": 4,
           "title": "多元映射的可微性与微分",
-          "url": "/notes/analysis_3/#chapter-04"
+          "url": "/notes/analysis_3/chapter-04.html#chapter-04"
         },
         {
           "number": 4,
           "order": 5,
           "title": "逆映射定理，隐函数定理及其应用",
-          "url": "/notes/analysis_3/#chapter-05"
+          "url": "/notes/analysis_3/chapter-05.html#chapter-05"
         },
         {
           "number": 5,
           "order": 6,
           "title": "多元函数积分学",
-          "url": "/notes/analysis_3/#chapter-06"
+          "url": "/notes/analysis_3/chapter-06.html#chapter-06"
         },
         {
           "number": 6,
           "order": 7,
           "title": "曲线和曲线积分",
-          "url": "/notes/analysis_3/#chapter-07"
+          "url": "/notes/analysis_3/chapter-07.html#chapter-07"
         },
         {
           "number": 7,
           "order": 8,
           "title": "曲面和曲面积分",
-          "url": "/notes/analysis_3/#chapter-08"
+          "url": "/notes/analysis_3/chapter-08.html#chapter-08"
         },
         {
           "number": 8,
           "order": 9,
           "title": "参变量函数族和含参变量积分",
-          "url": "/notes/analysis_3/#chapter-09"
+          "url": "/notes/analysis_3/chapter-09.html#chapter-09"
         }
       ],
       "url": "/notes/analysis_3/"
@@ -115,43 +115,43 @@
           "number": 2,
           "order": 2,
           "title": "解析函数",
-          "url": "/notes/complex_analysis/#chapter-02"
+          "url": "/notes/complex_analysis/chapter-02.html#chapter-02"
         },
         {
           "number": 3,
           "order": 3,
           "title": "复积分理论",
-          "url": "/notes/complex_analysis/#chapter-03"
+          "url": "/notes/complex_analysis/chapter-03.html#chapter-03"
         },
         {
           "number": 4,
           "order": 4,
           "title": "复级数理论(I)",
-          "url": "/notes/complex_analysis/#chapter-04"
+          "url": "/notes/complex_analysis/chapter-04.html#chapter-04"
         },
         {
           "number": 5,
           "order": 5,
           "title": "复级数理论(II)",
-          "url": "/notes/complex_analysis/#chapter-05"
+          "url": "/notes/complex_analysis/chapter-05.html#chapter-05"
         },
         {
           "number": 6,
           "order": 6,
           "title": "留数理论",
-          "url": "/notes/complex_analysis/#chapter-06"
+          "url": "/notes/complex_analysis/chapter-06.html#chapter-06"
         },
         {
           "number": 7,
           "order": 7,
           "title": "共形映射",
-          "url": "/notes/complex_analysis/#chapter-07"
+          "url": "/notes/complex_analysis/chapter-07.html#chapter-07"
         },
         {
           "number": 8,
           "order": 8,
           "title": "解析延拓",
-          "url": "/notes/complex_analysis/#chapter-08"
+          "url": "/notes/complex_analysis/chapter-08.html#chapter-08"
         }
       ],
       "url": "/notes/complex_analysis/"
@@ -173,50 +173,50 @@
           "number": 1,
           "order": 2,
           "title": "度量空间",
-          "url": "/notes/functional_analysis/#chapter-02"
+          "url": "/notes/functional_analysis/chapter-02.html#chapter-02"
         },
         {
           "number": 2,
           "order": 3,
           "title": "连续映射",
-          "url": "/notes/functional_analysis/#chapter-03"
+          "url": "/notes/functional_analysis/chapter-03.html#chapter-03"
         },
         {
           "number": 3,
           "order": 4,
           "title": "赋范空间和连续线性映射",
-          "url": "/notes/functional_analysis/#chapter-04"
+          "url": "/notes/functional_analysis/chapter-04.html#chapter-04"
         },
         {
           "number": 4,
           "order": 5,
           "title": "Hilbert空间",
-          "url": "/notes/functional_analysis/#chapter-05"
+          "url": "/notes/functional_analysis/chapter-05.html#chapter-05"
         },
         {
           "number": 5,
           "order": 6,
           "title": "Baire纲定理及其应用",
-          "url": "/notes/functional_analysis/#chapter-06"
+          "url": "/notes/functional_analysis/chapter-06.html#chapter-06"
         },
         {
           "number": 6,
           "order": 7,
           "title": "连续线性算子的谱",
-          "url": "/notes/functional_analysis/#chapter-07"
+          "url": "/notes/functional_analysis/chapter-07.html#chapter-07"
         },
         {
           "number": null,
           "order": 8,
           "title": "参考文献",
-          "url": "/notes/functional_analysis/#chapter-08"
+          "url": "/notes/functional_analysis/chapter-09.html#chapter-08"
         }
       ],
       "url": "/notes/functional_analysis/"
     },
     {
       "slug": "algebra_1",
-      "title": "代数学I(H)（仅半学期）",
+      "title": "代数学I(H)（部分）",
       "type": "notes",
       "branch": "代数",
       "year": "2025",
@@ -231,13 +231,13 @@
           "number": 2,
           "order": 2,
           "title": "群论",
-          "url": "/notes/algebra_1/#chapter-02"
+          "url": "/notes/algebra_1/chapter-02.html#chapter-02"
         },
         {
           "number": 3,
           "order": 3,
           "title": "环论",
-          "url": "/notes/algebra_1/#chapter-03"
+          "url": "/notes/algebra_1/chapter-03.html#chapter-03"
         }
       ],
       "url": "/notes/algebra_1/"
@@ -259,44 +259,44 @@
           "number": 1,
           "order": 2,
           "title": "矩阵",
-          "url": "/notes/advanced_algebra_2/#chapter-02"
+          "url": "/notes/advanced_algebra_2/chapter-02.html#chapter-02"
         },
         {
           "number": 2,
           "order": 3,
           "title": "二次型",
-          "url": "/notes/advanced_algebra_2/#chapter-03"
+          "url": "/notes/advanced_algebra_2/chapter-03.html#chapter-03"
         },
         {
           "number": 3,
           "order": 4,
           "title": "线性空间",
-          "url": "/notes/advanced_algebra_2/#chapter-04"
+          "url": "/notes/advanced_algebra_2/chapter-04.html#chapter-04"
         },
         {
           "number": 4,
           "order": 5,
           "title": "线性映射",
-          "url": "/notes/advanced_algebra_2/#chapter-05"
+          "url": "/notes/advanced_algebra_2/chapter-05.html#chapter-05"
         },
         {
           "number": 5,
           "order": 6,
           "title": "具有度量的线性空间",
-          "url": "/notes/advanced_algebra_2/#chapter-06"
+          "url": "/notes/advanced_algebra_2/chapter-06.html#chapter-06"
         },
         {
           "number": 6,
           "order": 7,
           "title": "后记",
-          "url": "/notes/advanced_algebra_2/#chapter-07"
+          "url": "/notes/advanced_algebra_2/chapter-07.html#chapter-07"
         }
       ],
       "url": "/notes/advanced_algebra_2/"
     },
     {
       "slug": "topology",
-      "title": "拓扑学（部分笔记）",
+      "title": "拓扑学（部分）",
       "type": "notes",
       "branch": "几何与拓扑",
       "year": "2025",
@@ -311,13 +311,13 @@
           "number": 2,
           "order": 2,
           "title": "重要拓扑性质",
-          "url": "/notes/topology/#chapter-02"
+          "url": "/notes/topology/chapter-02.html#chapter-02"
         },
         {
           "number": 3,
           "order": 3,
           "title": "闭曲面的分类定理（一）",
-          "url": "/notes/topology/#chapter-03"
+          "url": "/notes/topology/chapter-03.html#chapter-03"
         }
       ],
       "url": "/notes/topology/"
@@ -339,43 +339,43 @@
           "number": 1,
           "order": 2,
           "title": "流形(Manifold)",
-          "url": "/notes/analysis-on-manifold/#chapter-02"
+          "url": "/notes/analysis-on-manifold/chapter-02.html#chapter-02"
         },
         {
           "number": 2,
           "order": 3,
           "title": "切空间(Tangent Space)",
-          "url": "/notes/analysis-on-manifold/#chapter-03"
+          "url": "/notes/analysis-on-manifold/chapter-03.html#chapter-03"
         },
         {
           "number": 3,
           "order": 4,
           "title": "切丛(Tangent Bundle)",
-          "url": "/notes/analysis-on-manifold/#chapter-04"
+          "url": "/notes/analysis-on-manifold/chapter-04.html#chapter-04"
         },
         {
           "number": 4,
           "order": 5,
           "title": "黎曼度量(Riemannian Metric)",
-          "url": "/notes/analysis-on-manifold/#chapter-05"
+          "url": "/notes/analysis-on-manifold/chapter-05.html#chapter-05"
         },
         {
           "number": 5,
           "order": 6,
           "title": "联络(Connection)",
-          "url": "/notes/analysis-on-manifold/#chapter-06"
+          "url": "/notes/analysis-on-manifold/chapter-06.html#chapter-06"
         },
         {
           "number": 6,
           "order": 7,
           "title": "测地线(Geodesic)",
-          "url": "/notes/analysis-on-manifold/#chapter-07"
+          "url": "/notes/analysis-on-manifold/chapter-07.html#chapter-07"
         },
         {
           "number": 7,
           "order": 8,
           "title": "曲率(Curvature)",
-          "url": "/notes/analysis-on-manifold/#chapter-08"
+          "url": "/notes/analysis-on-manifold/chapter-08.html#chapter-08"
         }
       ],
       "url": "/notes/analysis-on-manifold/"
@@ -397,37 +397,37 @@
           "number": 1,
           "order": 2,
           "title": "线性偏微分方程",
-          "url": "/notes/pde/#chapter-02"
+          "url": "/notes/pde/chapter-02.html#chapter-02"
         },
         {
           "number": 2,
           "order": 3,
           "title": "Sturm-Liouville问题",
-          "url": "/notes/pde/#chapter-03"
+          "url": "/notes/pde/chapter-03.html#chapter-03"
         },
         {
           "number": 3,
           "order": 4,
           "title": "分布理论（广义函数）",
-          "url": "/notes/pde/#chapter-04"
+          "url": "/notes/pde/chapter-04.html#chapter-04"
         },
         {
           "number": 4,
           "order": 5,
           "title": "张量积和广义函数的卷积",
-          "url": "/notes/pde/#chapter-05"
+          "url": "/notes/pde/chapter-05.html#chapter-05"
         },
         {
           "number": 5,
           "order": 6,
           "title": "Fourier变换",
-          "url": "/notes/pde/#chapter-06"
+          "url": "/notes/pde/chapter-06.html#chapter-06"
         },
         {
           "number": 6,
           "order": 7,
           "title": "调和方程",
-          "url": "/notes/pde/#chapter-07"
+          "url": "/notes/pde/chapter-07.html#chapter-07"
         }
       ],
       "url": "/notes/pde/"
@@ -449,25 +449,25 @@
           "number": 2,
           "order": 2,
           "title": "变分原理简介",
-          "url": "/notes/variation/#chapter-02"
+          "url": "/notes/variation/chapter-02.html#chapter-02"
         },
         {
           "number": 3,
           "order": 3,
           "title": "极小化技巧-具有紧性问题（古典变分）",
-          "url": "/notes/variation/#chapter-03"
+          "url": "/notes/variation/chapter-03.html#chapter-03"
         },
         {
           "number": 4,
           "order": 4,
           "title": "缺乏紧性的极小化技巧",
-          "url": "/notes/variation/#chapter-04"
+          "url": "/notes/variation/chapter-04.html#chapter-04"
         },
         {
           "number": 5,
           "order": 5,
           "title": "Minimax 方法与临界点理论",
-          "url": "/notes/variation/#chapter-05"
+          "url": "/notes/variation/chapter-05.html#chapter-05"
         }
       ],
       "url": "/notes/variation/"
@@ -489,31 +489,31 @@
           "number": 1,
           "order": 2,
           "title": "Sobolev Spaces and Hilbert Spaces",
-          "url": "/notes/fem/#chapter-02"
+          "url": "/notes/fem/chapter-02.html#chapter-02"
         },
         {
           "number": 2,
           "order": 3,
           "title": "FEM for Elliptic Boundary Problems",
-          "url": "/notes/fem/#chapter-03"
+          "url": "/notes/fem/chapter-03.html#chapter-03"
         },
         {
           "number": 3,
           "order": 4,
           "title": "The Construction of a Finite Element Space",
-          "url": "/notes/fem/#chapter-04"
+          "url": "/notes/fem/chapter-04.html#chapter-04"
         },
         {
           "number": 4,
           "order": 5,
           "title": "Discontinuous Galerkin Methods for Steady-State Problems",
-          "url": "/notes/fem/#chapter-05"
+          "url": "/notes/fem/chapter-05.html#chapter-05"
         },
         {
           "number": 5,
           "order": 6,
           "title": "Discontinuous Galerkin Methods for Time-Dependent Conservation Laws",
-          "url": "/notes/fem/#chapter-06"
+          "url": "/notes/fem/chapter-06.html#chapter-06"
         }
       ],
       "url": "/notes/fem/"
@@ -535,43 +535,43 @@
           "number": 2,
           "order": 2,
           "title": "多元映射的连续性",
-          "url": "/notes/analysis_3-exercises/#chapter-02"
+          "url": "/notes/analysis_3-exercises/chapter-02.html#chapter-02"
         },
         {
           "number": 3,
           "order": 3,
           "title": "多元映射的可微性与微分",
-          "url": "/notes/analysis_3-exercises/#chapter-03"
+          "url": "/notes/analysis_3-exercises/chapter-03.html#chapter-03"
         },
         {
           "number": 4,
           "order": 4,
           "title": "逆映射定理，隐函数定理及其应用",
-          "url": "/notes/analysis_3-exercises/#chapter-04"
+          "url": "/notes/analysis_3-exercises/chapter-04.html#chapter-04"
         },
         {
           "number": 5,
           "order": 5,
           "title": "多元函数积分学",
-          "url": "/notes/analysis_3-exercises/#chapter-05"
+          "url": "/notes/analysis_3-exercises/chapter-05.html#chapter-05"
         },
         {
           "number": 6,
           "order": 6,
           "title": "曲线和曲线积分",
-          "url": "/notes/analysis_3-exercises/#chapter-06"
+          "url": "/notes/analysis_3-exercises/chapter-06.html#chapter-06"
         },
         {
           "number": 7,
           "order": 7,
           "title": "曲面和曲面积分",
-          "url": "/notes/analysis_3-exercises/#chapter-07"
+          "url": "/notes/analysis_3-exercises/chapter-07.html#chapter-07"
         },
         {
           "number": 8,
           "order": 8,
           "title": "参变量函数族和含参变量积分",
-          "url": "/notes/analysis_3-exercises/#chapter-08"
+          "url": "/notes/analysis_3-exercises/chapter-08.html#chapter-08"
         }
       ],
       "url": "/notes/analysis_3-exercises/"
@@ -593,67 +593,67 @@
           "number": null,
           "order": 2,
           "title": "第二次作业(2.3至2.4)",
-          "url": "/notes/functional_analysis-exercises/#chapter-02"
+          "url": "/notes/functional_analysis-exercises/chapter-02.html#chapter-02"
         },
         {
           "number": null,
           "order": 3,
           "title": "第三次作业(2.4至3.1)",
-          "url": "/notes/functional_analysis-exercises/#chapter-03"
+          "url": "/notes/functional_analysis-exercises/chapter-03.html#chapter-03"
         },
         {
           "number": null,
           "order": 4,
           "title": "第四次作业(3.1至3.2)",
-          "url": "/notes/functional_analysis-exercises/#chapter-04"
+          "url": "/notes/functional_analysis-exercises/chapter-04.html#chapter-04"
         },
         {
           "number": null,
           "order": 5,
           "title": "第五次作业(3.2)",
-          "url": "/notes/functional_analysis-exercises/#chapter-05"
+          "url": "/notes/functional_analysis-exercises/chapter-05.html#chapter-05"
         },
         {
           "number": null,
           "order": 6,
           "title": "第六次作业(3.2)",
-          "url": "/notes/functional_analysis-exercises/#chapter-06"
+          "url": "/notes/functional_analysis-exercises/chapter-06.html#chapter-06"
         },
         {
           "number": null,
           "order": 7,
           "title": "第七次作业(3.3)",
-          "url": "/notes/functional_analysis-exercises/#chapter-07"
+          "url": "/notes/functional_analysis-exercises/chapter-07.html#chapter-07"
         },
         {
           "number": null,
           "order": 8,
           "title": "第八次作业(4.1至4.2)",
-          "url": "/notes/functional_analysis-exercises/#chapter-08"
+          "url": "/notes/functional_analysis-exercises/chapter-08.html#chapter-08"
         },
         {
           "number": null,
           "order": 9,
           "title": "第九次作业(4.3至4.4)",
-          "url": "/notes/functional_analysis-exercises/#chapter-09"
+          "url": "/notes/functional_analysis-exercises/chapter-09.html#chapter-09"
         },
         {
           "number": null,
           "order": 10,
           "title": "第十次作业(5.1至5.3)",
-          "url": "/notes/functional_analysis-exercises/#chapter-10"
+          "url": "/notes/functional_analysis-exercises/chapter-10.html#chapter-10"
         },
         {
           "number": null,
           "order": 11,
           "title": "第十一次作业(6.1至6.2)",
-          "url": "/notes/functional_analysis-exercises/#chapter-11"
+          "url": "/notes/functional_analysis-exercises/chapter-11.html#chapter-11"
         },
         {
           "number": null,
           "order": 12,
           "title": "参考文献",
-          "url": "/notes/functional_analysis-exercises/#chapter-12"
+          "url": "/notes/functional_analysis-exercises/chapter-12.html#chapter-12"
         }
       ],
       "url": "/notes/functional_analysis-exercises/"
@@ -675,61 +675,61 @@
           "number": null,
           "order": 2,
           "title": "Week 2",
-          "url": "/notes/analysis-on-manifold-exercises/#chapter-02"
+          "url": "/notes/analysis-on-manifold-exercises/chapter-02.html#chapter-02"
         },
         {
           "number": null,
           "order": 3,
           "title": "Week 3",
-          "url": "/notes/analysis-on-manifold-exercises/#chapter-03"
+          "url": "/notes/analysis-on-manifold-exercises/chapter-03.html#chapter-03"
         },
         {
           "number": null,
           "order": 4,
           "title": "Week 4",
-          "url": "/notes/analysis-on-manifold-exercises/#chapter-04"
+          "url": "/notes/analysis-on-manifold-exercises/chapter-04.html#chapter-04"
         },
         {
           "number": null,
           "order": 5,
           "title": "Week 5",
-          "url": "/notes/analysis-on-manifold-exercises/#chapter-05"
+          "url": "/notes/analysis-on-manifold-exercises/chapter-05.html#chapter-05"
         },
         {
           "number": null,
           "order": 6,
           "title": "Week 6",
-          "url": "/notes/analysis-on-manifold-exercises/#chapter-06"
+          "url": "/notes/analysis-on-manifold-exercises/chapter-06.html#chapter-06"
         },
         {
           "number": null,
           "order": 7,
           "title": "Week 8",
-          "url": "/notes/analysis-on-manifold-exercises/#chapter-07"
+          "url": "/notes/analysis-on-manifold-exercises/chapter-07.html#chapter-07"
         },
         {
           "number": null,
           "order": 8,
           "title": "期中考试",
-          "url": "/notes/analysis-on-manifold-exercises/#chapter-08"
+          "url": "/notes/analysis-on-manifold-exercises/chapter-08.html#chapter-08"
         },
         {
           "number": null,
           "order": 9,
           "title": "Week 10",
-          "url": "/notes/analysis-on-manifold-exercises/#chapter-09"
+          "url": "/notes/analysis-on-manifold-exercises/chapter-09.html#chapter-09"
         },
         {
           "number": null,
           "order": 10,
           "title": "Week 12",
-          "url": "/notes/analysis-on-manifold-exercises/#chapter-10"
+          "url": "/notes/analysis-on-manifold-exercises/chapter-10.html#chapter-10"
         },
         {
           "number": null,
           "order": 11,
           "title": "Week 13",
-          "url": "/notes/analysis-on-manifold-exercises/#chapter-11"
+          "url": "/notes/analysis-on-manifold-exercises/chapter-11.html#chapter-11"
         }
       ],
       "url": "/notes/analysis-on-manifold-exercises/"
@@ -751,37 +751,37 @@
           "number": 2,
           "order": 2,
           "title": "曲面与度量",
-          "url": "/notes/differential-geometry-exercises/#chapter-02"
+          "url": "/notes/differential-geometry-exercises/chapter-02.html#chapter-02"
         },
         {
           "number": 3,
           "order": 3,
           "title": "曲面的曲率",
-          "url": "/notes/differential-geometry-exercises/#chapter-03"
+          "url": "/notes/differential-geometry-exercises/chapter-03.html#chapter-03"
         },
         {
           "number": 4,
           "order": 4,
           "title": "曲面论基本定理",
-          "url": "/notes/differential-geometry-exercises/#chapter-04"
+          "url": "/notes/differential-geometry-exercises/chapter-04.html#chapter-04"
         },
         {
           "number": 5,
           "order": 5,
           "title": "内蕴几何初步",
-          "url": "/notes/differential-geometry-exercises/#chapter-05"
+          "url": "/notes/differential-geometry-exercises/chapter-05.html#chapter-05"
         },
         {
           "number": 6,
           "order": 6,
           "title": "整体曲面",
-          "url": "/notes/differential-geometry-exercises/#chapter-06"
+          "url": "/notes/differential-geometry-exercises/chapter-06.html#chapter-06"
         },
         {
           "number": 7,
           "order": 7,
           "title": "微分流形",
-          "url": "/notes/differential-geometry-exercises/#chapter-07"
+          "url": "/notes/differential-geometry-exercises/chapter-07.html#chapter-07"
         }
       ],
       "url": "/notes/differential-geometry-exercises/"

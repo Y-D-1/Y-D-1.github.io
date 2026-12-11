@@ -28,8 +28,16 @@
         {
           "number": 3,
           "order": 3,
-          "title": "可测函数与积分",
-          "url": "/notes/real-analysis/chapter-03.html#chapter-03"
+          "title": "可测函数与积分（上）",
+          "url": "/notes/real-analysis/chapter-03.html#chapter-03",
+          "part": 1
+        },
+        {
+          "number": 3,
+          "order": 3,
+          "title": "可测函数与积分（下）",
+          "url": "/notes/real-analysis/chapter-03-2.html#chapter-03-2",
+          "part": 2
         }
       ],
       "url": "/notes/real-analysis/"
@@ -382,7 +390,7 @@
     },
     {
       "slug": "pde",
-      "title": "偏微分方程现代理论",
+      "title": "偏微分方程现代理论（部分）",
       "type": "notes",
       "branch": "微分方程与数值方法",
       "year": "2026",

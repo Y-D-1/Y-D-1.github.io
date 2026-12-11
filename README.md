@@ -4,11 +4,11 @@
 
 页面由 HTML、CSS 和 JavaScript 组成。GitHub Pages 从 `main` 分支的根目录发布。在仓库目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 后，可以在浏览器打开 `http://127.0.0.1:8000/`。
 
-首页在 `index.html`。资料目录可切换课程笔记和习题集，再按数学分支、课程和章节浏览。每个 `notes/<课程路径>/index.html` 都能直接阅读，后续章节位于同目录的 `chapter-XX.html`。公式使用原生 MathML，定理、定义、命题与证明有可链接的锚点，以及 `data-course`、`data-chapter`、`data-kind`、`data-branch` 属性。
+首页在 `index.html`。资料目录可切换课程笔记和习题集，再按数学分支、课程和章节浏览。每个 `notes/<课程路径>/index.html` 都能直接阅读，后续章节位于同目录的 `chapter-XX.html`。公式保留原生 MathML 并使用 MathJax 的 TeX 字体排版，定理、定义、命题与证明有可链接的锚点，以及 `data-course`、`data-chapter`、`data-kind`、`data-branch` 属性。
 
 在笔记目录勾选课程或章节，通过「导出讲义」可下载含公式与插图的独立 HTML，也可按条目类型摘选并附上证明。每门课的「阅读 PDF」保留打印版入口。
 
-[笔记全览](https://y-d-1.github.io/notes/concepts/) 将各课定义按概念组织，可对照原文、适用条件和同节定理。网页公式使用自托管 Latin Modern Math，所有课程和习题集的 PDF 共用泛函分析的彩色 LaTeX 模板。
+[笔记全览](https://y-d-1.github.io/notes/concepts/) 可以按名称、编号或正文搜索各课的定义、定理、命题、引理与推论，并对照同一概念的课程出处。网页使用自托管的 MathJax TeX 字体，所有课程和习题集的 PDF 共用泛函分析的彩色 LaTeX 模板。
 
 [习题集](https://y-d-1.github.io/notes/?type=exercises) 包括数学分析 III、泛函分析、流形上的分析和微分几何。讲义保留随堂例题，独立习题册可从目录或配套讲义进入。
 

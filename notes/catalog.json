@@ -1,6 +1,33 @@
 {
   "courses": [
     {
+      "slug": "real-analysis",
+      "title": "实分析",
+      "type": "notes",
+      "branch": "分析",
+      "year": "2025",
+      "chapters": [
+        {
+          "number": 1,
+          "order": 1,
+          "title": "集和直线上点集",
+          "url": "/notes/real-analysis/"
+        },
+        {
+          "number": 2,
+          "order": 2,
+          "title": "拓扑与可测空间",
+          "url": "/notes/real-analysis/chapter-02.html"
+        },
+        {
+          "number": 3,
+          "order": 3,
+          "title": "可测函数与积分",
+          "url": "/notes/real-analysis/chapter-03.html"
+        }
+      ]
+    },
+    {
       "slug": "analysis_3",
       "title": "数学分析III(H)",
       "type": "notes",

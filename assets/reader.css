@@ -47,6 +47,8 @@
 .note-reading th,.note-reading td { border-bottom: 1px solid var(--border); padding: .25rem .55rem; }
 .note-reading .math.display { display: block; max-width: 100%; overflow-x: auto; padding: .5em 0; margin: .25em 0; }
 .note-reading .math.display math { width: max-content; min-width: 100%; }
+.note-reading .math.display > mjx-container[display="true"] { margin: 0; min-width: max-content; }
+.note-reading mjx-assistive-mml math { width: auto; min-width: 0; }
 .note-reading .math.inline { display: inline; vertical-align: baseline; overflow: visible; }
 .note-reading .math.inline.wide-formula { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .35em; }
 .note-reading math { font-family: "Latin Modern Math", math; }

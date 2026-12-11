@@ -1,79 +1,28 @@
 .concept-shell {
   flex: 1;
-  width: min(100%, 1170px);
+  width: min(100%, 55rem);
   margin: 0 auto;
-  padding: calc(var(--nav-height, 56px) + clamp(2.5rem, 6vw, 5rem)) clamp(1.2rem, 4vw, 3rem) 5rem;
+  padding: calc(var(--nav-height, 56px) + clamp(3rem, 8vw, 6.5rem)) clamp(1.2rem, 4vw, 3rem) 5rem;
 }
 .concept-page [hidden] { display: none; }
-.concept-page a { color: inherit; text-underline-offset: .2em; }
-.concept-shell :is(input, select, button) { font: inherit; color: var(--note-ink); }
-.concept-shell :is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--note-ink); outline-offset: 3px; }
-.concept-header { margin-bottom: clamp(2rem, 5vw, 3.25rem); }
-.concept-header > a { color: var(--text-muted); font-size: .98rem; }
-.concept-header h1 { margin: .65rem 0; font: 600 clamp(2.75rem, 6vw, 4.5rem)/1.2 "Songti SC", "Noto Serif CJK SC", serif; }
-.concept-header p { color: var(--text-secondary); line-height: 1.65; }
-.concept-layout { display: grid; grid-template-columns: minmax(13.5rem, .35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-.concept-sidebar { position: sticky; top: calc(var(--nav-height, 56px) + 1.1rem); }
-.concept-modes { display: flex; border-bottom: 1px solid var(--border-accent); }
-.concept-modes button { min-height: 44px; padding: 0 .55rem; background: transparent; border: 0; border-bottom: 2px solid transparent; }
-.concept-modes button[aria-pressed=true] { border-bottom-color: var(--note-ink); font-weight: 650; }
-.concept-label { display: block; margin: .95rem 0 .3rem; font-size: .92rem; color: var(--text-secondary); }
-#conceptSearch, #conceptCourse {
-  width: 100%; max-width: 100%; min-height: 2.5rem;
-  padding: .3rem .1rem; border: 0; border-bottom: 1px solid var(--text-muted);
-  border-radius: 0; background: transparent; font-size: max(1rem, 16px);
-}
-#conceptCourse {
-  appearance: none; padding-inline-end: 1.65rem;
-  background: linear-gradient(45deg, transparent 50%, currentColor 50%) right .65rem center / .3rem .3rem no-repeat,
-              linear-gradient(135deg, currentColor 50%, transparent 50%) right .35rem center / .3rem .3rem no-repeat;
-}
-#conceptCourse option { color: var(--text-primary); background: var(--bg-primary); }
-#conceptSearch:hover, #conceptCourse:hover { border-bottom-color: var(--note-ink); }
-@media (pointer: coarse), (max-width: 730px) {
-  #conceptSearch, #conceptCourse { min-height: 44px; }
-}
-@media (forced-colors: active) { #conceptCourse { appearance: auto; } }
-#conceptIndex { margin-top: 1rem; }
-#conceptIndex summary { cursor: pointer; padding: .55rem .1rem; }
-#resultCount { color: var(--text-muted); font-variant-numeric: tabular-nums; }
-#conceptIndex nav { max-height: 45vh; overflow-y: auto; }
-#conceptList { list-style: none; padding: 0 0 0 .7rem; margin: 0; }
-#conceptList a { display: block; padding: .38rem .5rem; border-inline-start: 1px solid var(--border-accent); text-decoration: none; line-height: 1.5; }
-#conceptList a:is(:hover,:focus-visible) { text-decoration: underline; }
-#conceptList a[aria-current=true] { font-weight: 650; border-inline-start: 2px solid var(--note-ink); }
-#moreConcepts, .show-all-entries, .reset-concepts { margin: .5rem 0; padding: .35rem .4rem; border: 0; text-decoration: underline; text-underline-offset: .2em; background: transparent; }
-#conceptPanel { min-width: 0; }
-.concept-topic { min-width: 0; border-top: 1px solid var(--note-ink); }
-.concept-topic > header { padding: 1.15rem 0 1.5rem; }
-.concept-topic h2 { scroll-margin-top: calc(var(--nav-height, 56px) + 1.5rem); font: 600 clamp(1.7rem, 3vw, 2.4rem)/1.35 "Songti SC","Noto Serif CJK SC",serif; overflow-wrap: anywhere; }
-.concept-topic h2:focus { outline: none; }
-.concept-topic h2 a { margin-left: .5rem; font: 400 1rem system-ui; vertical-align: middle; color: var(--text-muted); }
-.concept-topic > header p { margin-top: .55rem; font-size: 1.05rem; line-height: 1.75; }
-.source-entry { padding: 1.35rem 0; border-top: 1px solid var(--border-accent); }
-.source-entry header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; }
-.source-entry h3 { margin: 0; font-size: 1.13rem; font-weight: 650; }
-.source-entry header a { font-size: .94rem; white-space: nowrap; }
-.source-entry .entry-label { margin: .75rem 0 .3rem; font-size: 1rem; font-weight: 650; }
-.source-entry .entry-scope { margin-top: .9rem; padding-inline-start: 1rem; font-size: .97rem; line-height: 1.65; color: var(--text-secondary); }
-.source-entry .entry-scope strong { font-weight: 600; }
-.source-entry .note-reading { color: var(--note-ink); border-inline-start: 1px solid currentColor; padding: .1rem 0 .1rem 1rem; }
-.source-entry .note-reading > :first-child { margin-top: 0; }
-.source-entry .note-reading > :last-child { margin-bottom: 0; }
-.source-entry .note-reading img { height: auto; max-width: 100%; }
-.related-concepts { border-top: 1px solid var(--border-accent); margin-top: .5rem; padding-top: 1rem; }
-.related-concepts h3 { font-size: 1rem; }
-.related-concepts ul { display: flex; gap: .5rem 1.25rem; flex-wrap: wrap; list-style: none; margin: .45rem 0; padding: 0; }
-.concept-footer { padding: 1.5rem clamp(1.2rem,4vw,3rem); border-top: 1px solid var(--border-accent); display: flex; justify-content: center; gap: 1.5rem; color: var(--text-muted); }
-#conceptFallback ul { padding-inline-start: 1.2rem; margin-top: .65rem; }
-@media(max-width: 730px) {
-  .concept-layout { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
-  .concept-sidebar { position: static; }
-  #conceptIndex nav { max-height: 16rem; }
-  .concept-header { margin-bottom: 1.5rem; }
-  .concept-shell { padding-top: calc(var(--nav-height,56px) + 2.5rem); }
-}
-@media print {
-  .concept-sidebar,.concept-footer,.navbar,.source-entry header a,.related-concepts,.concept-topic h2 a,.site-cursor { display: none; }
-  .concept-shell { padding: 0; width: auto; }.concept-layout { display: block; }
-}
+.concept-shell a, .concept-footer a { color: inherit; text-underline-offset: .22em; }
+.concept-shell :is(a, button, input, summary):focus-visible { outline: 2px solid var(--note-ink); outline-offset: 3px; }
+.concept-header > a, #resultCount, .result-source, .entry-scope { color: var(--text-secondary); }
+.concept-header h1 { margin: .7rem 0 2.4rem; font: 600 clamp(2.75rem, 6vw, 4.1rem)/1.2 "Songti SC", "Noto Serif CJK SC", serif; }
+#conceptForm label { display: block; font-weight: 600; }
+#conceptSearch { width: 100%; padding: .75rem .1rem; font: inherit; font-size: max(16px, 1.1rem); color: var(--note-ink); background: transparent; border: 0; border-bottom: 1px solid var(--note-ink); border-radius: 0; }
+#resultCount { margin-block: 1.25rem .4rem; font-size: .94rem; }
+#conceptResults { list-style: none; padding: 0; }
+#conceptResults li, .source-entry { padding: 1.1rem 0; border-bottom: 1px solid var(--border-accent); }
+.result-title { font-size: 1.13rem; font-weight: 600; text-decoration: none; }
+.result-title:is(:hover,:focus-visible) { text-decoration: underline; }
+.result-source { font-size: .9rem; margin-top: .22rem; }
+.result-excerpt { line-height: 1.65; margin-top: .36rem; overflow-wrap: anywhere; }
+#moreConcepts { border: 0; padding: .75rem 0; background: transparent; color: inherit; text-decoration: underline; font: inherit; }
+#conceptPanel h2 { margin-top: 1.75rem; font: 600 1.75rem/1.45 "Songti SC", serif; }
+.source-entry h3 { margin-bottom: .5rem; font-size: 1.08rem; }
+.source-entry .note-reading { min-width: 0; }
+.source-entry img { max-width: 100%; height: auto; }
+.entry-scope { margin-top: .65rem; }
+.concept-footer { padding: 1.5rem; border-top: 1px solid var(--border-accent); display: flex; justify-content: center; gap: 1.5rem; color: var(--text-muted); }
+@media print { .navbar, #conceptForm, #conceptResults, #moreConcepts, .concept-footer { display: none; } .concept-shell { padding: 0; } }

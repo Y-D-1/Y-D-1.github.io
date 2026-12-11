@@ -1,34 +1,59 @@
 (() => {
   "use strict";
-
-  function fitInlineMath(container) {
-    const column = container.querySelector(".note-reading") || container;
-    const pageWidth = column.getBoundingClientRect().width;
-    if (!pageWidth) return;
-    const updates = [];
-    for (const span of container.querySelectorAll("span.math.inline")) {
-      const formula = span.querySelector("math");
-      const parent = span.closest("p, li, dd, td, th") || column;
-      if (!formula || !parent.clientWidth) continue;
-      const width = Math.min(pageWidth, parent.clientWidth);
-      const standalone = formula.getBoundingClientRect().width > width + 1;
-      if (standalone !== span.classList.contains("wide-formula")) updates.push([span, standalone]);
-    }
-    for (const [span, standalone] of updates) span.classList.toggle("wide-formula", standalone);
-  }
-
   const container = document.querySelector("#conceptPanel, article.note-reading");
   if (!container) return;
-  let pending = 0;
+  let library;
+  let queue = Promise.resolve();
+  let frame = 0;
+
   function schedule() {
-    if (pending) return;
-    pending = requestAnimationFrame(() => {
-      pending = 0;
-      fitInlineMath(container);
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const updates = [];
+      for (const span of container.querySelectorAll("span.math.inline")) {
+        const formula = span.querySelector(":scope > mjx-container, :scope > math");
+        const parent = span.closest("p, li, dd, td, th, .note-reading");
+        if (!formula || !parent?.clientWidth) continue;
+        const wide = formula.getBoundingClientRect().width > parent.clientWidth + 1;
+        if (span.classList.contains("wide-formula") !== wide) updates.push([span, wide]);
+      }
+      for (const [span, wide] of updates) span.classList.toggle("wide-formula", wide);
     });
   }
+
+  function load() {
+    if (!library) {
+      library = new Promise((resolve, reject) => {
+        window.MathJax = {
+          startup: {typeset: false},
+          options: {enableMenu: false},
+          chtml: {fontURL: "/assets/mathjax/woff-v2", matchFontHeight: false}
+        };
+        const script = document.createElement("script");
+        script.src = "/assets/mathjax/mml-chtml.js";
+        script.addEventListener("load", () => window.MathJax.startup.promise.then(resolve, reject));
+        script.addEventListener("error", reject);
+        document.head.append(script);
+      });
+    }
+    return library;
+  }
+
+  function typeset() {
+    if (!container.querySelector(".math > math")) return;
+    queue = queue.then(async () => {
+      await load();
+      await window.MathJax.typesetPromise([container]);
+      schedule();
+      await document.fonts.ready;
+      schedule();
+    }).catch(schedule);
+  }
+
   window.addEventListener("resize", schedule, {passive: true});
-  if (container.id === "conceptPanel") new MutationObserver(schedule).observe(container, {childList:true,subtree:true});
-  if (document.fonts) document.fonts.ready.then(schedule);
+  container.addEventListener("notes:clear", () => window.MathJax?.typesetClear?.([container]));
+  container.addEventListener("notes:math", typeset);
+  typeset();
   schedule();
 })();

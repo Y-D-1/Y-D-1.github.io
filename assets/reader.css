@@ -86,3 +86,26 @@
 @media print { .concept-backlink { display: none; } }
 .reader-editions { display: flex; align-items: baseline; gap: .9rem; flex-wrap: wrap; }
 .workbook-link { font-size: .95rem; }
+
+/* Continuous course books share the narrow directory with the chapter reader. */
+.course-chapter + .course-chapter { margin-top: 4rem; padding-top: 1.4rem; border-top: 1px solid var(--border-accent); }
+.course-book .course-chapter:target { outline: none; }
+.reader-toc .current-chapter { font-weight: 650; color: var(--note-ink); }
+.reader-toc a[aria-current="location"] { border-color: var(--note-ink); color: var(--note-ink); background: var(--bg-secondary); }
+.course-book .math.inline:has(> math) {
+  display: inline-block; max-width: 100%; vertical-align: middle;
+  overflow-x: auto; overflow-y: hidden;
+}
+
+@media (max-width: 780px) {
+  .reader-layout:has(.course-book) .reader-sidebar {
+    position: sticky; top: var(--nav-height); z-index: 4;
+    margin-bottom: 1rem; background: var(--bg-primary);
+  }
+  #app:has(.course-book) .navbar.is-hidden { transform: none; }
+  .reader-layout:has(.course-book) #reader-directory { padding-bottom: 0; }
+  .reader-layout:has(.course-book) .reader-toc {
+    max-height: min(55vh, 26rem); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .course-book [id] { scroll-margin-top: calc(var(--nav-height) + 3.2rem); }
+}

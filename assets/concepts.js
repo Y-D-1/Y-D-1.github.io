@@ -171,30 +171,6 @@
     catch { return url.hash.slice(1); }
   }
 
-  // Typesetting nearby formulas can move the native fragment after the browser has scrolled to it.
-  let pinnedTarget;
-  let anchorFrame;
-  function alignAnchor() {
-    if (!pinnedTarget || anchorFrame) return;
-    anchorFrame = requestAnimationFrame(() => {
-      anchorFrame = 0;
-      pinnedTarget?.scrollIntoView({block: "start", behavior: "instant"});
-    });
-  }
-
-  function trackAnchor() {
-    const target = byId(fragment(location));
-    pinnedTarget = target?.closest("#atlasArticle") ? target : null;
-    alignAnchor();
-  }
-
-  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
-    window.addEventListener(event, () => { pinnedTarget = null; }, {passive: true, capture: true});
-  }
-  window.addEventListener("load", alignAnchor);
-  window.addEventListener("hashchange", trackAnchor);
-  document.addEventListener("notes:typeset", alignAnchor, true);
-
   async function redirectLegacy() {
     const url = new URL(location.href);
     if (url.pathname.replace(/index\.html$/, "") !== root) return;
@@ -240,5 +216,4 @@
   window.addEventListener("hashchange", redirectLegacy);
   restore();
   redirectLegacy();
-  if (performance.getEntriesByType("navigation")[0]?.type !== "back_forward") trackAnchor();
 })();

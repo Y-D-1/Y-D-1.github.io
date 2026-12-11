@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=analysis_3/">
-  <link rel="canonical" href="analysis_3/">
-  <title>数学分析III(H) · 鱼栋一</title>
-</head>
-<body><a href="analysis_3/">数学分析III(H) · 鱼栋一</a></body>
-</html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学分析III(H)</title><link rel="canonical" href="/notes/analysis_3/">
+<script>
+(() => {
+  let key = location.hash.slice(1);
+  try { key = decodeURIComponent(key); } catch {}
+  const changed = {};
+  const url = Object.hasOwn(changed, key) ? changed[key]
+    : ["前言","符号说明"].includes(key) ? "/notes/analysis_3/" + location.hash : "/notes/analysis_3/";
+  const next = new URL(url, location.href);
+  next.search = location.search;
+  location.replace(next.href);
+})();
+</script></head><body><main><p><a href="/notes/analysis_3/">阅读数学分析III(H)</a></p></main></body></html>

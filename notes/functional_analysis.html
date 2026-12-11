@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=functional_analysis/">
-  <link rel="canonical" href="functional_analysis/">
-  <title>泛函分析 · 鱼栋一</title>
-</head>
-<body><a href="functional_analysis/">泛函分析 · 鱼栋一</a></body>
-</html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泛函分析</title><link rel="canonical" href="/notes/functional_analysis/">
+<script>
+(() => {
+  let key = location.hash.slice(1);
+  try { key = decodeURIComponent(key); } catch {}
+  const changed = {};
+  const url = Object.hasOwn(changed, key) ? changed[key]
+    : ["绪论","符号说明"].includes(key) ? "/notes/functional_analysis/" + location.hash : "/notes/functional_analysis/";
+  const next = new URL(url, location.href);
+  next.search = location.search;
+  location.replace(next.href);
+})();
+</script></head><body><main><p><a href="/notes/functional_analysis/">阅读泛函分析</a></p></main></body></html>

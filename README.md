@@ -4,7 +4,7 @@
 
 页面由 HTML、CSS 和 JavaScript 组成. GitHub Pages 从 `main` 分支的根目录发布. 在仓库目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 后，可以在浏览器打开 `http://127.0.0.1:8000/`.
 
-首页在 `index.html`. 资料目录可切换课程笔记和习题集，再按数学分支、课程和章节浏览. 每个 `notes/<课程路径>/index.html` 都能直接阅读，后续章节位于同目录的 `chapter-XX.html`. 公式保留原生 MathML 并使用 MathJax 的 TeX 字体排版，定理、定义、命题与证明有可链接的锚点，以及 `data-course`、`data-chapter`、`data-kind`、`data-branch` 属性.
+首页在 `index.html`. 资料目录可切换课程笔记和习题集，再按数学分支、课程和章节浏览. 每门课程和习题集的全文都在各自的 `notes/<课程路径>/index.html`，可连续滚动阅读，侧栏直接定位到同页的章节和小节. 旧章节网址会转到整本中的对应位置. 公式保留原生 MathML 并使用 MathJax 的 TeX 字体排版，定理、定义、命题与证明有可链接的锚点，以及 `data-course`、`data-chapter`、`data-kind`、`data-branch` 属性.
 
 资料页默认展示全部资料，可以切换到笔记或习题集，各科按学科分支排列. 每门课的「阅读 PDF」提供打印版.
 

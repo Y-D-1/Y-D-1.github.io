@@ -7,6 +7,40 @@
   let queue = Promise.resolve();
   let frame = 0;
 
+  const units = article.matches(".course-book") ? ".course-chapter > *"
+    : article.id === "atlasArticle" ? ".atlas-unit, .atlas-intro" : "";
+  if (units) maintainFragment();
+
+  function maintainFragment() {
+    // Typesetting nearby formulas can move the native fragment after the browser has scrolled to it.
+    let pinnedTarget;
+    let anchorFrame;
+    function alignAnchor() {
+      if (!pinnedTarget || anchorFrame) return;
+      anchorFrame = requestAnimationFrame(() => {
+        anchorFrame = 0;
+        pinnedTarget?.scrollIntoView({block: "start", behavior: "instant"});
+      });
+    }
+
+    function trackAnchor() {
+      let id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch { /* Keep the literal fragment. */ }
+      const target = document.getElementById(id);
+      pinnedTarget = target && article.contains(target) ? target : null;
+      alignAnchor();
+    }
+
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(event, () => { pinnedTarget = null; }, {passive: true, capture: true});
+    }
+    article.addEventListener("load", alignAnchor, true);
+    window.addEventListener("load", alignAnchor);
+    window.addEventListener("hashchange", trackAnchor);
+    document.addEventListener("notes:typeset", alignAnchor, true);
+    if (performance.getEntriesByType("navigation")[0]?.type !== "back_forward") trackAnchor();
+  }
+
   function schedule() {
     if (frame) return;
     frame = requestAnimationFrame(() => {
@@ -59,7 +93,7 @@
   }
 
   window.addEventListener("resize", schedule, {passive: true});
-  if (article.id === "atlasArticle" && "IntersectionObserver" in window) {
+  if (units && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       for (const {target, isIntersecting} of entries) {
         if (isIntersecting) {
@@ -71,7 +105,7 @@
       }
       schedule();
     }, {rootMargin: "600px 0px"});
-    for (const block of article.querySelectorAll(".atlas-unit, .atlas-intro")) {
+    for (const block of article.querySelectorAll(units)) {
       if (block.querySelector(".math")) observer.observe(block);
     }
   } else {

@@ -65,7 +65,7 @@
       li.append(source);
       const terms = input.value.trim().split(/\s+/);
       if (!terms.every(t => group.key.includes(normalize(t)) || entry.labelKey.includes(normalize(t)))) {
-        const preview = entry.preview || "";
+        const preview = entry.preview ?? entry.text;
         const hit = terms.map(t => preview.toLowerCase().indexOf(t.toLowerCase())).find(i => i >= 0);
         if (hit !== undefined) {
           const start = Math.max(0, hit - 24);

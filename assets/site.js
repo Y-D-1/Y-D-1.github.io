@@ -440,6 +440,51 @@
     );
   }
 
+  function initWeChatCopy() {
+    const button = document.querySelector(".wechat-copy");
+    if (!button) return;
+    const manual = button.parentElement.querySelector(".wechat-manual");
+    const field = manual.querySelector("input");
+    const toast = document.createElement("div");
+    toast.className = "contact-toast";
+    toast.setAttribute("role", "status");
+    document.body.append(toast);
+    manual.hidden = true;
+    button.hidden = false;
+    let timer;
+
+    function notify(message) {
+      clearTimeout(timer);
+      toast.textContent = message;
+      timer = setTimeout(() => { toast.textContent = ""; }, 2400);
+    }
+
+    function selectAccount() {
+      button.hidden = true;
+      manual.hidden = false;
+      field.focus({preventScroll: true});
+      field.select();
+    }
+
+    button.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(field.value);
+        } else {
+          selectAccount();
+          if (!document.execCommand("copy")) throw new Error("Copy unavailable");
+          manual.hidden = true;
+          button.hidden = false;
+          button.focus({preventScroll: true});
+        }
+        notify("已经复制到剪切板了");
+      } catch {
+        selectAccount();
+        notify("请手动复制微信号");
+      }
+    });
+  }
+
   function initNoSelect() {
     if (document.body.classList.contains("is-reader")) return;
     var app = document.getElementById("app");
@@ -465,6 +510,7 @@
     initTheme();
     initNav();
     initNoSelect();
+    initWeChatCopy();
     initCustomCursor();
     initTypeWriter();
     initParticles();

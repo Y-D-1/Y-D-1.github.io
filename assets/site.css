@@ -557,7 +557,7 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
 }
 
 .profile-contact .contact-items { justify-content: flex-start; gap: .6rem clamp(1.5rem, 3vw, 2.75rem); }
-.profile-contact .contact-items a {
+.profile-contact .contact-items :is(a, button) {
   min-height: 44px;
   font-size: 1.07rem;
   color: var(--text-primary);
@@ -565,9 +565,7 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
   text-decoration-color: var(--border-accent);
   text-underline-offset: .3em;
 }
-.profile-contact .contact-items a:hover { text-decoration-color: currentColor; }
-.profile-contact p { margin-top: .85rem; color: var(--text-muted); font-size: .98rem; }
-.profile-contact p span { margin-left: .35em; }
+.profile-contact .contact-items :is(a, button):hover { text-decoration-color: currentColor; }
 
 .is-home .footer-bottom {
   display: flex;
@@ -617,7 +615,12 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
   flex-wrap: wrap;
 }
 
-.contact-items a {
+.wechat-copy { padding: 0; border: 0; background: transparent; font: inherit; }
+.wechat-manual { align-self: center; }
+.wechat-manual input { font: inherit; user-select: text; -webkit-touch-callout: default; }
+#app .contact-items .wechat-manual input::selection { background: Highlight; color: HighlightText; }
+
+.contact-items :is(a, button) {
   color: var(--text-muted);
   text-decoration: none;
   font-size: 0.82rem;
@@ -627,7 +630,25 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
   transition: color 0.2s;
 }
 
-.contact-items a:hover { color: var(--accent); }
+.contact-items :is(a, button):hover { color: var(--accent); }
+.contact-items > [hidden] { display: none; }
+
+.contact-toast {
+  position: fixed;
+  z-index: 1100;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.contact-toast:not(:empty) {
+  padding: .55rem 1rem;
+  border-radius: 4px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-size: .95rem;
+  white-space: nowrap;
+}
 
 .footer-bottom {
   text-align: center;

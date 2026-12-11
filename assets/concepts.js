@@ -1,22 +1,20 @@
 (() => {
   "use strict";
+  const root = "/notes/concepts/";
   const byId = id => document.getElementById(id);
   const input = byId("conceptSearch");
   const results = byId("conceptResults");
   const wrapper = byId("searchResults");
   const count = byId("resultCount");
   const more = byId("moreConcepts");
-  const panel = byId("conceptPanel");
-  const root = "/notes/concepts/";
-  const documents = new Map();
-  const batch = 20;
+  const pageSize = 20;
   let database;
-  let routes;
+  let oldRoutes;
   let matches = [];
   let shown = 0;
   let revision = 0;
+  let lastQuery;
   let timer;
-  let lastState;
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -25,210 +23,130 @@
     return node;
   }
 
+  function link(url, title, className) {
+    const a = element("a", title, className);
+    a.href = url;
+    return a;
+  }
+
   function normalize(text) {
     return text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
       .replace(/\s+/gu, "").replace(/[‐‑–—−]/gu, "-");
   }
 
-  async function json(url) {
-    const response = await fetch(url);
-    if (!response.ok) throw Error("Unable to load " + url);
+  async function json(name) {
+    const response = await fetch(root + name);
+    if (!response.ok) throw Error(name);
     return response.json();
   }
 
-  function chapterPath(url) {
-    return url.pathname.replace(/\/index\.html$/, "/");
+  async function load() {
+    const {topics, concepts} = await json("data.json");
+    const topicTitles = new Map(topics.map(topic => [topic.url, topic.title]));
+    return {
+      topics: topics.map(topic => ({...topic, titleKey: normalize(topic.title),
+        key: normalize([topic.title, topic.intro].join(" "))})),
+      concepts: concepts.map(group => ({...group, titleKey: normalize(group.title),
+        entries: group.entries.map(entry => {
+          const topicTitle = topicTitles.get(entry.atlasUrl.split("#")[0]) || group.topicTitle;
+          const contextKey = normalize([topicTitle, entry.course, entry.chapter, entry.section, entry.scope].join(" "));
+          const labelKey = normalize(entry.label);
+          return {...entry, topicTitle, contextKey, labelKey, key: contextKey + labelKey + normalize(entry.text)};
+        })}))
+    };
   }
 
-  async function load() {
-    const [{concepts}, {courses}] = await Promise.all([
-      json(root + "data.json"), json("/notes/catalog.json")
-    ]);
-    routes = new Map();
-    for (const course of courses) {
-      for (const ch of course.chapters) {
-        if (["前言", "序言", "导言"].includes(ch.title)) continue;
-        routes.set(chapterPath(new URL(ch.url, location.origin)), {
-          course: course.slug, chapter: ch.order
-        });
+  function search(data, terms) {
+    const hits = [];
+    for (const topic of data.topics) {
+      if (!terms.every(term => topic.key.includes(term))) continue;
+      const score = terms.reduce((sum, term) => sum + (topic.titleKey === term ? 30 :
+        topic.titleKey.includes(term) ? 12 : 2), 0);
+      hits.push({topic, score});
+    }
+    for (const group of data.concepts) {
+      let best;
+      for (const entry of group.entries) {
+        if (!terms.every(term => group.titleKey.includes(term) || entry.key.includes(term))) continue;
+        const score = terms.reduce((sum, term) => sum + (group.titleKey === term ? 20 :
+          group.titleKey.includes(term) || entry.labelKey.includes(term) ? 8 :
+          entry.contextKey.includes(term) ? 4 : 2), 0);
+        if (!best || score > best.score) best = {group, entry, score};
+      }
+      if (best) {
+        best.url = terms.every(term => group.titleKey.includes(term)) ? group.atlasUrl : best.entry.atlasUrl;
+        hits.push(best);
       }
     }
-    return concepts.map(group => ({
-      ...group, key: normalize(group.title),
-      entries: group.entries.filter(e => routes.has(chapterPath(new URL(e.url, location.origin))))
-        .map(e => ({...e, labelKey: normalize(e.label),
-          key: normalize([e.label, e.course, e.chapter, e.section, e.text].join(" "))}))
-    })).filter(group => group.entries.length);
+    return hits.sort((a, b) => b.score - a.score);
   }
 
-  function readerTarget(a, url) {
-    const route = routes.get(chapterPath(url));
-    if (url.origin !== location.origin || !route) return;
-    const target = new URL(root, location.origin);
-    target.searchParams.set("course", route.course);
-    target.searchParams.set("chapter", route.chapter);
-    target.hash = url.hash;
-    a.href = target.pathname + target.search + target.hash;
-    a.dataset.overviewCourse = route.course;
-    a.dataset.overviewChapter = route.chapter;
-  }
-
-  function sourceLink(entry, label, className) {
-    const a = element("a", label, className);
-    a.href = entry.url;
-    readerTarget(a, new URL(entry.url, location.origin));
-    return a;
-  }
-
-  function bestMatch(group, terms) {
-    let best;
-    for (const entry of group.entries) {
-      if (!terms.every(term => group.key.includes(term) || entry.key.includes(term))) continue;
-      const score = terms.reduce((n, term) => n + (group.key === term ? 12 :
-        group.key.includes(term) || entry.labelKey.includes(term) ? 6 : 1), 0);
-      if (!best || score > best.score) best = {group, entry, score};
-    }
-    return best;
-  }
-
-  function sourceList(group) {
+  function versions(group) {
     const details = element("details", null, "result-sources");
-    details.append(element("summary", group.entries.length + " 处原文"));
+    details.append(element("summary", group.entries.length + " 处表述"));
     const list = element("ul");
     for (const entry of group.entries) {
       const li = element("li");
-      li.append(sourceLink(entry, entry.course + " · " + entry.label));
-      if (entry.scope) li.append(element("p", entry.scope, "entry-scope"));
+      li.append(link(entry.atlasUrl, entry.course + " · " + entry.label));
+      if (entry.scope || entry.section) li.append(element("p", entry.scope || entry.section, "entry-scope"));
       list.append(li);
     }
     details.append(list);
     return details;
   }
 
-  function moreResults() {
-    const terms = input.value.trim().split(/\s+/);
+  function renderNext() {
     const fragment = document.createDocumentFragment();
-    for (const {group, entry} of matches.slice(shown, shown + batch)) {
+    const words = input.value.trim().split(/\s+/);
+    for (const {topic, group, entry, url} of matches.slice(shown, shown + pageSize)) {
       const li = element("li");
-      li.append(sourceLink(entry, group.title, "result-title"));
-      const number = entry.label.replace(/（.+）$/, "");
-      li.append(element("p", [entry.course, entry.section, number].filter(Boolean).join(" · "), "result-source"));
-      if (!terms.every(t => group.key.includes(normalize(t)) || entry.labelKey.includes(normalize(t)))) {
-        const preview = entry.preview ?? entry.text;
-        const hit = terms.map(t => preview.toLowerCase().indexOf(t.toLowerCase())).find(i => i >= 0);
-        if (hit !== undefined) {
-          const start = Math.max(0, hit - 24);
-          li.append(element("p", (start ? "…" : "") + preview.slice(start, start + 112)
-            + (preview.length > start + 112 ? "…" : ""), "result-excerpt"));
+      if (topic) {
+        li.append(link(topic.url, topic.title, "result-title"), element("p", "主题", "result-source"));
+      } else {
+        li.append(link(url, group.title, "result-title"));
+        const number = entry.label.replace(/（.+）$/, "");
+        li.append(element("p", [entry.topicTitle, entry.course, number].filter(Boolean).join(" · "), "result-source"));
+        if (!words.every(t => group.titleKey.includes(normalize(t)) || entry.labelKey.includes(normalize(t)))) {
+          const preview = entry.preview ?? entry.text;
+          const hit = words.map(t => preview.toLowerCase().indexOf(t.toLowerCase())).find(i => i >= 0);
+          if (hit !== undefined) {
+            const start = Math.max(0, hit - 24);
+            li.append(element("p", (start ? "…" : "") + preview.slice(start, start + 112)
+              + (preview.length > start + 112 ? "…" : ""), "result-excerpt"));
+          }
         }
+        if (group.entries.length > 1) li.append(versions(group));
       }
-      if (group.entries.length > 1) li.append(sourceList(group));
       fragment.append(li);
     }
     results.append(fragment);
-    shown = Math.min(matches.length, shown + batch);
+    shown = Math.min(matches.length, shown + pageSize);
     more.hidden = shown >= matches.length;
   }
 
-  async function chapter(url) {
-    if (!documents.has(url)) {
-      documents.set(url, fetch(url).then(async response => {
-        if (!response.ok) throw Error("chapter");
-        return new DOMParser().parseFromString(await response.text(), "text/html");
-      }).catch(error => { documents.delete(url); throw error; }));
-    }
-    return documents.get(url);
-  }
-
-  async function source(entry) {
-    const article = element("article", null, "source-entry");
-    const title = element("h3");
-    title.append(sourceLink(entry, entry.course + " · " + entry.label));
-    article.append(title);
-    try {
-      const url = new URL(entry.url, location.origin);
-      const doc = await chapter(url.pathname);
-      const section = doc.getElementById(decodeURIComponent(url.hash.slice(1)));
-      if (!section || !section.matches(".theorem-block")) throw Error("anchor");
-      const body = element("div", null, "note-reading");
-      for (const child of section.children) {
-        if (!child.classList.contains("theorem-title")) body.append(document.importNode(child, true));
-      }
-      body.querySelectorAll("script, .permalink, .concept-backlink").forEach(n => n.remove());
-      body.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
-      for (const a of body.querySelectorAll("a[href]")) {
-        const target = new URL(a.getAttribute("href"), url);
-        a.href = target.href;
-        readerTarget(a, target);
-      }
-      for (const n of body.querySelectorAll("[src]")) n.src = new URL(n.getAttribute("src"), url).href;
-      article.append(body);
-    } catch {
-      article.append(element("p", entry.preview ?? entry.text));
-    }
-    if (entry.scope) article.append(element("p", "适用范围　" + entry.scope, "entry-scope"));
-    return article;
-  }
-
-  function comparisonId(url) {
-    if (url.searchParams.has("course") || url.searchParams.has("chapter")) return "";
-    const id = url.hash.slice(1);
-    if (/^term-[\da-f]{12}$/.test(id)) return id;
-    const topics = document.querySelector("main").dataset.topics || "";
-    return id && topics.split(" ").includes(id) ? id : "";
-  }
-
   async function render() {
-    const url = new URL(location.href);
     const query = input.value.trim();
-    const id = query ? "" : comparisonId(url);
-    const state = JSON.stringify([query, id]);
-    if (state === lastState) return;
-    lastState = state;
+    if (lastQuery === query) return;
+    lastQuery = query;
     const version = ++revision;
-    matches = [];
-    shown = 0;
-    more.hidden = true;
-    results.replaceChildren();
     wrapper.hidden = !query;
+    results.replaceChildren();
+    more.hidden = true;
+    shown = 0;
+    matches = [];
     count.textContent = query ? "正在查找…" : "";
-    if (!panel.hidden) {
-      panel.dispatchEvent(new Event("notes:clear"));
-      panel.replaceChildren();
-      panel.hidden = true;
-    }
-    if (!query && !id) return;
+    if (!query) return;
     try {
       database ??= load().catch(error => { database = null; throw error; });
-      const groups = await database;
+      const data = await database;
       if (version !== revision) return;
-      if (id) {
-        const group = groups.find(g => g.id === id);
-        if (!group) return;
-        const entries = await Promise.all(group.entries.map(source));
-        if (version !== revision) return;
-        const heading = element("h2", group.title);
-        heading.id = id;
-        const back = element("a", "返回正文", "overview-return");
-        back.href = root;
-        panel.append(heading);
-        if (group.description) panel.append(element("p", group.description));
-        panel.append(...entries, back);
-        panel.hidden = false;
-        panel.dispatchEvent(new CustomEvent("notes:math", {bubbles: true}));
-        heading.scrollIntoView({block: "start"});
-        return;
-      }
       const terms = query.split(/\s+/).map(normalize).filter(Boolean);
-      if (terms.length) {
-        matches = groups.map(group => bestMatch(group, terms)).filter(Boolean).sort((a,b) => b.score - a.score);
-      }
+      matches = terms.length ? search(data, terms) : [];
       count.textContent = matches.length ? matches.length + " 个结果" : "没有找到匹配的条目，试试更短的关键词";
-      moreResults();
+      renderNext();
     } catch {
       if (version !== revision) return;
-      lastState = null;
-      wrapper.hidden = false;
+      lastQuery = null;
       count.textContent = "搜索数据暂时无法加载，请重试";
     }
   }
@@ -236,7 +154,6 @@
   function syncQuery() {
     clearTimeout(timer);
     const url = new URL(location.href);
-    if (comparisonId(url)) url.hash = "";
     if (input.value.trim()) url.searchParams.set("q", input.value.trim());
     else url.searchParams.delete("q");
     history.replaceState(history.state, "", url);
@@ -245,15 +162,72 @@
 
   function restore() {
     clearTimeout(timer);
-    input.value = new URLSearchParams(location.search).get("q") || "";
+    input.value = new URL(location.href).searchParams.get("q") || "";
     render();
   }
 
+  function fragment(url) {
+    try { return decodeURIComponent(url.hash.slice(1)); }
+    catch { return url.hash.slice(1); }
+  }
+
+  // Typesetting nearby formulas can move the native fragment after the browser has scrolled to it.
+  let pinnedTarget;
+  let anchorFrame;
+  function alignAnchor() {
+    if (!pinnedTarget || anchorFrame) return;
+    anchorFrame = requestAnimationFrame(() => {
+      anchorFrame = 0;
+      pinnedTarget?.scrollIntoView({block: "start", behavior: "instant"});
+    });
+  }
+
+  function trackAnchor() {
+    const target = byId(fragment(location));
+    pinnedTarget = target?.closest("#atlasArticle") ? target : null;
+    alignAnchor();
+  }
+
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    window.addEventListener(event, () => { pinnedTarget = null; }, {passive: true, capture: true});
+  }
+  window.addEventListener("load", alignAnchor);
+  window.addEventListener("hashchange", trackAnchor);
+  document.addEventListener("notes:typeset", alignAnchor, true);
+
+  async function redirectLegacy() {
+    const url = new URL(location.href);
+    if (url.pathname.replace(/index\.html$/, "") !== root) return;
+    const course = url.searchParams.get("course");
+    const id = fragment(url);
+    if (!course && (!id || document.getElementById(id))) return;
+    try {
+      oldRoutes ??= json("routes.json").catch(error => { oldRoutes = null; throw error; });
+      const routes = await oldRoutes;
+      if (url.href !== location.href) return;
+      const requested = course + "/" + (url.searchParams.get("chapter") || "1");
+      const chapter = course && (routes.chapters[requested] ||
+        Object.entries(routes.chapters).find(([key]) => key.startsWith(course + "/"))?.[1]);
+      const path = course && chapter
+        ? routes.sources[chapter + "#" + id] || routes.sources[chapter] : routes.groups[id];
+      if (!path) return;
+      const target = new URL(path, location.origin);
+      if (target.origin !== location.origin || !target.pathname.startsWith(root)) return;
+      if (url.searchParams.get("q")) target.searchParams.set("q", url.searchParams.get("q"));
+      if (target.href !== url.href) location.replace(target.href);
+    } catch { /* The static book is readable while a legacy route is unavailable. */ }
+  }
+
+  const directory = byId("reader-directory");
+  if (directory) {
+    const mobile = matchMedia("(max-width: 780px)");
+    const fit = () => { directory.open = !mobile.matches; };
+    fit();
+    mobile.addEventListener("change", fit);
+  }
+
   byId("conceptForm").addEventListener("submit", event => { event.preventDefault(); syncQuery(); });
-  input.addEventListener("input", () => {
-    clearTimeout(timer);
-    timer = setTimeout(syncQuery, 100);
-  });
+  input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(syncQuery, 100); });
   input.addEventListener("keydown", event => {
     if (event.key === "Escape" && input.value) {
       event.preventDefault();
@@ -261,9 +235,10 @@
       syncQuery();
     }
   });
-  more.addEventListener("click", moreResults);
+  more.addEventListener("click", renderNext);
   window.addEventListener("popstate", restore);
-  window.addEventListener("hashchange", restore);
-  document.addEventListener("overview:navigate", restore);
+  window.addEventListener("hashchange", redirectLegacy);
   restore();
+  redirectLegacy();
+  if (performance.getEntriesByType("navigation")[0]?.type !== "back_forward") trackAnchor();
 })();

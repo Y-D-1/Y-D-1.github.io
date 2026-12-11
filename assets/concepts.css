@@ -41,35 +41,54 @@
 .result-source { font-size: .9rem; margin-top: .15rem; }
 .result-excerpt { line-height: 1.65; margin-top: .3rem; overflow-wrap: anywhere; }
 #moreConcepts { border: 0; padding: .7rem 0; color: inherit; background: transparent; text-decoration: underline; font: inherit; }
-#conceptPanel { margin-bottom: 1.75rem; }
-#conceptPanel h2 { margin: .7rem 0 1rem; font-size: clamp(1.5rem, 3.5vw, 2rem); }
-.source-entry { padding: 1rem 0; border-top: 1px solid var(--border-accent); }
-.source-entry h3 { margin-bottom: .5rem; font-size: 1.08rem; }
-.source-entry .note-reading { min-width: 0; }
-.source-entry img { max-width: 100%; height: auto; }
-.overview-return, .entry-scope { font-size: .94rem; }
-.entry-scope { margin-top: .65rem; }
-#overviewCourses { margin-bottom: .65rem; }
-#overviewCourses > summary {
-  cursor: pointer; color: var(--note-ink); font-size: 1rem; font-weight: 650; padding: .35rem .2rem;
+/* The atlas uses the same chapter grid and math typography as the course reader. */
+.atlas-tree :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.atlas-tree li { margin: 0; }
+.atlas-tree li :is(ul, ol) {
+  margin: .08rem 0 .3rem .5rem;
+  padding-inline-start: .55rem;
+  border-inline-start: 1px solid var(--border-accent);
 }
-#overviewCourses > p {
-  margin: .55rem .2rem .15rem; color: var(--text-secondary); font-size: .82rem; font-weight: 600;
+.atlas-tree a {
+  display: block; padding: .33rem .35rem; color: var(--text-secondary);
+  font-size: .93rem; line-height: 1.45; text-decoration: none; overflow-wrap: break-word;
 }
-.overview-editions {
-  display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem 1.25rem;
-  margin-bottom: .55rem; color: var(--text-secondary); font-size: .88rem;
+.atlas-tree summary { cursor: pointer; color: var(--text-secondary); }
+.atlas-tree summary > a { display: inline-block; max-width: calc(100% - 1.35rem); vertical-align: middle; }
+.atlas-tree a[aria-current="page"] {
+  color: var(--note-ink); font-weight: 650;
+  box-shadow: inset 2px 0 currentColor; background: var(--bg-secondary);
 }
-#overviewCourses :is(ul, ol) { list-style: none; padding: 0; }
-#overviewCourses a {
-  display: block; padding: .28rem .45rem; color: var(--text-secondary);
-  font-size: .94rem; line-height: 1.45; text-decoration: none;
+.atlas-tree a:is(:hover, :focus-visible) { color: var(--note-ink); text-decoration: underline; }
+.has-custom-cursor :is(.atlas-tree, .result-sources) summary { cursor: none; }
+
+.atlas-crumbs, .atlas-related, .atlas-source {
+  color: var(--text-secondary);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: .9rem; line-height: 1.6;
 }
-#overviewCourses a:is(:hover,:focus-visible) { text-decoration: underline; }
-#overviewCourses a[aria-current] { background: var(--bg-secondary); color: var(--note-ink); }
-.has-custom-cursor :is(#overviewCourses, .result-sources) summary { cursor: none; }
+.atlas-crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; margin-bottom: .55rem; }
+.atlas-article .atlas-intro { max-width: 70em; margin: .6rem 0 1.25rem; }
+.atlas-branches { margin-block: 1.1rem 1.8rem; }
+.atlas-branches ul, ul.atlas-branches {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .55rem 1.45rem; padding: 0; list-style: none;
+}
+.atlas-branches li { min-width: 0; padding: .55rem 0; border-top: 1px solid var(--border-accent); }
+.atlas-branches a { font-weight: 600; text-decoration: none; }
+.atlas-branches a:is(:hover, :focus-visible) { text-decoration: underline; }
+.atlas-branches li > p { margin: .22rem 0 0; color: var(--text-secondary); font-size: .96rem; line-height: 1.65; }
+.atlas-topic + .atlas-topic { margin-top: 1.9rem; }
+.atlas-article .math.inline:has(> math) {
+  display: inline-block; max-width: 100%; vertical-align: middle;
+  overflow-x: auto; overflow-y: hidden;
+}
+.atlas-article .atlas-source { margin: .45rem 0; }
+.atlas-related { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin: 1.1rem 0; }
+.atlas-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+
 @media (max-width: 600px) {
   #conceptForm { width: 100%; margin-top: .3rem; }
   #conceptForm button { min-height: 44px; min-width: 44px; }
 }
-@media print { #conceptForm, #searchResults, .overview-return, .overview-editions { display: none; } }
+@media print { #conceptForm, #searchResults, .atlas-branches, .atlas-related, .atlas-next { display: none; } }

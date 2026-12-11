@@ -269,7 +269,8 @@
     h1,h2,h3,h4{line-height:1.4}h1{font-size:2rem}h2{margin-top:2.5rem}a{color:inherit;text-underline-offset:.2em}
     nav{padding-bottom:1.5rem;border-bottom:1px solid var(--line)}nav ul{margin-block:.25rem .8rem}
     article{margin-block:1rem 3rem}.course-heading{padding-top:1rem;border-top:1px solid var(--line)}
-    .theorem-block{color:var(--ink);border-inline-start:1px solid currentColor;padding:.12rem 1rem;margin:1.35rem 0}
+    .theorem-block{color:var(--ink);padding-block:.12rem;margin:1.35rem 0}
+    .theorem-block:not([data-kind="proof"]){border-inline-start:1px solid currentColor;padding-inline:1rem}
     .theorem-title{font-weight:bold}
     math{font-family:"Latin Modern Math",math}
     .math.display{display:block;max-width:100%;overflow-x:auto;padding-block:.25rem}

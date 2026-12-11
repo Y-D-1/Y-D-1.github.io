@@ -53,7 +53,6 @@
 .note-reading figcaption { margin-top: .4rem; color: var(--text-secondary); font-size: .9rem; }
 @media screen {
   [data-theme="dark"] .note-reading img[src$=".svg"] { filter: invert(1); }
-  [data-theme="dark"] .note-reading img.diagram-color-key { filter: invert(1) hue-rotate(180deg); }
 }
 .note-reading table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1rem 0; }
 .note-reading th,.note-reading td { border-bottom: 1px solid var(--border); padding: .25rem .55rem; }

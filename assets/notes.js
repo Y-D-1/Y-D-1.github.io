@@ -253,7 +253,13 @@
     nav{padding-bottom:1.5rem;border-bottom:1px solid var(--line)}nav ul{margin-block:.25rem .8rem}
     article{margin-block:1rem 3rem}.course-heading{padding-top:1rem;border-top:1px solid var(--line)}
     .theorem-block{color:var(--ink);border-inline-start:1px solid currentColor;padding:.12rem 1rem;margin:1.35rem 0}
-    .theorem-title{font-weight:bold}.math.display,math[display="block"]{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:.25rem}
+    .theorem-title{font-weight:bold}
+    math{font-family:"Latin Modern Math",math}
+    .math.display{display:block;max-width:100%;overflow-x:auto;padding-block:.25rem}
+    .math.display math{width:max-content;min-width:100%}
+    .math.inline{display:inline;overflow:visible;vertical-align:baseline}
+    .math.inline.math-wide{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:.35em}
+    .math.inline.math-wide math{width:max-content}
     img,svg{max-width:100%;height:auto}table{display:block;overflow:auto;border-collapse:collapse}th,td{padding:.25rem .5rem}
     figure{margin:1rem auto}figcaption{color:inherit}@media print{:root{--ink:#000!important;--line:#000!important}.theme-choice{display:none}body{max-width:none;padding:0;background:white;color:black}}
   `;
@@ -316,13 +322,59 @@
     return { targets, courseRefs };
   }
 
+  // This function is embedded in the downloaded file and has no external dependencies.
+  function fitExportMath() {
+    const spans = Array.from(document.querySelectorAll(".math.inline"));
+    if (!spans.length) return;
+    let bodyWidth;
+    function fit() {
+      const widths = new Map();
+      const wide = spans.map(span => {
+        const math = span.querySelector("math");
+        if (!math) return false;
+        const container = span.closest("p,li,td,th,h2,h3,h4,h5,article") || document.body;
+        if (!widths.has(container)) {
+          const s = getComputedStyle(container);
+          widths.set(container, container.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight));
+        }
+        return math.getBoundingClientRect().width > widths.get(container) + 1;
+      });
+      for (let i = 0; i < spans.length; i++) spans[i].classList.toggle("math-wide", wide[i]);
+    }
+    if (document.fonts) document.fonts.ready.then(fit);
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        const width = document.body.clientWidth;
+        if (width === bodyWidth) return;
+        bodyWidth = width;
+        fit();
+      }).observe(document.body);
+    } else {
+      window.addEventListener("resize", fit);
+    }
+    fit();
+  }
+
   async function standalone(pages) {
     const doc = document.implementation.createHTMLDocument("课程笔记选集");
     doc.documentElement.lang = "zh-CN";
     const charset = el("meta"); charset.setAttribute("charset", "utf-8");
     const viewport = el("meta"); viewport.name = "viewport"; viewport.content = "width=device-width, initial-scale=1";
     doc.head.prepend(charset, viewport);
-    doc.head.append(el("style", exportCSS));
+    let noteStyles = exportCSS;
+    if (pages.some(page => page.content.querySelector("math"))) {
+      const [fontResponse, licenseResponse] = await Promise.all([
+        fetch("/assets/fonts/latinmodern-math.woff2"), fetch("/assets/fonts/GUST-FONT-LICENSE.txt")
+      ]);
+      if (!fontResponse.ok || !licenseResponse.ok) throw Error("无法保存数学字体及许可");
+      const notice = doc.createElement("template");
+      notice.id = "latin-modern-math-license";
+      notice.content.append(doc.createTextNode("Latin Modern Math\n" + await licenseResponse.text()));
+      doc.head.append(notice);
+      const fontURL = await dataURI(new Blob([await fontResponse.arrayBuffer()], { type: "font/woff2" }));
+      noteStyles = '@font-face{font-family:"Latin Modern Math";src:url("' + fontURL + '") format("woff2");font-style:normal;font-weight:normal;font-display:swap}\n' + noteStyles;
+    }
+    doc.head.append(el("style", noteStyles));
     const toc = el("nav"); toc.setAttribute("aria-label", "目录");
     const themes = el("fieldset", undefined, "theme-choice");
     themes.append(el("legend", "阅读模式"));
@@ -373,6 +425,7 @@
       await Promise.all(Array.from(content.querySelectorAll("img[src]"), img => embedImage(img, url, images)));
       doc.body.append(content);
     }
+    doc.body.append(el("script", "(" + fitExportMath.toString() + ")();"));
     return "<!doctype html>\n" + doc.documentElement.outerHTML;
   }
 

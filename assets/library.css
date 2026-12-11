@@ -8,11 +8,67 @@
 .library-tools { border-bottom: 1px solid var(--border-accent); padding-bottom: 1rem; }
 #library :is(select, button) { font: inherit; color: var(--text-primary); }
 #library select {
-  margin-inline-start: .3rem;
-  padding: .35rem .45rem;
-  border: 1px solid var(--border-accent);
+  appearance: none;
+  min-height: 2.5rem;
+  max-width: 100%;
+  margin-inline-start: .6rem;
+  padding: .3rem 1.65rem .3rem .1rem;
+  border: 0;
+  border-bottom: 1px solid var(--text-muted);
+  border-radius: 0;
+  background: linear-gradient(45deg, transparent 50%, currentColor 50%) right .65rem center / .3rem .3rem no-repeat,
+              linear-gradient(135deg, currentColor 50%, transparent 50%) right .35rem center / .3rem .3rem no-repeat;
+  font-size: max(1rem, 16px);
+}
+#library select:hover { border-bottom-color: var(--text-primary); }
+#library select option { color: var(--text-primary); background: var(--bg-primary); }
+#library input:is([type=checkbox], [type=radio]) {
+  appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
   border-radius: .2rem;
+  background: transparent;
+  color: var(--text-primary);
+  vertical-align: middle;
+  cursor: pointer;
+}
+#library input:is([type=checkbox], [type=radio])::before,
+#library input:is([type=checkbox], [type=radio])::after {
+  content: "";
+  grid-area: 1/1;
+  box-sizing: border-box;
+}
+#library input:is([type=checkbox], [type=radio])::before {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--text-muted);
+  border-radius: 3px;
+}
+#library input[type=radio]::before { border-radius: 50%; }
+#library input:is([type=checkbox], [type=radio]):is(:hover, :checked, :indeterminate)::before { border-color: currentColor; }
+#library input[type=checkbox]:is(:checked, :indeterminate)::before { background: currentColor; }
+#library input[type=checkbox]:checked::after {
+  width: 5px;
+  height: 9px;
+  border: solid var(--bg-primary);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+#library input[type=checkbox]:indeterminate::after {
+  width: 8px;
+  height: 2px;
   background: var(--bg-primary);
+}
+#library input[type=radio]:checked::after {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
 }
 #library a { color: var(--text-primary); text-underline-offset: .23em; }
 .library-tools > a, .library-course-head > span, .selection-status { font-size: .95rem; }
@@ -24,23 +80,17 @@
 .library-course-head h3 a { text-decoration: none; }
 .library-course-head h3 a:hover { text-decoration: underline; }
 .library-course-head > span { font-variant-numeric: tabular-nums; color: var(--text-muted); }
-#library input:is([type=checkbox], [type=radio]) {
-  flex: none;
-  width: 1.05rem;
-  height: 1.05rem;
-  accent-color: var(--text-primary);
-  cursor: pointer;
-}
 .library-course details { margin: .15rem 0 0 2.25rem; }
 .library-course summary { width: fit-content; padding: .35rem 0; color: var(--text-secondary); cursor: pointer; }
 .library-chapters { list-style: none; margin: .4rem 0; padding: 0; }
-.library-chapters li { display: flex; gap: .75rem; align-items: baseline; padding: .4rem 0; }
-.library-chapters li a { text-decoration-thickness: 1px; }
+.library-chapters li { display: flex; gap: .55rem; align-items: center; padding: .12rem 0; }
+.library-chapters li a { text-decoration: none; }
+.library-chapters li a:is(:hover, :focus-visible) { text-decoration: underline; }
 #noteExport { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--text-muted); scroll-margin-top: 6rem; }
 #noteExport > p { color: var(--text-secondary); }
 #noteExport fieldset { padding: 0; margin: 1.4rem 0; border: none; }
 #noteExport legend { font-weight: 600; margin-bottom: .5rem; }
-#noteExport fieldset label { display: inline-flex; gap: .45rem; align-items: center; margin: .15rem 1rem .15rem 0; cursor: pointer; }
+#noteExport fieldset label { display: inline-flex; gap: .2rem; align-items: center; margin: .15rem 1rem .15rem 0; cursor: pointer; }
 #kindOptions { margin-bottom: .6rem; }
 .selection-status { justify-content: flex-start; margin: 1rem 0; min-height: 1.8rem; }
 #resetSelection { border: 0; background: transparent; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
@@ -50,7 +100,19 @@
 #emptyCourses { margin-block: 2rem; }
 #library :is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
 @media(max-width: 650px) { .library-course details { margin-left: 1.9rem; } }
+@media (pointer: coarse), (max-width: 650px) {
+  #library select { min-height: 44px; }
+  #library input:is([type=checkbox], [type=radio]) { width: 44px; height: 44px; }
+}
+@media (forced-colors: active) {
+  #library select, #library input:is([type=checkbox], [type=radio]) { appearance: auto; }
+  #library input:is([type=checkbox], [type=radio])::before,
+  #library input:is([type=checkbox], [type=radio])::after { content: none; }
+}
 
 #selectedCourses { display: flex; flex-wrap: wrap; gap: .4rem; }
 #selectedCourses:not(:empty) { margin-bottom: 1rem; }
 #selectedCourses button { padding: .3rem .6rem; background: transparent; border: 1px solid var(--border-accent); border-radius: .2rem; cursor: pointer; }
+
+.concept-entry { color: var(--text-primary); text-underline-offset: .22em; }
+.course-license { margin: 0 auto 2rem; padding: 0 1rem; color: var(--text-muted); font-size: .85rem; }

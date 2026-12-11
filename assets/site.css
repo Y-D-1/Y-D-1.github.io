@@ -423,7 +423,7 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
 }
 
 .is-home .hero {
-  min-height: max(33rem, 88svh);
+  min-height: max(33rem, 100svh);
   padding-block: calc(var(--nav-height) + 3rem) 4rem;
 }
 
@@ -770,7 +770,7 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
 /* Responsive */
 @media (max-width: 800px) {
   .is-home .main-content > .section { grid-template-columns: 1fr; gap: 1.75rem; }
-  .is-home .hero { min-height: max(32rem, 82svh); }
+  .is-home .hero { min-height: max(32rem, 100svh); }
   .is-home .title { margin-bottom: 1.55rem; }
   .link-card { min-height: 62px; }
 }

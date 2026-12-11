@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" class="modern-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta id="themeColorMeta" name="theme-color" content="#ffffff">
+  <meta name="description" content="按概念对照数学课程笔记里的不同定义、适用范围与原文。">
+  <title>笔记全览 · 概念对照 · 鱼栋一</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <script src="/assets/theme.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/reader.css">
+  <link rel="stylesheet" href="/assets/concepts.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/math-layout.js" defer></script>
+  <script src="/assets/concepts.js" defer></script>
+  <noscript><style>
+    .navbar__tools { display: none; }
+    @media (max-width: 768px) {
+      .navbar .nav-links { display: flex; position: static; flex-direction: row; gap: .75rem; padding: 0; background: none; border: 0; }
+      .navbar .nav-links a { width: auto; padding: .4rem .1rem; }
+    }
+  </style></noscript>
+</head>
+<body class="modern-site is-reader concept-page">
+  <div class="site-cursor" aria-hidden="true"><span class="site-cursor-ring"></span><span class="site-cursor-dot"></span></div>
+  <div id="app">
+    <nav class="navbar" aria-label="主导航">
+      <a class="nav-brand" href="/">鱼栋一</a>
+      <div class="nav-links" id="navLinks"><a href="/#about">关于</a><a href="/notes/">笔记</a><a href="/#contact">联系</a></div>
+      <div class="navbar__tools">
+        <button class="theme-toggle" type="button" aria-label="切换日间/夜间模式" title="切换日间/夜间模式">◐</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="导航菜单">☰</button>
+      </div>
+    </nav>
+    <main id="main" class="concept-shell">
+      <header class="concept-header">
+        <a href="/notes/">课程笔记</a>
+        <h1>笔记全览</h1>
+      </header>
+      <section id="conceptFallback" aria-label="概念原文入口">
+        <p id="loadStatus" role="status">可从以下定义进入课程原文。</p>
+        <!-- BEGIN_CONCEPT_FALLBACK --><details><summary>连续性</summary><ul><li><a href="/notes/functional_analysis/chapter-03.html#def:2.1.1">泛函分析 · 定义 2.1.1（连续映射）¶对照定义</a></li><li><a href="/notes/complex_analysis/#def:1.4.3">复分析(H) · 定义 1.4.3（连续性）¶对照定义</a></li></ul></details><details><summary>一致收敛</summary><ul><li><a href="/notes/analysis_3/chapter-09.html#def:8.2.2">数学分析III(H) · 定义 8.2.2（一致收敛）¶对照定义</a></li><li><a href="/notes/complex_analysis/chapter-04.html#def:4.1.3">复分析(H) · 定义 4.1.3（一致收敛）¶对照定义</a></li></ul></details><details><summary>拓扑流形</summary><ul><li><a href="/notes/analysis-on-manifold/chapter-02.html#def:1.1.1">流形上的分析 · 定义 1.1.1（拓扑流形）¶对照定义</a></li><li><a href="/notes/topology/chapter-03.html#def:3.1.1">拓扑学（部分笔记） · 定义 3.1.1（二维拓扑流形（曲面））¶对照定义</a></li></ul></details><details><summary>内积</summary><ul><li><a href="/notes/advanced_algebra_2/chapter-06.html#def:5.2.1">高等代数II(H) · 定义 5.2.1（内积）¶对照定义</a></li><li><a href="/notes/functional_analysis/chapter-05.html#def:4.1.1">泛函分析 · 定义 4.1.1（内积）¶对照定义</a></li><li><a href="/notes/fem/chapter-02.html#def:1.4.3">有限元方法 · 定义 1.4.3¶对照定义</a></li></ul></details><details><summary>完备性与 Banach 空间</summary><ul><li><a href="/notes/functional_analysis/chapter-03.html#def:2.3.3">泛函分析 · 定义 2.3.3（完备度量空间）¶对照定义</a></li><li><a href="/notes/fem/chapter-02.html#def:1.1.3">有限元方法 · 定义 1.1.3¶对照定义</a></li><li><a href="/notes/topology/chapter-02.html#def:2.3.1">拓扑学（部分笔记） · 定义 2.3.1（Hilbert空间）¶对照定义</a></li></ul></details><details><summary>算子范数</summary><ul><li><a href="/notes/functional_analysis/chapter-04.html#def:3.2.2">泛函分析 · 定义 3.2.2（范数）¶对照定义</a></li><li><a href="/notes/analysis_3/chapter-04.html#def:3.3.1">数学分析III(H) · 定义 3.3.1（矩阵范数）¶对照定义</a></li><li><a href="/notes/fem/chapter-02.html#def:1.7.2">有限元方法 · 定义 1.7.2¶对照定义</a></li></ul></details><details><summary>代数对偶与连续对偶</summary><ul><li><a href="/notes/advanced_algebra_2/chapter-05.html#def:4.10.1">高等代数II(H) · 定义 4.10.1（对偶空间）¶对照定义</a></li><li><a href="/notes/fem/chapter-02.html#def:1.7.1">有限元方法 · 定义 1.7.1¶对照定义</a></li></ul></details><details><summary>弱导数与分布导数</summary><ul><li><a href="/notes/fem/chapter-02.html#def:1.2.2">有限元方法 · 定义 1.2.2¶对照定义</a></li><li><a href="/notes/pde/chapter-04.html#def:3.3.1">偏微分方程现代理论 · 定义 3.3.1（广义函数的偏导）¶对照定义</a></li></ul></details><details><summary>Sobolev 空间</summary><ul><li><a href="/notes/variation/#def:1.2.4">变分法 · 定义 1.2.4（Sobolev空间）¶对照定义</a></li><li><a href="/notes/fem/chapter-02.html#def:1.3.2">有限元方法 · 定义 1.3.2（Sobolev Space）¶对照定义</a></li></ul></details><details><summary>弱解</summary><ul><li><a href="/notes/variation/#def:1.3.1">变分法 · 定义 1.3.1¶对照定义</a></li><li><a href="/notes/fem/chapter-06.html#def:5.1.1">有限元方法 · 定义 5.1.1（Weak solution of a scalar conservation law）¶对照定义</a></li></ul></details><details><summary>线性映射</summary><ul><li><a href="/notes/advanced_algebra_2/chapter-05.html#def:4.1.1">高等代数II(H) · 定义 4.1.1（线性映射）¶对照定义</a></li><li><a href="/notes/functional_analysis/chapter-04.html#def:3.2.1">泛函分析 · 定义 3.2.1（线性映射/算子）¶对照定义</a></li></ul></details><details><summary>开映射</summary><ul><li><a href="/notes/analysis_3/chapter-05.html#def:4.3.1">数学分析III(H) · 定义 4.3.1（开映射）¶对照定义</a></li><li><a href="/notes/functional_analysis/chapter-06.html#def:5.3.1">泛函分析 · 定义 5.3.1（开映射）¶对照定义</a></li></ul></details><details><summary>向量场</summary><ul><li><a href="/notes/analysis_3/chapter-07.html#def:6.4.1">数学分析III(H) · 定义 6.4.1（向量场）¶对照定义</a></li><li><a href="/notes/analysis-on-manifold/chapter-04.html#def:3.1.9">流形上的分析 · 定义 3.1.9（光滑切向量场）¶对照定义</a></li></ul></details><details><summary>正则值</summary><ul><li><a href="/notes/analysis-on-manifold/chapter-02.html#def:1.1.5">流形上的分析 · 定义 1.1.5（正则值）¶对照定义</a></li><li><a href="/notes/analysis-on-manifold/chapter-03.html#def:2.2.5">流形上的分析 · 定义 2.2.5（正则值）¶对照定义</a></li><li><a href="/notes/functional_analysis/chapter-07.html#def:6.1.2">泛函分析 · 定义 6.1.2（正则值）¶对照定义</a></li></ul></details><details><summary>紧致性</summary><ul><li><a href="/notes/topology/chapter-02.html#def:2.4.3">拓扑学（部分笔记） · 定义 2.4.3（紧致空间）¶对照定义</a></li><li><a href="/notes/functional_analysis/chapter-03.html#def:2.5.1">泛函分析 · 定义 2.5.1（紧集）¶对照定义</a></li><li><a href="/notes/topology/chapter-02.html#def:2.4.1">拓扑学（部分笔记） · 定义 2.4.1（列紧空间）¶对照定义</a></li></ul></details><details><summary>子空间</summary><ul><li><a href="/notes/topology/#def:1.1.10">拓扑学（部分笔记） · 定义 1.1.10（子空间）¶对照定义</a></li><li><a href="/notes/advanced_algebra_2/chapter-04.html#def:3.2.1">高等代数II(H) · 定义 3.2.1（子空间）¶对照定义</a></li></ul></details><!-- END_CONCEPT_FALLBACK -->
+      </section>
+      <div id="conceptBrowser" class="concept-layout" hidden>
+        <aside class="concept-sidebar" aria-label="概念索引">
+          <div class="concept-modes" role="group" aria-label="索引范围">
+            <button type="button" id="compareMode" aria-pressed="true">多版本对照</button>
+            <button type="button" id="allMode" aria-pressed="false">全部概念</button>
+          </div>
+          <label class="concept-label" for="conceptSearch">搜索概念</label>
+          <input type="search" id="conceptSearch" autocomplete="off" placeholder="输入概念或定义名称">
+          <label class="concept-label" for="conceptCourse">来源课程</label>
+          <select id="conceptCourse"><option value="">全部课程</option></select>
+          <details id="conceptIndex" open>
+            <summary>概念目录 <span id="resultCount" aria-live="polite"></span></summary>
+            <nav aria-label="概念目录">
+              <ul id="conceptList"></ul>
+              <button type="button" id="moreConcepts" hidden>显示更多</button>
+            </nav>
+          </details>
+        </aside>
+        <div id="conceptPanel"></div>
+      </div>
+    </main>
+    <footer class="concept-footer"><span>鱼栋一</span><a href="/notes/">课程笔记</a></footer>
+  </div>
+</body>
+</html>

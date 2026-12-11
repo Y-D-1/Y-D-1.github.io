@@ -8,6 +8,8 @@
 
 在笔记目录勾选课程或章节，通过「导出讲义」可下载含公式与插图的独立 HTML，也可按条目类型摘选并附上证明。每门课的「阅读 PDF」保留打印版入口。
 
+[笔记全览](https://y-d-1.github.io/notes/concepts/) 将各课定义按概念组织，可对照原文、适用条件和同节定理。网页公式使用自托管 Latin Modern Math，打印版沿用各课原模板配色。
+
 作者从 LaTeX 源码库的 `web-notes/build.py` 重新生成章节、插图和 `notes/catalog.json`。将网站检出目录作为参数传入，加上 `--pdf` 会同时编译 `files/` 中的打印版。静态站点可直接部署到 GitHub Pages。
 
 课程笔记仅供学习交流，请勿用于商业用途。界面设计参考 [wexuo/home](https://github.com/wexuo/home) 与 [JieYueGo/me](https://github.com/JieYueGo/me)，沿用原站设计署名。代码许可见 [LICENSE](LICENSE)。

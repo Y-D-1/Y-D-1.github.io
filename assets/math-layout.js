@@ -1,7 +1,9 @@
 (() => {
   "use strict";
-  const container = document.querySelector("#conceptPanel, article.note-reading");
-  if (!container) return;
+  const overview = document.getElementById("overviewArticle");
+  const containers = overview ? [overview, document.getElementById("conceptPanel")].filter(Boolean)
+    : Array.from(document.querySelectorAll("article.note-reading"));
+  if (!containers.length) return;
   let library;
   let queue = Promise.resolve();
   let frame = 0;
@@ -11,7 +13,7 @@
     frame = requestAnimationFrame(() => {
       frame = 0;
       const updates = [];
-      for (const span of container.querySelectorAll("span.math.inline")) {
+      for (const span of containers.flatMap(node => Array.from(node.querySelectorAll("span.math.inline")))) {
         const formula = span.querySelector(":scope > mjx-container, :scope > math");
         const parent = span.closest("p, li, dd, td, th, .note-reading");
         if (!formula || !parent?.clientWidth) continue;
@@ -40,20 +42,24 @@
     return library;
   }
 
-  function typeset() {
+  function typeset(container) {
     if (!container.querySelector(".math > math")) return;
     queue = queue.then(async () => {
       await load();
+      if (!container.isConnected || !container.querySelector(".math > math")) return;
       await window.MathJax.typesetPromise([container]);
       schedule();
       await document.fonts.ready;
       schedule();
+      container.dispatchEvent(new Event("notes:typeset"));
     }).catch(schedule);
   }
 
   window.addEventListener("resize", schedule, {passive: true});
-  container.addEventListener("notes:clear", () => window.MathJax?.typesetClear?.([container]));
-  container.addEventListener("notes:math", typeset);
-  typeset();
+  for (const container of containers) {
+    container.addEventListener("notes:clear", () => window.MathJax?.typesetClear?.([container]));
+    container.addEventListener("notes:math", () => typeset(container));
+    typeset(container);
+  }
   schedule();
 })();

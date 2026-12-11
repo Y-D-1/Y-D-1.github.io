@@ -6,6 +6,13 @@
   const fallback = get("notesList");
   const library = get("library");
   const branchFilter = get("branchFilter");
+  const typeLinks = [...document.querySelectorAll(".library-types a")];
+  const typeNames = { notes: "笔记", exercises: "习题集", all: "资料" };
+  function currentType() {
+    const type = new URL(location.href).searchParams.get("type");
+    return Object.hasOwn(typeNames, type) ? type : "notes";
+  }
+  let activeType = currentType();
   const form = get("noteExport");
   const download = get("downloadNotes");
   const kindLabels = {
@@ -41,12 +48,20 @@
   function filter() {
     const query = input.value.trim().toLowerCase();
     let count = 0;
+    for (const link of typeLinks) {
+      if (link.dataset.type === activeType) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
     if (library.hidden) {
       for (const row of fallback.querySelectorAll("article")) {
         const link = row.querySelector(".course-title a");
-        row.hidden = !row.textContent.toLowerCase().includes(query);
+        const type = row.closest("[data-group]")?.dataset.group || "notes";
+        row.hidden = (activeType !== "all" && activeType !== type) || !row.textContent.toLowerCase().includes(query);
         if (!row.hidden) count++;
         highlight(link, link.textContent, query);
+      }
+      for (const group of fallback.querySelectorAll("[data-group]")) {
+        group.hidden = !group.querySelector("article:not([hidden])");
       }
     } else {
       for (const c of courses) {
@@ -58,7 +73,7 @@
           if (hit) matchedChapter = true;
           highlight(item.link, item.label, query);
         }
-        c.row.hidden = (branchFilter.value && branchFilter.value !== c.branch) || !(matchedCourse || matchedChapter);
+        c.row.hidden = (activeType !== "all" && c.type !== activeType) || (branchFilter.value && branchFilter.value !== c.branch) || !(matchedCourse || matchedChapter);
         if (!c.row.hidden) count++;
         if (query && matchedChapter && !matchedCourse) c.details.open = true;
         highlight(c.link, c.title, query);
@@ -70,8 +85,8 @@
     }
     get("clearSearch").hidden = !input.value;
     get("searchResults").textContent = query || branchFilter.value
-      ? "找到 " + count + " 门课程。"
-      : library.hidden ? "支持按课程中文名搜索。" : "共 " + count + " 门课程，可搜索课程名或章节名。";
+      ? "找到 " + count + " 份" + typeNames[activeType] + "。"
+      : "共 " + count + " 份" + typeNames[activeType] + "。";
   }
 
   function kinds() {
@@ -94,12 +109,13 @@
         const chip = el("button", c.title + " ×");
         chip.type = "button";
         chip.disabled = exporting;
-        chip.setAttribute("aria-label", "移除已选课程：" + c.title);
+        chip.setAttribute("aria-label", "移除已选资料：" + c.title);
         chip.addEventListener("click", () => {
           for (const item of c.chapters) selected.delete(item.url);
           get("exportMessage").textContent = "";
           updateSelection();
-          const next = get("selectedCourses").querySelector("button") || c.box;
+          const next = get("selectedCourses").querySelector("button")
+            || (c.row.hidden ? typeLinks.find(link => link.dataset.type === activeType) : c.box);
           next.focus();
         });
         chips.append(chip);
@@ -109,7 +125,7 @@
     const partial = form.elements.scope.value === "selected";
     get("kindPicker").hidden = !partial;
     get("selectionCount").textContent = selected.size
-      ? "已选 " + chosenCourses + " 门课程，" + selected.size + " 个章节" : "尚未选择章节";
+      ? "已选 " + chosenCourses + " 份资料，" + selected.size + " 个章节" : "尚未选择章节";
     get("resetSelection").disabled = !selected.size || exporting;
     download.disabled = exporting || !selected.size || (partial && !kinds().size);
   }
@@ -120,10 +136,11 @@
   }
 
   function courseEntry(course) {
-    const c = { ...course };
+    const c = { ...course, type: course.type || "notes" };
     c.row = el("article", undefined, "library-course");
+    c.row.dataset.type = c.type;
     const head = el("div", undefined, "library-course-head");
-    c.box = checkbox("选择整门课程：" + c.title);
+    c.box = checkbox("选择整本：" + c.title);
     const title = el("h3");
     c.link = el("a", c.title);
     c.link.href = "/notes/" + encodeURIComponent(c.slug) + "/";
@@ -356,7 +373,7 @@
   }
 
   async function standalone(pages) {
-    const doc = document.implementation.createHTMLDocument("课程笔记选集");
+    const doc = document.implementation.createHTMLDocument("课程资料选集");
     doc.documentElement.lang = "zh-CN";
     const charset = el("meta"); charset.setAttribute("charset", "utf-8");
     const viewport = el("meta"); viewport.name = "viewport"; viewport.content = "width=device-width, initial-scale=1";
@@ -393,7 +410,7 @@
       label.append(radio, text);
       themes.append(label);
     }
-    doc.body.append(el("h1", "课程笔记选集"), themes, toc);
+    doc.body.append(el("h1", "课程资料选集"), themes, toc);
     const { targets, courseRefs } = buildAnchors(pages);
     const images = new Map();
     let previous, list;
@@ -450,10 +467,10 @@
       const html = await standalone(pages);
       const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
       const link = el("a");
-      link.href = url; link.download = "课程笔记选集.html";
+      link.href = url; link.download = "课程资料选集.html";
       document.body.append(link); link.click(); link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 60000);
-      message.textContent = "已生成离线讲义，包含 " + pages.length + " 个章节。";
+      message.textContent = "已生成离线资料，包含 " + pages.length + " 个章节。";
     } catch (err) {
       message.textContent = "导出失败。" + err.message + "。请重试。";
     } finally {
@@ -462,6 +479,23 @@
     }
   }
 
+  for (const link of typeLinks) {
+    const type = link.dataset.type;
+    const url = new URL(location.href);
+    url.hash = "";
+    if (type === "notes") url.searchParams.delete("type");
+    else url.searchParams.set("type", type);
+    link.href = url.href;
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (activeType === type) return;
+      history.pushState(null, "", link.href);
+      activeType = type;
+      filter();
+    });
+  }
+  addEventListener("popstate", () => { activeType = currentType(); filter(); });
   input.addEventListener("input", filter);
   get("clearSearch").addEventListener("click", () => { input.value = ""; filter(); input.focus(); });
   branchFilter.addEventListener("change", filter);
@@ -469,5 +503,5 @@
   get("resetSelection").addEventListener("click", () => { selected.clear(); get("exportMessage").textContent = ""; updateSelection(); });
   form.addEventListener("submit", exportNotes);
   filter();
-  loadLibrary().catch(() => { get("searchResults").textContent = "导出目录暂时不可用，可继续搜索和阅读下方课程。"; });
+  loadLibrary().catch(() => { get("searchResults").textContent = "导出目录暂时不可用，可继续搜索和阅读下方资料。"; });
 })();

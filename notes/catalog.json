@@ -3,6 +3,7 @@
     {
       "slug": "analysis_3",
       "title": "数学分析III(H)",
+      "type": "notes",
       "branch": "分析",
       "year": "2025",
       "chapters": [
@@ -65,6 +66,7 @@
     {
       "slug": "complex_analysis",
       "title": "复分析(H)",
+      "type": "notes",
       "branch": "分析",
       "year": "2026",
       "chapters": [
@@ -121,6 +123,7 @@
     {
       "slug": "functional_analysis",
       "title": "泛函分析",
+      "type": "notes",
       "branch": "分析",
       "year": "2025",
       "chapters": [
@@ -167,14 +170,8 @@
           "url": "/notes/functional_analysis/chapter-07.html"
         },
         {
-          "number": 7,
-          "order": 8,
-          "title": "习题",
-          "url": "/notes/functional_analysis/chapter-08.html"
-        },
-        {
           "number": null,
-          "order": 9,
+          "order": 8,
           "title": "参考文献",
           "url": "/notes/functional_analysis/chapter-09.html"
         }
@@ -183,6 +180,7 @@
     {
       "slug": "algebra_1",
       "title": "代数学I(H)",
+      "type": "notes",
       "branch": "代数",
       "year": "2025",
       "chapters": [
@@ -215,6 +213,7 @@
     {
       "slug": "advanced_algebra_2",
       "title": "高等代数II(H)",
+      "type": "notes",
       "branch": "代数",
       "year": "2024",
       "chapters": [
@@ -265,6 +264,7 @@
     {
       "slug": "topology",
       "title": "拓扑学（部分笔记）",
+      "type": "notes",
       "branch": "几何与拓扑",
       "year": "2025",
       "chapters": [
@@ -291,6 +291,7 @@
     {
       "slug": "analysis-on-manifold",
       "title": "流形上的分析",
+      "type": "notes",
       "branch": "几何与拓扑",
       "year": "2025",
       "chapters": [
@@ -341,18 +342,13 @@
           "order": 8,
           "title": "曲率(Curvature)",
           "url": "/notes/analysis-on-manifold/chapter-08.html"
-        },
-        {
-          "number": 8,
-          "order": 9,
-          "title": "习题与试题",
-          "url": "/notes/analysis-on-manifold/chapter-09.html"
         }
       ]
     },
     {
       "slug": "pde",
       "title": "偏微分方程现代理论",
+      "type": "notes",
       "branch": "微分方程与数值方法",
       "year": "2026",
       "chapters": [
@@ -403,6 +399,7 @@
     {
       "slug": "variation",
       "title": "变分法",
+      "type": "notes",
       "branch": "微分方程与数值方法",
       "year": "2026",
       "chapters": [
@@ -441,6 +438,7 @@
     {
       "slug": "fem",
       "title": "有限元方法",
+      "type": "notes",
       "branch": "微分方程与数值方法",
       "year": "2026",
       "chapters": [
@@ -479,6 +477,270 @@
           "order": 6,
           "title": "Discontinuous Galerkin Methods for Time-Dependent Conservation Laws",
           "url": "/notes/fem/chapter-06.html"
+        }
+      ]
+    },
+    {
+      "slug": "analysis_3-exercises",
+      "title": "数学分析 III 习题集",
+      "type": "exercises",
+      "branch": "分析",
+      "year": "2025",
+      "chapters": [
+        {
+          "number": 1,
+          "order": 1,
+          "title": "欧式空间ℝn",
+          "url": "/notes/analysis_3-exercises/"
+        },
+        {
+          "number": 2,
+          "order": 2,
+          "title": "多元映射的连续性",
+          "url": "/notes/analysis_3-exercises/chapter-02.html"
+        },
+        {
+          "number": 3,
+          "order": 3,
+          "title": "多元映射的可微性与微分",
+          "url": "/notes/analysis_3-exercises/chapter-03.html"
+        },
+        {
+          "number": 4,
+          "order": 4,
+          "title": "逆映射定理，隐函数定理及其应用",
+          "url": "/notes/analysis_3-exercises/chapter-04.html"
+        },
+        {
+          "number": 5,
+          "order": 5,
+          "title": "多元函数积分学",
+          "url": "/notes/analysis_3-exercises/chapter-05.html"
+        },
+        {
+          "number": 6,
+          "order": 6,
+          "title": "曲线和曲线积分",
+          "url": "/notes/analysis_3-exercises/chapter-06.html"
+        },
+        {
+          "number": 7,
+          "order": 7,
+          "title": "曲面和曲面积分",
+          "url": "/notes/analysis_3-exercises/chapter-07.html"
+        },
+        {
+          "number": 8,
+          "order": 8,
+          "title": "参变量函数族和含参变量积分",
+          "url": "/notes/analysis_3-exercises/chapter-08.html"
+        }
+      ]
+    },
+    {
+      "slug": "functional_analysis-exercises",
+      "title": "泛函分析习题集",
+      "type": "exercises",
+      "branch": "分析",
+      "year": "2025",
+      "chapters": [
+        {
+          "number": null,
+          "order": 1,
+          "title": "第一次作业(1.1至2.2)",
+          "url": "/notes/functional_analysis-exercises/"
+        },
+        {
+          "number": null,
+          "order": 2,
+          "title": "第二次作业(2.3至2.4)",
+          "url": "/notes/functional_analysis-exercises/chapter-02.html"
+        },
+        {
+          "number": null,
+          "order": 3,
+          "title": "第三次作业(2.4至3.1)",
+          "url": "/notes/functional_analysis-exercises/chapter-03.html"
+        },
+        {
+          "number": null,
+          "order": 4,
+          "title": "第四次作业(3.1至3.2)",
+          "url": "/notes/functional_analysis-exercises/chapter-04.html"
+        },
+        {
+          "number": null,
+          "order": 5,
+          "title": "第五次作业(3.2)",
+          "url": "/notes/functional_analysis-exercises/chapter-05.html"
+        },
+        {
+          "number": null,
+          "order": 6,
+          "title": "第六次作业(3.2)",
+          "url": "/notes/functional_analysis-exercises/chapter-06.html"
+        },
+        {
+          "number": null,
+          "order": 7,
+          "title": "第七次作业(3.3)",
+          "url": "/notes/functional_analysis-exercises/chapter-07.html"
+        },
+        {
+          "number": null,
+          "order": 8,
+          "title": "第八次作业(4.1至4.2)",
+          "url": "/notes/functional_analysis-exercises/chapter-08.html"
+        },
+        {
+          "number": null,
+          "order": 9,
+          "title": "第九次作业(4.3至4.4)",
+          "url": "/notes/functional_analysis-exercises/chapter-09.html"
+        },
+        {
+          "number": null,
+          "order": 10,
+          "title": "第十次作业(5.1至5.3)",
+          "url": "/notes/functional_analysis-exercises/chapter-10.html"
+        },
+        {
+          "number": null,
+          "order": 11,
+          "title": "第十一次作业(6.1至6.2)",
+          "url": "/notes/functional_analysis-exercises/chapter-11.html"
+        },
+        {
+          "number": null,
+          "order": 12,
+          "title": "参考文献",
+          "url": "/notes/functional_analysis-exercises/chapter-12.html"
+        }
+      ]
+    },
+    {
+      "slug": "analysis-on-manifold-exercises",
+      "title": "流形上的分析习题与试题",
+      "type": "exercises",
+      "branch": "几何与拓扑",
+      "year": "2025",
+      "chapters": [
+        {
+          "number": null,
+          "order": 1,
+          "title": "Week 1",
+          "url": "/notes/analysis-on-manifold-exercises/"
+        },
+        {
+          "number": null,
+          "order": 2,
+          "title": "Week 2",
+          "url": "/notes/analysis-on-manifold-exercises/chapter-02.html"
+        },
+        {
+          "number": null,
+          "order": 3,
+          "title": "Week 3",
+          "url": "/notes/analysis-on-manifold-exercises/chapter-03.html"
+        },
+        {
+          "number": null,
+          "order": 4,
+          "title": "Week 4",
+          "url": "/notes/analysis-on-manifold-exercises/chapter-04.html"
+        },
+        {
+          "number": null,
+          "order": 5,
+          "title": "Week 5",
+          "url": "/notes/analysis-on-manifold-exercises/chapter-05.html"
+        },
+        {
+          "number": null,
+          "order": 6,
+          "title": "Week 6",
+          "url": "/notes/analysis-on-manifold-exercises/chapter-06.html"
+        },
+        {
+          "number": null,
+          "order": 7,
+          "title": "Week 8",
+          "url": "/notes/analysis-on-manifold-exercises/chapter-07.html"
+        },
+        {
+          "number": null,
+          "order": 8,
+          "title": "期中考试",
+          "url": "/notes/analysis-on-manifold-exercises/chapter-08.html"
+        },
+        {
+          "number": null,
+          "order": 9,
+          "title": "Week 10",
+          "url": "/notes/analysis-on-manifold-exercises/chapter-09.html"
+        },
+        {
+          "number": null,
+          "order": 10,
+          "title": "Week 12",
+          "url": "/notes/analysis-on-manifold-exercises/chapter-10.html"
+        },
+        {
+          "number": null,
+          "order": 11,
+          "title": "Week 13",
+          "url": "/notes/analysis-on-manifold-exercises/chapter-11.html"
+        }
+      ]
+    },
+    {
+      "slug": "differential-geometry-exercises",
+      "title": "微分几何习题解答（部分）",
+      "type": "exercises",
+      "branch": "几何与拓扑",
+      "year": "2025",
+      "chapters": [
+        {
+          "number": 1,
+          "order": 1,
+          "title": "曲线",
+          "url": "/notes/differential-geometry-exercises/"
+        },
+        {
+          "number": 2,
+          "order": 2,
+          "title": "曲面与度量",
+          "url": "/notes/differential-geometry-exercises/chapter-02.html"
+        },
+        {
+          "number": 3,
+          "order": 3,
+          "title": "曲面的曲率",
+          "url": "/notes/differential-geometry-exercises/chapter-03.html"
+        },
+        {
+          "number": 4,
+          "order": 4,
+          "title": "曲面论基本定理",
+          "url": "/notes/differential-geometry-exercises/chapter-04.html"
+        },
+        {
+          "number": 5,
+          "order": 5,
+          "title": "内蕴几何初步",
+          "url": "/notes/differential-geometry-exercises/chapter-05.html"
+        },
+        {
+          "number": 6,
+          "order": 6,
+          "title": "整体曲面",
+          "url": "/notes/differential-geometry-exercises/chapter-06.html"
+        },
+        {
+          "number": 7,
+          "order": 7,
+          "title": "微分流形",
+          "url": "/notes/differential-geometry-exercises/chapter-07.html"
         }
       ]
     }

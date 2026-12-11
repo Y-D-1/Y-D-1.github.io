@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff" id="themeColorMeta">
-  <meta name="description" content="浏览、搜索并下载鱼栋一在华东师范大学的数学课程笔记。">
-  <title>课程笔记 · 鱼栋一</title>
+  <meta name="description" content="浏览、搜索并下载鱼栋一的数学课程笔记与习题集。">
+  <title>课程资料 · 鱼栋一</title>
   <script src="/assets/theme.js"></script>
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
   <link rel="icon" sizes="32x32" href="/images/favicon-32x32.png">
@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="/assets/notes.css">
   <link rel="stylesheet" href="/assets/library.css">
   <noscript><style>
-    .notes-search, .navbar__tools { display: none; }
+    .notes-search, .navbar__tools, .all-resources { display: none; }
     .section { opacity: 1; transform: none; }
     @media (max-width: 768px) {
       .navbar .nav-links { display: flex; position: static; flex-direction: row; gap: .75rem; padding: 0; background: none; border: 0; }
@@ -57,16 +57,21 @@
   <main class="main-content page-shell notes-shell" id="main">
     <header class="page-header">
       <a class="notes-trail" href="/">返回首页</a>
-      <h1 class="page-title">课程笔记</h1>
+      <h1 class="page-title">课程资料</h1>
       <p class="notes-page-lead"><a class="concept-entry" href="/notes/concepts/">笔记全览 · 按概念对照定义 →</a></p>
     </header>
-    <section class="notes-search" role="search" aria-label="搜索课程">
+    <nav class="library-types" aria-label="资料分类">
+      <a href="#lecture-notes" data-type="notes">课程笔记</a>
+      <a href="#workbooks" data-type="exercises">习题集</a>
+      <a href="#notesList" data-type="all" class="all-resources">全部资料</a>
+    </nav>
+    <section class="notes-search" role="search" aria-label="搜索资料">
       <div class="notes-search-row">
-        <label class="notes-sr-only" for="courseSearch">搜索课程</label>
-        <input type="search" id="courseSearch" placeholder="搜索课程，例如：数学分析、泛函分析">
+        <label class="notes-sr-only" for="courseSearch">搜索课程或章节</label>
+        <input type="search" id="courseSearch" placeholder="搜索课程名或章节名">
         <button id="clearSearch" type="button" hidden>清除</button>
       </div>
-      <p id="searchResults" class="search-results" aria-live="polite">支持按课程中文名搜索。</p>
+      <p id="searchResults" class="search-results" aria-live="polite">可按课程名搜索。</p>
     </section>
     <div id="library" hidden>
       <div class="library-tools">
@@ -74,10 +79,10 @@
         <a href="#noteExport">导出所选内容</a>
       </div>
       <div id="courseGroups"></div>
-      <p id="emptyCourses" hidden>没有符合条件的课程。</p>
+      <p id="emptyCourses" hidden>没有符合条件的资料。</p>
       <form id="noteExport" aria-labelledby="exportTitle">
-        <h2 id="exportTitle">导出讲义</h2>
-        <p>勾选课程或章节，可将多门课的内容合并为一个离线 HTML 文件。</p>
+        <h2 id="exportTitle">导出所选资料</h2>
+        <p>勾选整本或指定章节，可将笔记与习题合并为一个离线 HTML 文件。</p>
         <fieldset>
           <legend>收录范围</legend>
           <label><input type="radio" name="scope" value="full" checked>章节全文</label>
@@ -92,52 +97,74 @@
           <span aria-live="polite" id="selectionCount">尚未选择章节</span>
           <button type="button" id="resetSelection" disabled>清空选择</button>
         </div>
-        <div id="selectedCourses" aria-label="已选课程"></div>
+        <div id="selectedCourses" aria-label="已选资料"></div>
         <button type="submit" class="export-action" id="downloadNotes" disabled>下载 HTML</button>
         <p id="exportMessage" role="status" aria-live="polite"></p>
       </form>
     </div>
     <div class="notes-list" id="notesList">
-      <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/analysis_3/">数学分析III(H)</a></h2>
-        <div class="course-meta"><span>分析</span><span>9 章</span><span>2025</span></div>
-      </article>
-      <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/complex_analysis/">复分析(H)</a></h2>
-        <div class="course-meta"><span>分析</span><span>8 章</span><span>2026</span></div>
-      </article>
-      <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/functional_analysis/">泛函分析</a></h2>
-        <div class="course-meta"><span>分析</span><span>9 章</span><span>2025</span></div>
-      </article>
-      <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/algebra_1/">代数学I(H)</a></h2>
-        <div class="course-meta"><span>代数</span><span>4 章</span><span>2025</span></div>
-      </article>
-      <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/advanced_algebra_2/">高等代数II(H)</a></h2>
-        <div class="course-meta"><span>代数</span><span>7 章</span><span>2024</span></div>
-      </article>
-      <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/topology/">拓扑学（部分笔记）</a></h2>
-        <div class="course-meta"><span>几何与拓扑</span><span>3 章</span><span>2025</span></div>
-      </article>
-      <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/analysis-on-manifold/">流形上的分析</a></h2>
-        <div class="course-meta"><span>几何与拓扑</span><span>9 章</span><span>2025</span></div>
-      </article>
-      <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/pde/">偏微分方程现代理论</a></h2>
-        <div class="course-meta"><span>微分方程与数值方法</span><span>7 章</span><span>2026</span></div>
-      </article>
-      <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/variation/">变分法</a></h2>
-        <div class="course-meta"><span>微分方程与数值方法</span><span>5 章</span><span>2026</span></div>
-      </article>
-      <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/fem/">有限元方法</a></h2>
-        <div class="course-meta"><span>微分方程与数值方法</span><span>6 章</span><span>2026</span></div>
-      </article>
+      <section class="library-fallback-group" id="lecture-notes" data-group="notes">
+        <h2>课程笔记</h2>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/analysis_3/">数学分析III(H)</a></h3>
+          <div class="course-meta"><span>分析</span><span>2025</span></div>
+        </article>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/complex_analysis/">复分析(H)</a></h3>
+          <div class="course-meta"><span>分析</span><span>2026</span></div>
+        </article>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/functional_analysis/">泛函分析</a></h3>
+          <div class="course-meta"><span>分析</span><span>2025</span></div>
+        </article>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/algebra_1/">代数学I(H)</a></h3>
+          <div class="course-meta"><span>代数</span><span>2025</span></div>
+        </article>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/advanced_algebra_2/">高等代数II(H)</a></h3>
+          <div class="course-meta"><span>代数</span><span>2024</span></div>
+        </article>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/topology/">拓扑学（部分笔记）</a></h3>
+          <div class="course-meta"><span>几何与拓扑</span><span>2025</span></div>
+        </article>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/analysis-on-manifold/">流形上的分析</a></h3>
+          <div class="course-meta"><span>几何与拓扑</span><span>2025</span></div>
+        </article>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/pde/">偏微分方程现代理论</a></h3>
+          <div class="course-meta"><span>微分方程与数值方法</span><span>2026</span></div>
+        </article>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/variation/">变分法</a></h3>
+          <div class="course-meta"><span>微分方程与数值方法</span><span>2026</span></div>
+        </article>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/fem/">有限元方法</a></h3>
+          <div class="course-meta"><span>微分方程与数值方法</span><span>2026</span></div>
+        </article>
+      </section>
+      <section class="library-fallback-group" id="workbooks" data-group="exercises">
+        <h2>习题集</h2>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/analysis_3-exercises/">数学分析 III 习题集</a></h3>
+          <div class="course-meta"><span>分析</span><span>2025</span></div>
+        </article>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/functional_analysis-exercises/">泛函分析习题集</a></h3>
+          <div class="course-meta"><span>分析</span><span>2025</span></div>
+        </article>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/analysis-on-manifold-exercises/">流形上的分析习题与试题</a></h3>
+          <div class="course-meta"><span>几何与拓扑</span><span>2025</span></div>
+        </article>
+        <article class="note-course-item">
+          <h3 class="course-title"><a href="/notes/differential-geometry-exercises/">微分几何习题解答（部分）</a></h3>
+          <div class="course-meta"><span>几何与拓扑</span><span>2025</span></div>
+        </article>
+      </section>
     </div>
   </main>
     <p class="course-license">课程笔记仅供交流学习使用，请勿用于商业用途。</p>

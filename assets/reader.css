@@ -1,0 +1,48 @@
+.is-reader { --note-ink: #000; }
+[data-theme="dark"] .is-reader { --note-ink: #fff; }
+.reader-shell { width: 100%; min-width: 0; max-width: 51rem; margin: 0 auto; padding: 7.5rem 2rem 4rem; }
+.reader-header { margin-bottom: 2.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-accent); }
+.reader-crumbs, .reader-tools { display: flex; gap: .85rem; align-items: baseline; font-size: .88rem; color: var(--text-secondary); }
+.reader-shell a { color: inherit; text-underline-offset: .2em; }
+.reader-header h1 { margin: .6rem 0 1.2rem; font-size: clamp(1.65rem,4vw,2.3rem); line-height: 1.3; letter-spacing: -.025em; }
+.reader-tools { justify-content: space-between; }
+.reader-tools > a { flex: none; }
+.reader-tools details { flex: 1; }
+.reader-tools summary { width: fit-content; cursor: pointer; }
+.has-custom-cursor .reader-tools summary { cursor: none; }
+.reader-tools ol { padding: .75rem 0 0 1.6rem; line-height: 1.9; }
+.reader-tools [aria-current="page"] { font-weight: 700; color: var(--note-ink); }
+.note-reading { line-height: 1.9; font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif; font-size: 1.04rem; overflow-wrap: break-word; }
+.note-reading h2, .note-reading h3, .note-reading h4, .theorem-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; line-height: 1.55; }
+.note-reading h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 1.3rem; }
+.note-reading h3 { font-size: 1.32rem; margin: 2rem 0 1rem; }
+.note-reading h4 { font-size: 1.1rem; margin: 1.4rem 0 .7rem; }
+.note-reading p, .note-reading ul, .note-reading ol { margin: .7em 0; }
+.note-reading ol,.note-reading ul { padding-inline-start: 1.55rem; }
+.note-reading ol ol,.note-reading ul ul { margin-block: .3rem; }
+.note-reading img { display: inline-block; height: auto; max-width: 100%; vertical-align: middle; background: white; }
+.note-reading table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1rem 0; }
+.note-reading th,.note-reading td { border-bottom: 1px solid var(--border); padding: .25rem .55rem; }
+.note-reading .math.display { display: block; max-width: 100%; overflow-x: auto; padding: .5em 0; margin: .25em 0; }
+.note-reading .math.display math { width: max-content; min-width: 100%; }
+.note-reading .math.inline { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+.note-reading .theorem-block { color: var(--note-ink); border-inline-start: 1px solid var(--note-ink); margin: 1.6rem 0; padding: .05rem 0 .05rem 1rem; }
+.theorem-block > :first-child { margin-top: 0; }
+.theorem-block > :last-child { margin-bottom: 0; }
+.note-reading .theorem-title { margin: 0 0 .5rem; }
+.note-reading .permalink { font-size: .82em; font-weight: normal; padding: 0 .4em; text-decoration: none; opacity: 0; }
+.theorem-block:hover > .theorem-title .permalink, .permalink:focus-visible { opacity: .7; }
+.note-reading [id] { scroll-margin-top: 5rem; }
+.note-reading :target { outline: 1px dotted var(--note-ink); outline-offset: .3rem; }
+.reader-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem; margin-top: 3rem; border-top: 1px solid var(--border-accent); padding-top: 1.25rem; }
+.reader-next small { display: block; color: var(--text-muted); }
+@media(max-width: 600px) { .reader-shell { padding: 6rem 1.15rem 3rem; } .note-reading { font-size: 1rem; } }
+@media print { .navbar,.reader-tools,.reader-next,.site-cursor,.permalink { display: none; } .reader-shell { padding: 0; max-width: none; } html[data-theme] .is-reader { --note-ink: #000; --text-primary: #000; --text-secondary: #222; --text-muted: #333; color: #000; background: #fff; } }
+.reader-sections { margin: -1rem 0 1.7rem; color: var(--text-secondary); font-size: .9rem; }
+.reader-sections summary { width: fit-content; cursor: pointer; }
+.has-custom-cursor .reader-sections summary { cursor: none; }
+.reader-sections ul { padding: .5rem 0 0 1.45rem; line-height: 1.9; }
+.related-chapters { display: grid; gap: .3rem; margin: 2.5rem 0 0; font-size: .9rem; }
+.related-chapters span { color: var(--text-muted); }
+.related-chapters + .reader-next { margin-top: 1.2rem; }
+.note-reading .equation-number { display: block; margin-top: .1rem; color: var(--text-secondary); text-align: right; font-variant-numeric: tabular-nums; font-size: .85em; }

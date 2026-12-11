@@ -1,92 +1,60 @@
 <!doctype html>
-<html lang="zh-CN" class="modern-html" data-theme="light">
+<html lang="zh-CN" data-theme="light" class="modern-html">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff" id="themeColorMeta">
-  <meta name="description" content="ECNU · 泛函分析课程笔记，可在线预览或下载 PDF。">
-  <title>泛函分析 · 鱼栋一</title>
-  <script src="/assets/theme.js"></script>
-  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
-  <link rel="icon" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png">
-  <link rel="manifest" href="/images/manifest.json">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Orbitron:wght@500;600;700&amp;display=swap">
-  <style>.social-icon::before { content: attr(data-fallback); font-style: normal; }</style>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/notes.css">
-  <noscript><style>.section { opacity: 1; transform: none; }</style></noscript>
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
-  <script src="/assets/site.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta id="themeColorMeta" name="theme-color" content="#ffffff">
+<title>绪论 · 泛函分析 · 鱼栋一</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"><script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/reader.css">
+<script src="/assets/site.js" defer></script>
 </head>
-<body class="modern-site">
-  <div class="site-cursor" aria-hidden="true">
-    <span class="site-cursor-ring"></span>
-    <span class="site-cursor-dot"></span>
-  </div>
-  <div id="particles-js" aria-hidden="true"></div>
-  <div class="glow-orb orb-1" aria-hidden="true"></div>
-  <div class="glow-orb orb-2" aria-hidden="true"></div>
-
-  <div id="app">
-    <nav class="navbar" aria-label="主导航">
-      <a class="nav-brand" href="/">鱼栋一</a>
-      <div class="nav-links" id="navLinks">
-        <a href="/#about">关于</a>
-        <a href="/notes/" aria-current="page">笔记</a>
-        <a href="/#contact">联系</a>
-      </div>
-      <div class="navbar__tools">
-        <button class="theme-toggle" type="button" aria-label="切换日间/夜间模式" title="切换日间/夜间模式">◐</button>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="导航菜单">☰</button>
-      </div>
-    </nav>
-
-  <main class="main-content page-shell notes-shell" id="main">
-    <header class="page-header">
-      <nav class="notes-trail" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/notes/">课程笔记</a></nav>
-      <h1 class="page-title">泛函分析</h1>
-      <div class="page-meta"><span>ECNU</span><time datetime="2025-12-16">2025-12-16</time><span>Undergraduate course</span></div>
-    </header>
-    <section class="note-pdf-viewer" aria-label="泛函分析 PDF 预览">
-      <div class="note-pdf-viewer__toolbar">
-        <h2>PDF 预览</h2>
-        <div class="note-pdf-viewer__actions">
-          <a class="note-pdf-viewer__btn" href="/files/Functional-analysis.pdf" target="_blank" rel="noopener noreferrer">全屏预览</a>
-          <a class="note-pdf-viewer__btn" href="/files/Functional-analysis.pdf" download>下载 PDF</a>
-        </div>
-      </div>
-      <iframe src="/files/Functional-analysis.pdf#view=FitH&amp;toolbar=0&amp;navpanes=0" title="泛函分析 PDF 笔记" loading="lazy" allowfullscreen></iframe>
-    </section>
-  </main>
-    <footer id="contact" class="footer">
-      <div class="footer-content">
-        <div class="footer-info">
-          <h3>鱼栋一</h3>
-          <p>存放笔记，分享数学</p>
-        </div>
-        <div class="footer-contact">
-          <h4>Connect</h4>
-          <div class="contact-items">
-            <a href="https://github.com/Y-D-1" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill" aria-hidden="true"></i> GitHub</a>
-            <a href="https://www.zhihu.com/people/xuan-xiao-yu-dong-yi" target="_blank" rel="noopener noreferrer"><i class="ri-zhihu-fill" aria-hidden="true"></i> 知乎</a>
-            <a href="https://xhslink.com/m/1XftYIhDQDS" target="_blank" rel="noopener noreferrer"><i class="ri-heart-line" aria-hidden="true"></i> 小红书</a>
-            <a href="mailto:jp20103117@163.com"><i class="ri-mail-fill" aria-hidden="true"></i> Email</a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p class="copyright-main">© 2026 鱼栋一</p>
-        <p class="copyright-sub"><a href="https://github.com/Y-D-1/Y-D-1.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-        <p class="design-credits">界面设计参考
-          <a href="https://github.com/wexuo/home" target="_blank" rel="noopener noreferrer">wexuo/home</a>
-          与 <a href="https://github.com/JieYueGo/me" target="_blank" rel="noopener noreferrer">JieYueGo/me</a>（MIT）。
-        </p>
-      </div>
-    </footer>
-  </div>
-</body>
-</html>
+<body class="modern-site is-reader">
+<div class="site-cursor" aria-hidden="true"><span class="site-cursor-ring"></span><span class="site-cursor-dot"></span></div>
+<div id="app"><nav class="navbar" aria-label="主导航"><a class="nav-brand" href="/">鱼栋一</a><div class="nav-links" id="navLinks"><a href="/#about">关于</a><a href="/notes/" aria-current="page">笔记</a><a href="/#contact">联系</a></div><div class="navbar__tools"><button class="theme-toggle" type="button" aria-label="切换日间/夜间模式">◐</button><button class="nav-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="导航菜单">☰</button></div></nav>
+<main id="main" class="reader-shell"><header class="reader-header"><nav class="reader-crumbs" aria-label="所在位置"><a href="/notes/">课程笔记</a><span aria-hidden="true">/</span><span>分析</span></nav>
+<h1>泛函分析</h1><div class="reader-tools"><details><summary>课程目录 · 1 / 9</summary><ol><li><a href="/notes/functional_analysis/" aria-current="page">绪论</a></li><li><a href="/notes/functional_analysis/chapter-02.html">度量空间</a></li><li><a href="/notes/functional_analysis/chapter-03.html">连续映射</a></li><li><a href="/notes/functional_analysis/chapter-04.html">赋范空间和连续线性映射</a></li><li><a href="/notes/functional_analysis/chapter-05.html">Hilbert空间</a></li><li><a href="/notes/functional_analysis/chapter-06.html">Baire纲定理及其应用</a></li><li><a href="/notes/functional_analysis/chapter-07.html">连续线性算子的谱</a></li><li><a href="/notes/functional_analysis/chapter-08.html">习题</a></li><li><a href="/notes/functional_analysis/chapter-09.html">参考文献</a></li></ol></details><a href="/files/Functional-analysis.pdf">阅读 PDF</a></div></header>
+<article class="note-reading" data-course="functional_analysis" data-branch="分析" data-chapter="1"><h2 class="unnumbered" id="绪论">绪论</h2>
+<p>在先前的学习过程中，包括<em>数学分析，高等代数，解析几何</em>等课中，研究的对象均为<strong>有限维</strong>空间上的函数，在本课程中，我们会探讨进一步的推广，即到<strong>无限维</strong>.</p>
+<ul>
+<li><p>探究一般的，本质的东西；</p></li>
+<li><p>抽象化、一般化、几何化；</p></li>
+<li><p>无限维空间中的映射及运算.</p></li>
+</ul>
+<p>本课程为华东师范大学23级数学非师范专业本科生限制性选修，主讲老师为何小清教授.<br>
+主要参考书为《泛函分析讲义》<a href="/notes/functional_analysis/chapter-09.html#bib-fanhan">[1]</a>许全华、马涛、尹智</p>
+<h3 class="unnumbered" id="符号说明">符号说明</h3>
+<p>本笔记中多数符号第一次出现时均有说明，以下为部分常用符号</p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">K</mi></mrow><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">R</mi></mrow><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">C</mi></mrow></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>χ</mi><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mrow data-mjx-texclass="ORD"><mn mathvariant="double-struck">1</mn></mrow></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>H</mi><mo>∗</mo></msup></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>F</mi><mo>⊥</mo></msup></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo data-mjx-texclass="ORD">∥</mo><mo>⋅</mo><mo data-mjx-texclass="ORD">∥</mo></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo fence="false" stretchy="false">⟨</mo><mo>⋅</mo><mo>,</mo><mo>⋅</mo><mo fence="false" stretchy="false">⟩</mo></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi><mo stretchy="false">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false">)</mo></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi data-mjx-variant="-tex-calligraphic" mathvariant="script">L</mi></mrow><mo stretchy="false">(</mo><mi>E</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi data-mjx-variant="-tex-calligraphic" mathvariant="script">B</mi></mrow><mo stretchy="false">(</mo><mi>E</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi data-mjx-variant="-tex-calligraphic" mathvariant="script">K</mi></mrow><mo stretchy="false">(</mo><mi>E</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi data-mjx-auto-op="false">id</mi></mrow><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mrow data-mjx-texclass="ORD"><mi data-mjx-variant="-tex-calligraphic" mathvariant="script">I</mi></mrow></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Ker</mi></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Im</mi></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>σ</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></math></span></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ρ</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></math></span></p>
+<p>一般/实/复数域</p>
+<p>度量</p>
+<p>示性函数</p>
+<p>对偶空间</p>
+<p>正交补空间</p>
+<p>范数</p>
+<p>内积</p>
+<p>连续映射全体</p>
+<p>线性算子全体</p>
+<p>有界线性算子全体</p>
+<p>紧线性算子全体</p>
+<p>恒等映射</p>
+<p>核空间</p>
+<p>像空间（值域）</p>
+<p>算子谱</p>
+<p>算子预解集</p>
+</article>
+<nav class="reader-next" aria-label="前后章节"><a href="/notes/functional_analysis/chapter-02.html"><small>下一章</small>度量空间</a></nav></main></div></body></html>

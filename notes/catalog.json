@@ -1,0 +1,486 @@
+{
+  "courses": [
+    {
+      "slug": "analysis_3",
+      "title": "数学分析III(H)",
+      "branch": "分析",
+      "year": "2025",
+      "chapters": [
+        {
+          "number": 0,
+          "order": 1,
+          "title": "前言",
+          "url": "/notes/analysis_3/"
+        },
+        {
+          "number": 1,
+          "order": 2,
+          "title": "欧式空间Rn",
+          "url": "/notes/analysis_3/chapter-02.html"
+        },
+        {
+          "number": 2,
+          "order": 3,
+          "title": "多元映射的连续性",
+          "url": "/notes/analysis_3/chapter-03.html"
+        },
+        {
+          "number": 3,
+          "order": 4,
+          "title": "多元映射的可微性与微分",
+          "url": "/notes/analysis_3/chapter-04.html"
+        },
+        {
+          "number": 4,
+          "order": 5,
+          "title": "逆映射定理，隐函数定理及其应用",
+          "url": "/notes/analysis_3/chapter-05.html"
+        },
+        {
+          "number": 5,
+          "order": 6,
+          "title": "多元函数积分学",
+          "url": "/notes/analysis_3/chapter-06.html"
+        },
+        {
+          "number": 6,
+          "order": 7,
+          "title": "曲线和曲线积分",
+          "url": "/notes/analysis_3/chapter-07.html"
+        },
+        {
+          "number": 7,
+          "order": 8,
+          "title": "曲面和曲面积分",
+          "url": "/notes/analysis_3/chapter-08.html"
+        },
+        {
+          "number": 8,
+          "order": 9,
+          "title": "参变量函数族和含参变量积分",
+          "url": "/notes/analysis_3/chapter-09.html"
+        }
+      ]
+    },
+    {
+      "slug": "complex_analysis",
+      "title": "复分析(H)",
+      "branch": "分析",
+      "year": "2026",
+      "chapters": [
+        {
+          "number": 1,
+          "order": 1,
+          "title": "基础知识",
+          "url": "/notes/complex_analysis/"
+        },
+        {
+          "number": 2,
+          "order": 2,
+          "title": "解析函数",
+          "url": "/notes/complex_analysis/chapter-02.html"
+        },
+        {
+          "number": 3,
+          "order": 3,
+          "title": "复积分理论",
+          "url": "/notes/complex_analysis/chapter-03.html"
+        },
+        {
+          "number": 4,
+          "order": 4,
+          "title": "复级数理论(I)",
+          "url": "/notes/complex_analysis/chapter-04.html"
+        },
+        {
+          "number": 5,
+          "order": 5,
+          "title": "复级数理论(II)",
+          "url": "/notes/complex_analysis/chapter-05.html"
+        },
+        {
+          "number": 6,
+          "order": 6,
+          "title": "留数理论",
+          "url": "/notes/complex_analysis/chapter-06.html"
+        },
+        {
+          "number": 7,
+          "order": 7,
+          "title": "共形映射",
+          "url": "/notes/complex_analysis/chapter-07.html"
+        },
+        {
+          "number": 8,
+          "order": 8,
+          "title": "解析延拓",
+          "url": "/notes/complex_analysis/chapter-08.html"
+        }
+      ]
+    },
+    {
+      "slug": "functional_analysis",
+      "title": "泛函分析",
+      "branch": "分析",
+      "year": "2025",
+      "chapters": [
+        {
+          "number": null,
+          "order": 1,
+          "title": "绪论",
+          "url": "/notes/functional_analysis/"
+        },
+        {
+          "number": 1,
+          "order": 2,
+          "title": "度量空间",
+          "url": "/notes/functional_analysis/chapter-02.html"
+        },
+        {
+          "number": 2,
+          "order": 3,
+          "title": "连续映射",
+          "url": "/notes/functional_analysis/chapter-03.html"
+        },
+        {
+          "number": 3,
+          "order": 4,
+          "title": "赋范空间和连续线性映射",
+          "url": "/notes/functional_analysis/chapter-04.html"
+        },
+        {
+          "number": 4,
+          "order": 5,
+          "title": "Hilbert空间",
+          "url": "/notes/functional_analysis/chapter-05.html"
+        },
+        {
+          "number": 5,
+          "order": 6,
+          "title": "Baire纲定理及其应用",
+          "url": "/notes/functional_analysis/chapter-06.html"
+        },
+        {
+          "number": 6,
+          "order": 7,
+          "title": "连续线性算子的谱",
+          "url": "/notes/functional_analysis/chapter-07.html"
+        },
+        {
+          "number": 7,
+          "order": 8,
+          "title": "习题",
+          "url": "/notes/functional_analysis/chapter-08.html"
+        },
+        {
+          "number": null,
+          "order": 9,
+          "title": "参考文献",
+          "url": "/notes/functional_analysis/chapter-09.html"
+        }
+      ]
+    },
+    {
+      "slug": "algebra_1",
+      "title": "代数学I(H)",
+      "branch": "代数",
+      "year": "2025",
+      "chapters": [
+        {
+          "number": 1,
+          "order": 1,
+          "title": "预备知识",
+          "url": "/notes/algebra_1/"
+        },
+        {
+          "number": 2,
+          "order": 2,
+          "title": "群论",
+          "url": "/notes/algebra_1/chapter-02.html"
+        },
+        {
+          "number": 3,
+          "order": 3,
+          "title": "环论",
+          "url": "/notes/algebra_1/chapter-03.html"
+        },
+        {
+          "number": 4,
+          "order": 4,
+          "title": "线性群及其李代数",
+          "url": "/notes/algebra_1/chapter-04.html"
+        }
+      ]
+    },
+    {
+      "slug": "advanced_algebra_2",
+      "title": "高等代数II(H)",
+      "branch": "代数",
+      "year": "2024",
+      "chapters": [
+        {
+          "number": 0,
+          "order": 1,
+          "title": "前言",
+          "url": "/notes/advanced_algebra_2/"
+        },
+        {
+          "number": 1,
+          "order": 2,
+          "title": "矩阵",
+          "url": "/notes/advanced_algebra_2/chapter-02.html"
+        },
+        {
+          "number": 2,
+          "order": 3,
+          "title": "二次型",
+          "url": "/notes/advanced_algebra_2/chapter-03.html"
+        },
+        {
+          "number": 3,
+          "order": 4,
+          "title": "线性空间",
+          "url": "/notes/advanced_algebra_2/chapter-04.html"
+        },
+        {
+          "number": 4,
+          "order": 5,
+          "title": "线性映射",
+          "url": "/notes/advanced_algebra_2/chapter-05.html"
+        },
+        {
+          "number": 5,
+          "order": 6,
+          "title": "具有度量的线性空间",
+          "url": "/notes/advanced_algebra_2/chapter-06.html"
+        },
+        {
+          "number": 6,
+          "order": 7,
+          "title": "后记",
+          "url": "/notes/advanced_algebra_2/chapter-07.html"
+        }
+      ]
+    },
+    {
+      "slug": "topology",
+      "title": "拓扑学（部分笔记）",
+      "branch": "几何与拓扑",
+      "year": "2025",
+      "chapters": [
+        {
+          "number": 1,
+          "order": 1,
+          "title": "拓扑空间与连续性",
+          "url": "/notes/topology/"
+        },
+        {
+          "number": 2,
+          "order": 2,
+          "title": "重要拓扑性质",
+          "url": "/notes/topology/chapter-02.html"
+        },
+        {
+          "number": 3,
+          "order": 3,
+          "title": "闭曲面的分类定理（一）",
+          "url": "/notes/topology/chapter-03.html"
+        }
+      ]
+    },
+    {
+      "slug": "analysis-on-manifold",
+      "title": "流形上的分析",
+      "branch": "几何与拓扑",
+      "year": "2025",
+      "chapters": [
+        {
+          "number": null,
+          "order": 1,
+          "title": "前言",
+          "url": "/notes/analysis-on-manifold/"
+        },
+        {
+          "number": 1,
+          "order": 2,
+          "title": "流形(Manifold)",
+          "url": "/notes/analysis-on-manifold/chapter-02.html"
+        },
+        {
+          "number": 2,
+          "order": 3,
+          "title": "切空间(Tangent Space)",
+          "url": "/notes/analysis-on-manifold/chapter-03.html"
+        },
+        {
+          "number": 3,
+          "order": 4,
+          "title": "切丛(Tangent Bundle)",
+          "url": "/notes/analysis-on-manifold/chapter-04.html"
+        },
+        {
+          "number": 4,
+          "order": 5,
+          "title": "黎曼度量(Riemannian Metric)",
+          "url": "/notes/analysis-on-manifold/chapter-05.html"
+        },
+        {
+          "number": 5,
+          "order": 6,
+          "title": "联络(Connection)",
+          "url": "/notes/analysis-on-manifold/chapter-06.html"
+        },
+        {
+          "number": 6,
+          "order": 7,
+          "title": "测地线(Geodesic)",
+          "url": "/notes/analysis-on-manifold/chapter-07.html"
+        },
+        {
+          "number": 7,
+          "order": 8,
+          "title": "曲率(Curvature)",
+          "url": "/notes/analysis-on-manifold/chapter-08.html"
+        },
+        {
+          "number": 8,
+          "order": 9,
+          "title": "习题与试题",
+          "url": "/notes/analysis-on-manifold/chapter-09.html"
+        }
+      ]
+    },
+    {
+      "slug": "pde",
+      "title": "偏微分方程现代理论",
+      "branch": "微分方程与数值方法",
+      "year": "2026",
+      "chapters": [
+        {
+          "number": null,
+          "order": 1,
+          "title": "回顾和准备",
+          "url": "/notes/pde/"
+        },
+        {
+          "number": 1,
+          "order": 2,
+          "title": "线性偏微分方程",
+          "url": "/notes/pde/chapter-02.html"
+        },
+        {
+          "number": 2,
+          "order": 3,
+          "title": "Sturm-Liouville问题",
+          "url": "/notes/pde/chapter-03.html"
+        },
+        {
+          "number": 3,
+          "order": 4,
+          "title": "分布理论（广义函数）",
+          "url": "/notes/pde/chapter-04.html"
+        },
+        {
+          "number": 4,
+          "order": 5,
+          "title": "张量积和广义函数的卷积",
+          "url": "/notes/pde/chapter-05.html"
+        },
+        {
+          "number": 5,
+          "order": 6,
+          "title": "Fourier变换",
+          "url": "/notes/pde/chapter-06.html"
+        },
+        {
+          "number": 6,
+          "order": 7,
+          "title": "调和方程",
+          "url": "/notes/pde/chapter-07.html"
+        }
+      ]
+    },
+    {
+      "slug": "variation",
+      "title": "变分法",
+      "branch": "微分方程与数值方法",
+      "year": "2026",
+      "chapters": [
+        {
+          "number": 1,
+          "order": 1,
+          "title": "前置知识与简介",
+          "url": "/notes/variation/"
+        },
+        {
+          "number": 2,
+          "order": 2,
+          "title": "变分原理简介",
+          "url": "/notes/variation/chapter-02.html"
+        },
+        {
+          "number": 3,
+          "order": 3,
+          "title": "极小化技巧-具有紧性问题（古典变分）",
+          "url": "/notes/variation/chapter-03.html"
+        },
+        {
+          "number": 4,
+          "order": 4,
+          "title": "缺乏紧性的极小化技巧",
+          "url": "/notes/variation/chapter-04.html"
+        },
+        {
+          "number": 5,
+          "order": 5,
+          "title": "Minimax 方法与临界点理论",
+          "url": "/notes/variation/chapter-05.html"
+        }
+      ]
+    },
+    {
+      "slug": "fem",
+      "title": "有限元方法",
+      "branch": "微分方程与数值方法",
+      "year": "2026",
+      "chapters": [
+        {
+          "number": 0,
+          "order": 1,
+          "title": "Basic concepts of FE methods",
+          "url": "/notes/fem/"
+        },
+        {
+          "number": 1,
+          "order": 2,
+          "title": "Sobolev Spaces and Hilbert Spaces",
+          "url": "/notes/fem/chapter-02.html"
+        },
+        {
+          "number": 2,
+          "order": 3,
+          "title": "FEM for Elliptic Boundary Problems",
+          "url": "/notes/fem/chapter-03.html"
+        },
+        {
+          "number": 3,
+          "order": 4,
+          "title": "The Construction of a Finite Element Space",
+          "url": "/notes/fem/chapter-04.html"
+        },
+        {
+          "number": 4,
+          "order": 5,
+          "title": "Discontinuous Galerkin Methods for Steady-State Problems",
+          "url": "/notes/fem/chapter-05.html"
+        },
+        {
+          "number": 5,
+          "order": 6,
+          "title": "Discontinuous Galerkin Methods for Time-Dependent Conservation Laws",
+          "url": "/notes/fem/chapter-06.html"
+        }
+      ]
+    }
+  ]
+}

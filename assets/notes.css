@@ -81,19 +81,6 @@ a.notes-trail:hover, .notes-trail a:hover { text-decoration: underline; }
 }
 .notes-shell mark { color: var(--bg-primary); background: var(--text-primary); }
 .notes-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.note-pdf-viewer { border-top: 1px solid var(--text-muted); }
-.note-pdf-viewer__toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem 1rem;
-  padding-block: .45rem;
-}
-.note-pdf-viewer__toolbar h2 { margin: 0; font: 600 1.24rem/1.5 var(--notes-serif); }
-.note-pdf-viewer__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
-.note-pdf-viewer__btn { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-primary); text-underline-offset: .25em; }
-.note-pdf-viewer iframe { display: block; width: 100%; height: clamp(420px, 75vh, 960px); border: 0; }
 @media (max-width: 650px) {
   .notes-list .note-course-item { grid-template-columns: minmax(0, 1fr); padding-block: 1rem; }
   .notes-shell .course-meta { grid-template-columns: auto auto 1fr; gap: .85rem; }

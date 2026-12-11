@@ -4,6 +4,10 @@
 
 页面由 HTML、CSS 和 JavaScript 组成。GitHub Pages 从 `main` 分支的根目录发布。在仓库目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 后，可以在浏览器打开 `http://127.0.0.1:8000/`。
 
-首页在 `index.html`，笔记目录在 `notes/index.html`。每门课程有独立的 `notes/<课程路径>/index.html`，PDF 原件放在 `files/`。更新已有笔记时，可直接替换同名 PDF。新增课程时，在笔记目录添加入口并更新首页课程数量。
+首页在 `index.html`。笔记目录按数学分支、课程和章节组织。每个 `notes/<课程路径>/index.html` 都能直接阅读，后续章节位于同目录的 `chapter-XX.html`。公式使用原生 MathML，定理、定义、命题与证明有可链接的锚点，以及 `data-course`、`data-chapter`、`data-kind`、`data-branch` 属性。
+
+在笔记目录勾选课程或章节，通过「导出讲义」可下载含公式与插图的独立 HTML，也可按条目类型摘选并附上证明。每门课的「阅读 PDF」保留打印版入口。
+
+作者从 LaTeX 源码库的 `web-notes/build.py` 重新生成章节、插图和 `notes/catalog.json`。将网站检出目录作为参数传入，加上 `--pdf` 会同时编译 `files/` 中的打印版。静态站点可直接部署到 GitHub Pages。
 
 课程笔记仅供学习交流，请勿用于商业用途。界面设计参考 [wexuo/home](https://github.com/wexuo/home) 与 [JieYueGo/me](https://github.com/JieYueGo/me)，沿用原站设计署名。代码许可见 [LICENSE](LICENSE)。

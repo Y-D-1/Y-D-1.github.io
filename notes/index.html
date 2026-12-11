@@ -18,8 +18,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/notes.css">
-  <noscript><style>.section { opacity: 1; transform: none; }</style></noscript>
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
+  <link rel="stylesheet" href="/assets/library.css">
+  <noscript><style>
+    .notes-search, .navbar__tools { display: none; }
+    .section { opacity: 1; transform: none; }
+    @media (max-width: 768px) {
+      .navbar .nav-links { display: flex; position: static; flex-direction: row; gap: .75rem; padding: 0; background: none; border: 0; }
+      .navbar .nav-links a { width: auto; padding: .4rem .1rem; }
+    }
+  </style></noscript>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" async></script>
   <script src="/assets/site.js" defer></script>
   <script src="/assets/notes.js" defer></script>
 </head>
@@ -60,34 +68,75 @@
       </div>
       <p id="searchResults" class="search-results" aria-live="polite">支持按课程中文名搜索。</p>
     </section>
+    <div id="library" hidden>
+      <div class="library-tools">
+        <label>学科分支 <select id="branchFilter"><option value="">全部分支</option></select></label>
+        <a href="#noteExport">导出所选内容</a>
+      </div>
+      <div id="courseGroups"></div>
+      <p id="emptyCourses" hidden>没有符合条件的课程。</p>
+      <form id="noteExport" aria-labelledby="exportTitle">
+        <h2 id="exportTitle">导出讲义</h2>
+        <p>勾选课程或章节，可将多门课的内容合并为一个离线 HTML 文件。</p>
+        <fieldset>
+          <legend>收录范围</legend>
+          <label><input type="radio" name="scope" value="full" checked>章节全文</label>
+          <label><input type="radio" name="scope" value="selected">按条目类型摘选</label>
+        </fieldset>
+        <fieldset id="kindPicker" hidden>
+          <legend>条目类型</legend>
+          <div id="kindOptions"></div>
+          <label><input type="checkbox" id="attachProof" checked>附上所选条目紧随的证明</label>
+        </fieldset>
+        <div class="selection-status">
+          <span aria-live="polite" id="selectionCount">尚未选择章节</span>
+          <button type="button" id="resetSelection" disabled>清空选择</button>
+        </div>
+        <div id="selectedCourses" aria-label="已选课程"></div>
+        <button type="submit" class="export-action" id="downloadNotes" disabled>下载 HTML</button>
+        <p id="exportMessage" role="status" aria-live="polite"></p>
+      </form>
+    </div>
     <div class="notes-list" id="notesList">
       <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/pde/">偏微分方程现代理论</a></h2>
-        <div class="course-meta"><span>Graduate course</span><span>ECNU</span><span>2026</span></div>
+        <h2 class="course-title"><a href="/notes/analysis_3/">数学分析III(H)</a></h2>
+        <div class="course-meta"><span>分析</span><span>9 章</span><span>2025</span></div>
       </article>
       <article class="note-course-item">
         <h2 class="course-title"><a href="/notes/complex_analysis/">复分析(H)</a></h2>
-        <div class="course-meta"><span>Undergraduate course</span><span>ECNU</span><span>2026</span></div>
+        <div class="course-meta"><span>分析</span><span>8 章</span><span>2026</span></div>
       </article>
       <article class="note-course-item">
         <h2 class="course-title"><a href="/notes/functional_analysis/">泛函分析</a></h2>
-        <div class="course-meta"><span>Undergraduate course</span><span>ECNU</span><span>2025</span></div>
-      </article>
-      <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/analysis-on-manifold/">流形上的分析</a></h2>
-        <div class="course-meta"><span>Undergraduate course</span><span>ECNU</span><span>2025</span></div>
+        <div class="course-meta"><span>分析</span><span>9 章</span><span>2025</span></div>
       </article>
       <article class="note-course-item">
         <h2 class="course-title"><a href="/notes/algebra_1/">代数学I(H)</a></h2>
-        <div class="course-meta"><span>Undergraduate course</span><span>ECNU</span><span>2025</span></div>
-      </article>
-      <article class="note-course-item">
-        <h2 class="course-title"><a href="/notes/analysis_3/">数学分析III(H)</a></h2>
-        <div class="course-meta"><span>Undergraduate course</span><span>ECNU</span><span>2025</span></div>
+        <div class="course-meta"><span>代数</span><span>4 章</span><span>2025</span></div>
       </article>
       <article class="note-course-item">
         <h2 class="course-title"><a href="/notes/advanced_algebra_2/">高等代数II(H)</a></h2>
-        <div class="course-meta"><span>Undergraduate course</span><span>ECNU</span><span>2024</span></div>
+        <div class="course-meta"><span>代数</span><span>7 章</span><span>2024</span></div>
+      </article>
+      <article class="note-course-item">
+        <h2 class="course-title"><a href="/notes/topology/">拓扑学（部分笔记）</a></h2>
+        <div class="course-meta"><span>几何与拓扑</span><span>3 章</span><span>2025</span></div>
+      </article>
+      <article class="note-course-item">
+        <h2 class="course-title"><a href="/notes/analysis-on-manifold/">流形上的分析</a></h2>
+        <div class="course-meta"><span>几何与拓扑</span><span>9 章</span><span>2025</span></div>
+      </article>
+      <article class="note-course-item">
+        <h2 class="course-title"><a href="/notes/pde/">偏微分方程现代理论</a></h2>
+        <div class="course-meta"><span>微分方程与数值方法</span><span>7 章</span><span>2026</span></div>
+      </article>
+      <article class="note-course-item">
+        <h2 class="course-title"><a href="/notes/variation/">变分法</a></h2>
+        <div class="course-meta"><span>微分方程与数值方法</span><span>5 章</span><span>2026</span></div>
+      </article>
+      <article class="note-course-item">
+        <h2 class="course-title"><a href="/notes/fem/">有限元方法</a></h2>
+        <div class="course-meta"><span>微分方程与数值方法</span><span>6 章</span><span>2026</span></div>
       </article>
     </div>
   </main>

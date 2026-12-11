@@ -441,6 +441,7 @@
   }
 
   function initNoSelect() {
+    if (document.body.classList.contains("is-reader")) return;
     var app = document.getElementById("app");
     if (!app) return;
 

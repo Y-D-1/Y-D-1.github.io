@@ -38,16 +38,16 @@ body.modern-site {
   min-height: 100vh;
 }
 
-body.modern-site #app,
-body.modern-site #app *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
+body.modern-site:not(.is-reader) #app,
+body.modern-site:not(.is-reader) #app *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
   -webkit-user-select: none !important;
   -moz-user-select: none !important;
   user-select: none !important;
   -webkit-touch-callout: none;
 }
 
-body.modern-site #app ::selection,
-body.modern-site #app *:not(input):not(textarea):not(select):not([contenteditable="true"])::selection {
+body.modern-site:not(.is-reader) #app ::selection,
+body.modern-site:not(.is-reader) #app *:not(input):not(textarea):not(select):not([contenteditable="true"])::selection {
   background: transparent;
   color: inherit;
 }

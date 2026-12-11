@@ -1,92 +1,50 @@
 <!doctype html>
-<html lang="zh-CN" class="modern-html" data-theme="light">
+<html lang="zh-CN" data-theme="light" class="modern-html">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff" id="themeColorMeta">
-  <meta name="description" content="ECNU · 高等代数II(H)课程笔记，可在线预览或下载 PDF。">
-  <title>高等代数II(H) · 鱼栋一</title>
-  <script src="/assets/theme.js"></script>
-  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
-  <link rel="icon" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png">
-  <link rel="manifest" href="/images/manifest.json">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Orbitron:wght@500;600;700&amp;display=swap">
-  <style>.social-icon::before { content: attr(data-fallback); font-style: normal; }</style>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/notes.css">
-  <noscript><style>.section { opacity: 1; transform: none; }</style></noscript>
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
-  <script src="/assets/site.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta id="themeColorMeta" name="theme-color" content="#ffffff">
+<title>前言 · 高等代数II(H) · 鱼栋一</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"><script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/reader.css">
+<script src="/assets/site.js" defer></script>
 </head>
-<body class="modern-site">
-  <div class="site-cursor" aria-hidden="true">
-    <span class="site-cursor-ring"></span>
-    <span class="site-cursor-dot"></span>
-  </div>
-  <div id="particles-js" aria-hidden="true"></div>
-  <div class="glow-orb orb-1" aria-hidden="true"></div>
-  <div class="glow-orb orb-2" aria-hidden="true"></div>
-
-  <div id="app">
-    <nav class="navbar" aria-label="主导航">
-      <a class="nav-brand" href="/">鱼栋一</a>
-      <div class="nav-links" id="navLinks">
-        <a href="/#about">关于</a>
-        <a href="/notes/" aria-current="page">笔记</a>
-        <a href="/#contact">联系</a>
-      </div>
-      <div class="navbar__tools">
-        <button class="theme-toggle" type="button" aria-label="切换日间/夜间模式" title="切换日间/夜间模式">◐</button>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="导航菜单">☰</button>
-      </div>
-    </nav>
-
-  <main class="main-content page-shell notes-shell" id="main">
-    <header class="page-header">
-      <nav class="notes-trail" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/notes/">课程笔记</a></nav>
-      <h1 class="page-title">高等代数II(H)</h1>
-      <div class="page-meta"><span>ECNU</span><time datetime="2024-06-24">2024-06-24</time><span>Undergraduate course</span></div>
-    </header>
-    <section class="note-pdf-viewer" aria-label="高等代数II(H) PDF 预览">
-      <div class="note-pdf-viewer__toolbar">
-        <h2>PDF 预览</h2>
-        <div class="note-pdf-viewer__actions">
-          <a class="note-pdf-viewer__btn" href="/files/advanced%20algebra%202.pdf" target="_blank" rel="noopener noreferrer">全屏预览</a>
-          <a class="note-pdf-viewer__btn" href="/files/advanced%20algebra%202.pdf" download>下载 PDF</a>
-        </div>
-      </div>
-      <iframe src="/files/advanced%20algebra%202.pdf#view=FitH&amp;toolbar=0&amp;navpanes=0" title="高等代数II(H) PDF 笔记" loading="lazy" allowfullscreen></iframe>
-    </section>
-  </main>
-    <footer id="contact" class="footer">
-      <div class="footer-content">
-        <div class="footer-info">
-          <h3>鱼栋一</h3>
-          <p>存放笔记，分享数学</p>
-        </div>
-        <div class="footer-contact">
-          <h4>Connect</h4>
-          <div class="contact-items">
-            <a href="https://github.com/Y-D-1" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill" aria-hidden="true"></i> GitHub</a>
-            <a href="https://www.zhihu.com/people/xuan-xiao-yu-dong-yi" target="_blank" rel="noopener noreferrer"><i class="ri-zhihu-fill" aria-hidden="true"></i> 知乎</a>
-            <a href="https://xhslink.com/m/1XftYIhDQDS" target="_blank" rel="noopener noreferrer"><i class="ri-heart-line" aria-hidden="true"></i> 小红书</a>
-            <a href="mailto:jp20103117@163.com"><i class="ri-mail-fill" aria-hidden="true"></i> Email</a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p class="copyright-main">© 2026 鱼栋一</p>
-        <p class="copyright-sub"><a href="https://github.com/Y-D-1/Y-D-1.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-        <p class="design-credits">界面设计参考
-          <a href="https://github.com/wexuo/home" target="_blank" rel="noopener noreferrer">wexuo/home</a>
-          与 <a href="https://github.com/JieYueGo/me" target="_blank" rel="noopener noreferrer">JieYueGo/me</a>（MIT）。
-        </p>
-      </div>
-    </footer>
-  </div>
-</body>
-</html>
+<body class="modern-site is-reader">
+<div class="site-cursor" aria-hidden="true"><span class="site-cursor-ring"></span><span class="site-cursor-dot"></span></div>
+<div id="app"><nav class="navbar" aria-label="主导航"><a class="nav-brand" href="/">鱼栋一</a><div class="nav-links" id="navLinks"><a href="/#about">关于</a><a href="/notes/" aria-current="page">笔记</a><a href="/#contact">联系</a></div><div class="navbar__tools"><button class="theme-toggle" type="button" aria-label="切换日间/夜间模式">◐</button><button class="nav-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="导航菜单">☰</button></div></nav>
+<main id="main" class="reader-shell"><header class="reader-header"><nav class="reader-crumbs" aria-label="所在位置"><a href="/notes/">课程笔记</a><span aria-hidden="true">/</span><span>代数</span></nav>
+<h1>高等代数II(H)</h1><div class="reader-tools"><details><summary>课程目录 · 1 / 7</summary><ol><li><a href="/notes/advanced_algebra_2/" aria-current="page">前言</a></li><li><a href="/notes/advanced_algebra_2/chapter-02.html">矩阵</a></li><li><a href="/notes/advanced_algebra_2/chapter-03.html">二次型</a></li><li><a href="/notes/advanced_algebra_2/chapter-04.html">线性空间</a></li><li><a href="/notes/advanced_algebra_2/chapter-05.html">线性映射</a></li><li><a href="/notes/advanced_algebra_2/chapter-06.html">具有度量的线性空间</a></li><li><a href="/notes/advanced_algebra_2/chapter-07.html">后记</a></li></ol></details><a href="/files/advanced%20algebra%202.pdf">阅读 PDF</a></div></header>
+<details class="reader-sections"><summary>本章小节</summary><ul><li><a href="#闲聊">闲聊</a></li><li><a href="#符号说明">符号说明</a></li></ul></details><article class="note-reading" data-course="advanced_algebra_2" data-branch="代数" data-chapter="1"><h2 id="前言">前言</h2>
+<h3 id="闲聊">闲聊</h3>
+<p>本笔记针对高等代数第二学期拔尖班课程，参考教材是丘维声《高等代数》，因为课上时间有限，课上讲的一些例题由于打字速度问题并没有收录，建议多看看书，本笔记仅供知识点的参考.</p>
+<p>从个人角度，我更喜欢复旦的《高等代数学》（你怎么知道<span><span>我有</span><span>吴泉水教授</span><span>的签名</span></span>？）该书相对于丘维声老师的版本难度稍低一些，而且习题不太出现结论套结论，后面的题目需要用的结论得往前翻两三章的情况（这对于记性差的我来说是很致命的）.当然不可否认这本书上的知识确实全面，而且内容十分丰富，适合有时间反复翻看.</p>
+<p><img src="figures/signature-cfd9ac1871d795.webp" alt="课程插图" loading="lazy"></p>
+<p><em><span id="fig:signature" data-label="fig:signature"></span>吴泉水教授的签名</em></p>
+<p>这本笔记是我练习LaTeX用的，可能会有很多小错误，还望大家包容，有什么修改意见随时欢迎提出，QQ:1346484237，或者关注我的公众号：<strong>小马同学不在</strong>.</p>
+<h3 id="符号说明">符号说明</h3>
+<ul>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow></math></span> 一般域</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">R</mi></mrow></math></span> 实数域</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">C</mi></mrow></math></span> 复数域</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow><mo stretchy="false">[</mo><mi>x</mi></math></span>] 域<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow></math></span>上的多项式环</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>V</mi><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow></msub></math></span> 域<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow></math></span>上的线性空间<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math></span></p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>M</mi><mrow data-mjx-texclass="ORD"><mi>m</mi><mo>×</mo><mi>n</mi></mrow></msub><mo stretchy="false">(</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow><mo stretchy="false">)</mo></math></span> 域<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow></math></span>上的<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi><mo>×</mo><mi>n</mi></math></span>矩阵全体</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>M</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow><mo stretchy="false">)</mo></math></span> 域<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow></math></span>上的<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math></span>阶矩阵全体</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Hom</mi><mo stretchy="false">(</mo><mi>U</mi><mo>,</mo><mi>V</mi><mo stretchy="false">)</mo></math></span> 从<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>U</mi></math></span>到<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math></span>的同态全体</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>End</mi><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo></math></span> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math></span>上线性变换全体</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>G</mi><msub><mi>L</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow><mo stretchy="false">)</mo></math></span> 域<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow></math></span>上的<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math></span>阶可逆矩阵全体</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>S</mi><msub><mi>L</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow><mo stretchy="false">)</mo></math></span> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow></math></span>上行列式为<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></span>的<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math></span>阶可逆矩阵全体</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>O</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow><mo stretchy="false">)</mo></math></span> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow></math></span>上的<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math></span>阶正交矩阵全体</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>dim</mi><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow></msub></math></span> 作为<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">F</mi></mrow></math></span>上线性空间的维数</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo data-mjx-texclass="OP">∑</mo></math></span> 求和</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo data-mjx-texclass="OP">∏</mo></math></span> 求积</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>⊕</mo></math></span> 直和</p></li>
+<li><p>diag 对角矩阵</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>rank</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mtext>r</mtext><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></math></span> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></span>的秩</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Ker</mi><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow></math></span> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow></math></span>的核</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Im</mi><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow></math></span> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow></math></span>的像</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow data-mjx-texclass="ORD"><mi>χ</mi></mrow><mrow data-mjx-texclass="ORD"><mstyle displaystyle="false" scriptlevel="1"><mrow data-mjx-texclass="ORD"><mi>A</mi></mrow></mstyle></mrow></msub></math></span> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></span>的特征多项式</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi><msub><mi>d</mi><mi>V</mi></msub><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mi>I</mi><msub><mi>d</mi><mi>V</mi></msub></math></span> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math></span>上的恒等映射</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>V</mi><mo>∗</mo></msup></math></span> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math></span>的对偶空间</p></li>
+</ul>
+</article>
+<nav class="reader-next" aria-label="前后章节"><a href="/notes/advanced_algebra_2/chapter-02.html"><small>下一章</small>矩阵</a></nav></main></div></body></html>

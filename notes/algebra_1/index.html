@@ -1,92 +1,151 @@
 <!doctype html>
-<html lang="zh-CN" class="modern-html" data-theme="light">
+<html lang="zh-CN" data-theme="light" class="modern-html">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff" id="themeColorMeta">
-  <meta name="description" content="ECNU · 代数学I(H)课程笔记，可在线预览或下载 PDF。">
-  <title>代数学I(H) · 鱼栋一</title>
-  <script src="/assets/theme.js"></script>
-  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
-  <link rel="icon" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png">
-  <link rel="manifest" href="/images/manifest.json">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Orbitron:wght@500;600;700&amp;display=swap">
-  <style>.social-icon::before { content: attr(data-fallback); font-style: normal; }</style>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/notes.css">
-  <noscript><style>.section { opacity: 1; transform: none; }</style></noscript>
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
-  <script src="/assets/site.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta id="themeColorMeta" name="theme-color" content="#ffffff">
+<title>预备知识 · 代数学I(H) · 鱼栋一</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"><script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/reader.css">
+<script src="/assets/site.js" defer></script>
 </head>
-<body class="modern-site">
-  <div class="site-cursor" aria-hidden="true">
-    <span class="site-cursor-ring"></span>
-    <span class="site-cursor-dot"></span>
-  </div>
-  <div id="particles-js" aria-hidden="true"></div>
-  <div class="glow-orb orb-1" aria-hidden="true"></div>
-  <div class="glow-orb orb-2" aria-hidden="true"></div>
-
-  <div id="app">
-    <nav class="navbar" aria-label="主导航">
-      <a class="nav-brand" href="/">鱼栋一</a>
-      <div class="nav-links" id="navLinks">
-        <a href="/#about">关于</a>
-        <a href="/notes/" aria-current="page">笔记</a>
-        <a href="/#contact">联系</a>
-      </div>
-      <div class="navbar__tools">
-        <button class="theme-toggle" type="button" aria-label="切换日间/夜间模式" title="切换日间/夜间模式">◐</button>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="导航菜单">☰</button>
-      </div>
-    </nav>
-
-  <main class="main-content page-shell notes-shell" id="main">
-    <header class="page-header">
-      <nav class="notes-trail" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/notes/">课程笔记</a></nav>
-      <h1 class="page-title">代数学I(H)</h1>
-      <div class="page-meta"><span>ECNU</span><time datetime="2025-01-15">2025-01-15</time><span>Undergraduate course</span></div>
-    </header>
-    <section class="note-pdf-viewer" aria-label="代数学I(H) PDF 预览">
-      <div class="note-pdf-viewer__toolbar">
-        <h2>PDF 预览</h2>
-        <div class="note-pdf-viewer__actions">
-          <a class="note-pdf-viewer__btn" href="/files/algebra.pdf" target="_blank" rel="noopener noreferrer">全屏预览</a>
-          <a class="note-pdf-viewer__btn" href="/files/algebra.pdf" download>下载 PDF</a>
-        </div>
-      </div>
-      <iframe src="/files/algebra.pdf#view=FitH&amp;toolbar=0&amp;navpanes=0" title="代数学I(H) PDF 笔记" loading="lazy" allowfullscreen></iframe>
-    </section>
-  </main>
-    <footer id="contact" class="footer">
-      <div class="footer-content">
-        <div class="footer-info">
-          <h3>鱼栋一</h3>
-          <p>存放笔记，分享数学</p>
-        </div>
-        <div class="footer-contact">
-          <h4>Connect</h4>
-          <div class="contact-items">
-            <a href="https://github.com/Y-D-1" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill" aria-hidden="true"></i> GitHub</a>
-            <a href="https://www.zhihu.com/people/xuan-xiao-yu-dong-yi" target="_blank" rel="noopener noreferrer"><i class="ri-zhihu-fill" aria-hidden="true"></i> 知乎</a>
-            <a href="https://xhslink.com/m/1XftYIhDQDS" target="_blank" rel="noopener noreferrer"><i class="ri-heart-line" aria-hidden="true"></i> 小红书</a>
-            <a href="mailto:jp20103117@163.com"><i class="ri-mail-fill" aria-hidden="true"></i> Email</a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p class="copyright-main">© 2026 鱼栋一</p>
-        <p class="copyright-sub"><a href="https://github.com/Y-D-1/Y-D-1.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-        <p class="design-credits">界面设计参考
-          <a href="https://github.com/wexuo/home" target="_blank" rel="noopener noreferrer">wexuo/home</a>
-          与 <a href="https://github.com/JieYueGo/me" target="_blank" rel="noopener noreferrer">JieYueGo/me</a>（MIT）。
-        </p>
-      </div>
-    </footer>
-  </div>
-</body>
-</html>
+<body class="modern-site is-reader">
+<div class="site-cursor" aria-hidden="true"><span class="site-cursor-ring"></span><span class="site-cursor-dot"></span></div>
+<div id="app"><nav class="navbar" aria-label="主导航"><a class="nav-brand" href="/">鱼栋一</a><div class="nav-links" id="navLinks"><a href="/#about">关于</a><a href="/notes/" aria-current="page">笔记</a><a href="/#contact">联系</a></div><div class="navbar__tools"><button class="theme-toggle" type="button" aria-label="切换日间/夜间模式">◐</button><button class="nav-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="导航菜单">☰</button></div></nav>
+<main id="main" class="reader-shell"><header class="reader-header"><nav class="reader-crumbs" aria-label="所在位置"><a href="/notes/">课程笔记</a><span aria-hidden="true">/</span><span>代数</span></nav>
+<h1>代数学I(H)</h1><div class="reader-tools"><details><summary>课程目录 · 1 / 4</summary><ol><li><a href="/notes/algebra_1/" aria-current="page">预备知识</a></li><li><a href="/notes/algebra_1/chapter-02.html">群论</a></li><li><a href="/notes/algebra_1/chapter-03.html">环论</a></li><li><a href="/notes/algebra_1/chapter-04.html">线性群及其李代数</a></li></ol></details><a href="/files/algebra.pdf">阅读 PDF</a></div></header>
+<details class="reader-sections"><summary>本章小节</summary><ul><li><a href="#集合论公理">集合论公理</a></li><li><a href="#选择公理良序公理与zorn引理">选择公理，良序公理与Zorn引理</a></li></ul></details><article class="note-reading" data-course="algebra_1" data-branch="代数" data-chapter="1"><h2 id="预备知识">预备知识</h2>
+<h3 id="集合论公理">集合论公理</h3>
+<p>康托尔对集合论的朴素定义：集合<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>=</mo></math></span>“某些物体的全体”<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi><mi>a</mi><mi>i</mi><mi>v</mi><mi>e</mi><mi>S</mi><mi>e</mi><mi>t</mi><mi>T</mi><mi>h</mi><mi>e</mi><mi>o</mi><mi>r</mi><mi>y</mi></math></span></p>
+<section class="theorem-block axiom" id="ax:1.1.1" data-kind="axiom" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>公理 1.1.1（公理0）</strong><a href="#ax:1.1.1" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>存在一个集合.</p>
+</section>
+<p>(Russel悖论):令<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>=</mo><mo fence="false" stretchy="false">{</mo><mi>y</mi><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi>y</mi><mo>∉</mo><mi>y</mi><mo fence="false" stretchy="false">}</mo></math></span>，即不是自己元素的集合的集合，若<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>∈</mo><mi>Y</mi></math></span>，则<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>∉</mo><mi>Y</mi></math></span>；反过来若<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>∉</mo><mi>Y</mi></math></span>，则<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>∈</mo><mi>Y</mi></math></span>，于是得到结论</p>
+<p>不定义集合，即讨论的所有对象都视为集合，集合之间存在二元关系<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∈</mo></math></span>(属于).</p>
+<section class="theorem-block definition" id="def:1.1.1" data-kind="definition" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>定义 1.1.1（集合的交）</strong><a href="#def:1.1.1" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>,</mo><mi>Y</mi></math></span>是两个集合<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>∩</mo><mi>Y</mi><mo>=</mo><mo fence="false" stretchy="false">{</mo><mi>x</mi><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi>x</mi><mo>∈</mo><mi>X</mi><mtext>且</mtext><mi>x</mi><mo>∈</mo><mi>Y</mi><mo fence="false" stretchy="false">}</mo></math></span></p>
+</section>
+<p>对于集合<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>I</mi></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">∀</mi><mi>i</mi><mo>∈</mo><mi>I</mi></math></span>,<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>X</mi><mi>i</mi></msub></math></span>是集合，则<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mo data-mjx-texclass="OP">⋂</mo><mrow data-mjx-texclass="ORD"><mi>i</mi><mo>∈</mo><mi>I</mi></mrow></munder><msub><mi>X</mi><mi>i</mi></msub></math></span>存在.</p>
+<section class="theorem-block axiom" id="ax:1.1.2" data-kind="axiom" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>公理 1.1.2（公理1(广延公理)）</strong><a href="#ax:1.1.2" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>一个集合由它的元素完全确定，即<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>∈</mo><mi>y</mi></math></span>或<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>∉</mo><mi>y</mi></math></span>两者必属其一且互斥. <span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>x</mi><mo>=</mo><mi>y</mi><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mo stretchy="false">⟺</mo><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mo stretchy="false">(</mo><mi mathvariant="normal">∀</mi><mi>z</mi><mo>,</mo><mi>z</mi><mo>∈</mo><mi>x</mi><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mo stretchy="false">⟺</mo><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mi>z</mi><mo>∈</mo><mi>y</mi><mo stretchy="false">)</mo></math></span></p>
+</section>
+<section class="theorem-block axiom" id="ax:1.1.3" data-kind="axiom" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>公理 1.1.3（公理2(分离公理)）</strong><a href="#ax:1.1.3" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>是一个集合，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">P</mi></mrow><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo></math></span>是一个性质，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>=</mo><mo fence="false" stretchy="false">{</mo><mi>x</mi><mo>∈</mo><mi>X</mi><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="script">P</mi></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext>成立</mtext><mo fence="false" stretchy="false">}</mo></math></span>是一个集合.</p>
+</section>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">U</mi></mrow></mrow></math></span>是一集合(“宇宙”)，令<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>=</mo><mo fence="false" stretchy="false">{</mo><mi>y</mi><mo>∈</mo><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">U</mi></mrow></mrow><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi>y</mi><mo>∉</mo><mi>y</mi><mo fence="false" stretchy="false">}</mo></math></span>是一个集合，若<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>∈</mo><mi>Y</mi></math></span>由<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>⊂</mo><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">U</mi></mrow></mrow><mo>,</mo><mi>Y</mi><mo>∈</mo><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">U</mi></mrow></mrow></math></span>，由定义<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>∉</mo><mi>Y</mi></math></span>，只能推出<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>∉</mo><mi>Y</mi></math></span>； 若<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>∉</mo><mi>Y</mi></math></span>，由于缺少<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>∈</mo><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">U</mi></mrow></mrow></math></span>，不能推出<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>∈</mo><mi>Y</mi></math></span>，于是悖论解决.</p>
+<section class="theorem-block definition" id="def:1.1.2" data-kind="definition" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>定义 1.1.2（集合的并）</strong><a href="#def:1.1.2" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>,</mo><mi>Y</mi></math></span>是两个集合<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>∪</mo><mi>Y</mi><mo>=</mo><mo fence="false" stretchy="false">{</mo><mi>x</mi><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi>x</mi><mo>∈</mo><mi>X</mi><mtext>或</mtext><mi>x</mi><mo>∈</mo><mi>Y</mi><mo fence="false" stretchy="false">}</mo></math></span></p>
+</section>
+<section class="theorem-block axiom" id="ax:1.1.4" data-kind="axiom" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>公理 1.1.4（公理3(异集公理)）</strong><a href="#ax:1.1.4" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>集合<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>I</mi><mo>≠</mo><mi data-mjx-alternate="1">∅</mi></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">∀</mi><mi>i</mi><mo>∈</mo><mi>I</mi></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mo data-mjx-texclass="OP">⋃</mo><mrow data-mjx-texclass="ORD"><mi>i</mi><mo>∈</mo><mi>I</mi></mrow></munder><msub><mi>X</mi><mi>i</mi></msub></math></span>存在且是一个集合.</p>
+</section>
+<section class="theorem-block axiom" id="ax:1.1.5" data-kind="axiom" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>公理 1.1.5（公理4(幂集公理)）</strong><a href="#ax:1.1.5" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>为一个集合，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mn>2</mn><mi>X</mi></msup><mo>=</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="script">P</mi></mrow><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mo fence="false" stretchy="false">{</mo><mi>Y</mi><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi>Y</mi><mo>⊂</mo><mi>X</mi><mo fence="false" stretchy="false">}</mo></math></span>是一个集合</p>
+</section>
+<section class="theorem-block theorem" id="th:1.1.1" data-kind="theorem" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>定理 1.1.1</strong><a href="#th:1.1.1" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>空集存在且唯一.</p>
+</section>
+<p>自然数的构造:<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>:=</mo><mi data-mjx-alternate="1">∅</mi><mo>,</mo><mn>1</mn><mo>:=</mo><mo fence="false" stretchy="false">{</mo><mi data-mjx-alternate="1">∅</mi><mo fence="false" stretchy="false">}</mo><mo stretchy="false">(</mo><mo>=</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="script">P</mi></mrow><mo stretchy="false">(</mo><mi data-mjx-alternate="1">∅</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>,</mo><mn>2</mn><mo>:=</mo><mo fence="false" stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo fence="false" stretchy="false">}</mo><mo>,</mo><mo>⋯</mo></math></span></p>
+<section class="theorem-block definition" id="def:1.1.3" data-kind="definition" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>定义 1.1.3（后继）</strong><a href="#def:1.1.3" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></span>是一个集合，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></span>的“后继集合”<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mo>+</mo></msup><mo>:=</mo><mi>x</mi><mo>∪</mo><mo fence="false" stretchy="false">{</mo><mi>x</mi><mo fence="false" stretchy="false">}</mo><mo>.</mo></math></span></p>
+</section>
+<section class="theorem-block axiom" id="ax:1.1.6" data-kind="axiom" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>公理 1.1.6（公理5(无穷集公理)）</strong><a href="#ax:1.1.6" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>存在一个集合<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>，使得<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi data-mjx-alternate="1">∅</mi><mo>∈</mo><mi>X</mi></math></span>且<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">∀</mi><mi>x</mi><mo>∈</mo><mi>X</mi><mo>,</mo><msup><mi>x</mi><mo>+</mo></msup><mo>∈</mo><mi>X</mi><mo>.</mo></math></span></p>
+</section>
+<section class="theorem-block axiom" id="ax:1.1.7" data-kind="axiom" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>公理 1.1.7（公理6(正则公理)）</strong><a href="#ax:1.1.7" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">∀</mi><mi>x</mi><mo>≠</mo><mi data-mjx-alternate="1">∅</mi></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>对于<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∈</mo></math></span>存在<strong>极小元</strong>.</p>
+</section>
+<section class="theorem-block corollary" id="cor:1.1.1" data-kind="corollary" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>推论 1.1.1</strong><a href="#cor:1.1.1" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>对任意集合<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>,<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>∉</mo><mi>X</mi></math></span></p>
+</section>
+<section class="theorem-block proof" data-kind="proof" data-chapter="1" data-course="algebra_1" data-branch="代数" id="proof-1-1">
+<p class="theorem-title"><strong>证明</strong><a href="#proof-1-1" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>若不然，则<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>∈</mo><mi>X</mi><mo>∈</mo><mi>X</mi><mo>∈</mo><mo>⋯</mo></math></span>与正则公理矛盾.</p>
+</section>
+<section class="theorem-block axiom" id="ax:1.1.8" data-kind="axiom" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>公理 1.1.8（公理7(替换公理)）</strong><a href="#ax:1.1.8" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>给定二元关系<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ψ</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></math></span>且对任意的<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></span>存在唯一的<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math></span>，对于任意的集合<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>,<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>=</mo><mo fence="false" stretchy="false">{</mo><mi>y</mi><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi mathvariant="normal">∃</mi><mi>x</mi><mo>∈</mo><mi>X</mi><mo>,</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo><mo fence="false" stretchy="false">}</mo></math></span>是一个集合.</p>
+</section>
+<p>以上<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>−</mo><mn>7</mn></math></span>称为<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi><mi>e</mi><mi>m</mi><mi>e</mi><mi>l</mi><mi>o</mi><mo>−</mo><mi>F</mi><mi>r</mi><mi>a</mi><mi>e</mi><mi>n</mi><mi>k</mi><mi>e</mi><mi>l</mi></math></span>公理.</p>
+<section class="theorem-block definition" id="def:1.1.4" data-kind="definition" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>定义 1.1.4（无序对）</strong><a href="#def:1.1.4" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>,</mo><mi>y</mi></math></span>是两个集合,<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo fence="false" stretchy="false">{</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo fence="false" stretchy="false">}</mo><mo>⊂</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="script">P</mi></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>∪</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="script">P</mi></mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></math></span>称为无序对</p>
+</section>
+<section class="theorem-block definition" id="def:1.1.5" data-kind="definition" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>定义 1.1.5（有序对）</strong><a href="#def:1.1.5" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>,</mo><mi>y</mi></math></span>是两个集合,<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mo fence="false" stretchy="false">{</mo><mo fence="false" stretchy="false">{</mo><mi>x</mi><mo fence="false" stretchy="false">}</mo><mo>,</mo><mo fence="false" stretchy="false">{</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo fence="false" stretchy="false">}</mo><mo fence="false" stretchy="false">}</mo><mo>⊂</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="script">P</mi></mrow><mo stretchy="false">(</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="script">P</mi></mrow><mo stretchy="false">(</mo><mi>x</mi><mo>∪</mo><mi>y</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math></span>称为有序对</p>
+</section>
+<section class="theorem-block definition" id="def:1.1.6" data-kind="definition" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>定义 1.1.6（卡氏积）</strong><a href="#def:1.1.6" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>,</mo><mi>Y</mi></math></span>是两个集合，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>×</mo><mi>Y</mi><mo>=</mo><mo fence="false" stretchy="false">{</mo><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi>x</mi><mo>∈</mo><mi>X</mi><mo>,</mo><mi>y</mi><mo>∈</mo><mi>Y</mi><mo fence="false" stretchy="false">}</mo><mo>⊂</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="script">P</mi></mrow><mo stretchy="false">(</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="script">P</mi></mrow><mo stretchy="false">(</mo><mi>X</mi><mo>∪</mo><mi>Y</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math></span></p>
+</section>
+<section class="theorem-block axiom" id="ax:1.1.9" data-kind="axiom" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>公理 1.1.9（公理8(选择公理)）</strong><a href="#ax:1.1.9" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设集合<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>I</mi><mo>≠</mo><mi data-mjx-alternate="1">∅</mi></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">∀</mi><mi>i</mi><mo>∈</mo><mi>I</mi><mo>,</mo><msub><mi>X</mi><mi>i</mi></msub><mo>≠</mo><mi data-mjx-alternate="1">∅</mi></math></span>，则<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mo data-mjx-texclass="OP">∏</mo><mrow data-mjx-texclass="ORD"><mi>i</mi><mo>∈</mo><mi>I</mi></mrow></munder><msub><mi>X</mi><mi>i</mi></msub></math></span>存在，也即<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo fence="false" stretchy="false">{</mo><mi>f</mi><mo>:</mo><mi>I</mi><mo accent="false" stretchy="false">→</mo><munder><mo data-mjx-texclass="OP">⋃</mo><mrow data-mjx-texclass="ORD"><mi>i</mi><mo>∈</mo><mi>I</mi></mrow></munder><msub><mi>X</mi><mi>i</mi></msub><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi mathvariant="normal">∀</mi><mi>i</mi><mo>∈</mo><mi>I</mi><mo>,</mo><mi>f</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mo>∈</mo><msub><mi>X</mi><mi>i</mi></msub><mo fence="false" stretchy="false">}</mo></math></span></p>
+</section>
+<section class="theorem-block definition" id="def:1.1.7" data-kind="definition" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>定义 1.1.7（关系）</strong><a href="#def:1.1.7" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>,</mo><mi>Y</mi></math></span>是两个集合，从<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>到<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi></math></span>的关系是指<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>×</mo><mi>Y</mi></math></span>的一个子集，若<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>=</mo><mi>Y</mi></math></span>，称为<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>上的一个二元关系.</p>
+</section>
+<section class="theorem-block definition" id="def:1.1.8" data-kind="definition" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>定义 1.1.8（映射）</strong><a href="#def:1.1.8" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>从<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>到<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi></math></span>的一个关系称为从<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>到<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi></math></span>的映射，若<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">∀</mi><mi>x</mi><mo>∈</mo><mi>X</mi><mo>,</mo><mi mathvariant="normal">∃</mi><mo>!</mo><mi>y</mi><mo>∈</mo><mi>Y</mi><mo>,</mo><mi>s</mi><mo>.</mo><mi>t</mi><mo>.</mo><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>∈</mo><mi>f</mi></math></span>，记<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math></span></p>
+</section>
+<h3 id="选择公理良序公理与zorn引理">选择公理，良序公理与<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi><mi>o</mi><mi>r</mi><mi>n</mi></math></span>引理</h3>
+<section class="theorem-block definition" id="def:1.2.1" data-kind="definition" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>定义 1.2.1</strong><a href="#def:1.2.1" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设集合<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>≠</mo><mi data-mjx-alternate="1">∅</mi></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>上的一个二元关系称为<strong>预序</strong>，若满足:</p>
+<ul>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">∀</mi><mi>x</mi><mo>∈</mo><mi>X</mi><mo>,</mo><mi>x</mi><mo>≤</mo><mi>x</mi><mo stretchy="false">(</mo><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mo stretchy="false">⟺</mo><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>∈≤</mo><mo stretchy="false">)</mo><mo>;</mo></math></span></p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">∀</mi><mi>x</mi><mo>≤</mo><mi>y</mi><mo>,</mo><mi>y</mi><mo>≤</mo><mi>z</mi><mo stretchy="false">⇒</mo><mi>x</mi><mo>≤</mo><mi>z</mi><mo>;</mo></math></span></p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≤</mo><mi>y</mi><mo>,</mo><mi>y</mi><mo>≤</mo><mi>x</mi><mo stretchy="false">⇒</mo><mi>x</mi><mo>=</mo><mi>y</mi></math></span>(<strong>偏序</strong>);</p></li>
+<li><p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">∀</mi><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><mi>X</mi><mo>,</mo><mi>x</mi><mo>≤</mo><mi>y</mi></math></span>或<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>≤</mo><mi>x</mi></math></span>(<strong>全序</strong>);</p></li>
+<li><p>任意非空子集必存在最小元(<strong>良序</strong>).</p></li>
+</ul>
+</section>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>X</mi><mo>,</mo><mo>≤</mo><mo stretchy="false">)</mo></math></span>是一个偏序，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi><mo>⊂</mo><mi>X</mi></math></span></p>
+<ul>
+<li><p>极小(大)元：<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>y</mi><mn>0</mn></msub><mo>∈</mo><mi>Y</mi><mo>,</mo><mi mathvariant="normal">∀</mi><mi>y</mi><mo>∈</mo><mi>Y</mi><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>≤</mo><mo stretchy="false">(</mo><mo>≥</mo><mo stretchy="false">)</mo><mi>y</mi><mo stretchy="false">⇒</mo><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub><mo>;</mo></math></span>(可能包含无法比较的元素)</p></li>
+<li><p>最小(大)元：<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>y</mi><mn>0</mn></msub><mo>∈</mo><mi>Y</mi><mo>,</mo><mi mathvariant="normal">∀</mi><mi>y</mi><mo>∈</mo><mi>Y</mi><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>≤</mo><mo stretchy="false">(</mo><mo>≥</mo><mo stretchy="false">)</mo><mi>y</mi></math></span>(良序集)</p></li>
+</ul>
+<p>后可定义上下(确)界.</p>
+<section class="theorem-block lemma" id="lem:1.2.1" data-kind="lemma" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>引理 1.2.1（<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi><mi>o</mi><mi>r</mi><mi>n</mi></math></span>引理）</strong><a href="#lem:1.2.1" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>X</mi><mo>,</mo><mo>≤</mo><mo stretchy="false">)</mo></math></span>是一个（非空）偏序集，若<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>的任意全序子集（链chain）存在上界，则<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></span>存在<strong>极大元</strong>.</p>
+</section>
+<section class="theorem-block axiom" id="ax:1.2.1" data-kind="axiom" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>公理 1.2.1（良序公理）</strong><a href="#ax:1.2.1" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>任意非空集合可赋予一个顺序使之称为一个良序集.</p>
+</section>
+<section class="theorem-block theorem" id="th:1.2.1" data-kind="theorem" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>定理 1.2.1</strong><a href="#th:1.2.1" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>在<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi><mi>F</mi></math></span>公理系统下<span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>选择公理</mtext><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mo stretchy="false">⟺</mo><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mi>Z</mi><mi>o</mi><mi>r</mi><mi>n</mi><mtext>引理</mtext><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mo stretchy="false">⟺</mo><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mtext>良序公理</mtext></math></span></p>
+</section>
+<section class="theorem-block proof" data-kind="proof" data-chapter="1" data-course="algebra_1" data-branch="代数" id="proof-1-2">
+<p class="theorem-title"><strong>证明</strong><a href="#proof-1-2" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>证明<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi><mi>o</mi><mi>r</mi><mi>n</mi></math></span>引理<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">⇒</mo></math></span>良序公理：<br>
+设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></span>是一个非空集合，令<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow></math></span>是对<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>Y</mi><mo>,</mo><msub><mo>≤</mo><mi>Y</mi></msub><mo stretchy="false">)</mo></math></span>的集合，此处<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi data-mjx-alternate="1">∅</mi><mo>≠</mo><mi>Y</mi><mo>⊂</mo><mi>X</mi></math></span>,<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mo>≤</mo><mi>Y</mi></msub></math></span>是<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi></math></span>上的一个良序，定义<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><msub><mi>Y</mi><mn>1</mn></msub><mo>,</mo><msub><mo>≤</mo><mrow data-mjx-texclass="ORD"><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>≤</mo><mo stretchy="false">(</mo><msub><mi>Y</mi><mn>2</mn></msub><mo>,</mo><msub><mo>≤</mo><mrow data-mjx-texclass="ORD"><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></math></span>若<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>Y</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>Y</mi><mn>2</mn></msub></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mo>≤</mo><mrow data-mjx-texclass="ORD"><mn>2</mn></mrow></msub><msub><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mrow data-mjx-texclass="ORD"><msub><mi>Y</mi><mn>1</mn></msub></mrow></msub><mo>=</mo><msub><mo>≤</mo><mrow data-mjx-texclass="ORD"><mn>1</mn></mrow></msub></math></span>且<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>Y</mi><mn>1</mn></msub></math></span>是<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>Y</mi><mn>2</mn></msub></math></span>的一个<strong>片段</strong>,<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi><mo>.</mo><mi>e</mi><mo>.</mo><msub><mi>Y</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mi mathvariant="normal">∞</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>⊆</mo><msub><mi>Y</mi><mn>2</mn></msub></math></span>，显然<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow><mo>,</mo><mo>≤</mo><mo stretchy="false">)</mo></math></span>是一个偏序，由<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi><mi>o</mi><mi>r</mi><mi>n</mi></math></span>引理，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow></math></span>有极大元<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo>,</mo><msub><mo>≤</mo><mn>0</mn></msub><mo stretchy="false">)</mo></math></span>，则<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>X</mi><mn>0</mn></msub><mo>=</mo><mi>X</mi></math></span>，若<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">∃</mi><msub><mi>x</mi><mi mathvariant="normal">∞</mi></msub><mo>∈</mo><mi>X</mi><mi mathvariant="normal">∖</mi><msub><mi>X</mi><mn>0</mn></msub></math></span>，定义<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>x</mi><mi mathvariant="normal">∞</mi></msub><mo>≥</mo><mi>x</mi><mo>,</mo><mi mathvariant="normal">∀</mi><mi>x</mi><mo>∈</mo><msub><mi>X</mi><mn>0</mn></msub><mo>.</mo></math></span></p>
+</section>
+<p>关于<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi><mi>o</mi><mi>r</mi><mi>n</mi></math></span>引理的应用：</p>
+<section class="theorem-block theorem" id="th:1.2.2" data-kind="theorem" data-chapter="1" data-course="algebra_1" data-branch="代数">
+<p class="theorem-title"><strong>定理 1.2.2</strong><a href="#th:1.2.2" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>任意域上的线性空间必存在基</p>
+</section>
+<section class="theorem-block proof" data-kind="proof" data-chapter="1" data-course="algebra_1" data-branch="代数" id="proof-1-3">
+<p class="theorem-title"><strong>证明</strong><a href="#proof-1-3" aria-label="此条目的永久链接" class="permalink">¶</a></p>
+<p>设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math></span>是域<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">K</mi></mrow></math></span>上的一个线性空间，令<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow></math></span>是<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math></span>中线性无关子集的集合，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mn>1</mn></msub><mo>,</mo><msub><mi>B</mi><mn>2</mn></msub><mo>∈</mo><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow><mo>,</mo><msub><mi>B</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>B</mi><mn>2</mn></msub><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mo stretchy="false">⟺</mo><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><msub><mi>B</mi><mn>1</mn></msub><mo>⊆</mo><msub><mi>B</mi><mn>2</mn></msub></math></span>，则<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow><mo>,</mo><mo>≤</mo><mo stretchy="false">)</mo></math></span>是一个偏序集.<br>
+设<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">B</mi></mrow></mrow><mo>=</mo><mo fence="false" stretchy="false">{</mo><msub><mi>B</mi><mi>i</mi></msub><msub><mo fence="false" stretchy="false">}</mo><mrow data-mjx-texclass="ORD"><mi>i</mi><mo>∈</mo><mi>I</mi></mrow></msub></math></span>是<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow></math></span>的一个全序子集，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mi>i</mi></msub><mo>⊂</mo><msub><mi>B</mi><mi>j</mi></msub></math></span>或<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mi>j</mi></msub><mo>⊂</mo><msub><mi>B</mi><mi>i</mi></msub><mo>.</mo></math></span>令<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi><mo>=</mo><munder><mo data-mjx-texclass="OP">⋃</mo><mrow data-mjx-texclass="ORD"><mi>i</mi><mo>∈</mo><mi>I</mi></mrow></munder><msub><mi>B</mi><mi>i</mi></msub></math></span>，易知<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math></span>是<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math></span>中线性无关的子集，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math></span>是<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">B</mi></mrow></mrow></math></span>在<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow></math></span>中的一个上界，由<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi><mi>o</mi><mi>r</mi><mi>n</mi></math></span>引理，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mrow data-mjx-texclass="ORD"><mi mathvariant="script">A</mi></mrow></mrow></math></span>中存在极大元，记为<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mi mathvariant="normal">∞</mi></msub><mo>.</mo></math></span>断言<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mi mathvariant="normal">∞</mi></msub></math></span>是<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math></span>的一个基，若不然，存在<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi><mo>∈</mo><mi>V</mi></math></span>不能由<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mi mathvariant="normal">∞</mi></msub></math></span>中元素表出，则<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mi mathvariant="normal">∞</mi></msub><mo>∪</mo><mo fence="false" stretchy="false">{</mo><mi>α</mi><mo fence="false" stretchy="false">}</mo></math></span>是更大的线性无关子集，矛盾.</p>
+</section>
+</article>
+<nav class="reader-next" aria-label="前后章节"><a href="/notes/algebra_1/chapter-02.html"><small>下一章</small>群论</a></nav></main></div></body></html>

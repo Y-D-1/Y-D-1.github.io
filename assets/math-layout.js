@@ -12,6 +12,18 @@
     : article.id === "atlasArticle" ? ".atlas-unit, .atlas-intro" : "";
   if (units) maintainFragment();
 
+  const answers = article.querySelectorAll("details.exercise-answer");
+  if (answers.length) {
+    let closedBeforePrint = [];
+    window.addEventListener("beforeprint", () => {
+      closedBeforePrint = Array.from(answers).filter(answer => !answer.open);
+      for (const answer of closedBeforePrint) answer.open = true;
+    });
+    window.addEventListener("afterprint", () => {
+      for (const answer of closedBeforePrint) answer.open = false;
+    });
+  }
+
   function maintainFragment() {
     // Typesetting nearby formulas can move the native fragment after the browser has scrolled to it.
     let pinnedTarget;
@@ -29,6 +41,8 @@
       try { id = decodeURIComponent(id); } catch { /* Keep the literal fragment. */ }
       const target = document.getElementById(id);
       pinnedTarget = target && article.contains(target) ? target : null;
+      const answer = pinnedTarget?.closest("details.exercise-answer");
+      if (answer) answer.open = true;
       alignAnchor();
     }
 
@@ -150,9 +164,20 @@
       }
       renderPending();
     }, {rootMargin: "600px 0px"});
-    for (const block of article.querySelectorAll(units)) {
-      if (block.querySelector(".math")) observer.observe(block);
+    // Observe answer bodies and diagram explanations separately. Their controls stay
+    // visible while the math inside is folded, including in the combined atlas.
+    function watch(block) {
+      if (block.matches(".exercise-answer")) {
+        watch(block.querySelector(".answer-body"));
+      } else if (block.matches(".interactive-convergence")) {
+        for (const panel of block.querySelectorAll(".relation-panel")) watch(panel);
+      } else if (block.matches(".atlas-unit") && block.querySelector(".exercise-answer, .interactive-convergence")) {
+        for (const child of block.children) watch(child);
+      } else if (block.querySelector(".math")) {
+        observer.observe(block);
+      }
     }
+    for (const block of article.querySelectorAll(units)) watch(block);
   } else {
     enter(article);
     renderPending();

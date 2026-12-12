@@ -70,6 +70,41 @@
 .theorem-block > :first-child { margin-top: 0; }
 .theorem-block > :last-child { margin-bottom: 0; }
 .note-reading .theorem-title { margin: 0 0 .5rem; }
+.exercise-answer { margin-block: -.8rem 1.6rem; }
+@media screen {
+  .exercise-answer:not([open]) > .answer-body { display: none; }
+}
+.exercise-answer > summary {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  width: fit-content;
+  min-height: 44px;
+  padding-inline: .3rem;
+  color: var(--note-ink);
+  font: 500 .94rem/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  list-style: none;
+  cursor: pointer;
+}
+.exercise-answer > summary::-webkit-details-marker { display: none; }
+.has-custom-cursor .exercise-answer > summary { cursor: none; }
+.exercise-answer > summary::before {
+  content: "";
+  width: .4rem;
+  height: .4rem;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+.exercise-answer[open] > summary::before { transform: rotate(135deg); }
+.exercise-answer:not([open]) > summary > :last-child,
+.exercise-answer[open] > summary > :first-child { display: none; }
+.exercise-answer > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.answer-body > .theorem-block:first-child { margin-top: .35rem; }
+@media print {
+  .exercise-answer > summary { display: none; }
+  .exercise-answer::details-content { content-visibility: visible; }
+}
 .note-reading .permalink { font-size: .82em; font-weight: normal; padding: 0 .4em; text-decoration: none; opacity: 0; }
 .theorem-block:hover > .theorem-title .permalink, .permalink:focus-visible { opacity: .7; }
 .note-reading [id] { scroll-margin-top: 5rem; }

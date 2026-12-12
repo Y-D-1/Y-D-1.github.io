@@ -55,6 +55,7 @@
 }
 .atlas-tree summary { cursor: pointer; color: var(--text-secondary); }
 .atlas-tree summary > a { display: inline-block; max-width: calc(100% - 1.35rem); vertical-align: middle; }
+.atlas-tree > ul > li > a { margin-inline-start: 1rem; }
 .atlas-tree a[aria-current="page"] {
   color: var(--note-ink); font-weight: 650;
   box-shadow: inset 2px 0 currentColor; background: var(--bg-secondary);

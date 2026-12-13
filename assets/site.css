@@ -274,10 +274,23 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
 .nav-toggle { display: none; }
 .nav-toggle i { font-size: 1.2rem; }
 
-.theme-toggle {
+.navbar__tools .theme-toggle {
   display: inline-flex;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s;
 }
+
+.theme-toggle:focus-visible {
+  outline: none;
+  text-decoration: underline 2px;
+  text-underline-offset: .3em;
+}
+
+/* The cursor ring otherwise looks like a second border around the round icon. */
+body:has(.theme-toggle:hover) .site-cursor-ring { opacity: 0; }
 
 .theme-toggle__icon {
   font-size: 1.1rem;
@@ -890,7 +903,7 @@ button:focus-visible {
 }
 
 [data-theme="light"] .btn-primary:hover,
-[data-theme="light"] .navbar__tools button:hover {
+[data-theme="light"] .navbar__tools button:not(.theme-toggle):hover {
   background: var(--btn-bg-hover);
   border-color: #afb8c1;
 }

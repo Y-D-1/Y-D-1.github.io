@@ -698,24 +698,15 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
 
 .copyright-sub a:hover { color: var(--accent); }
 
-.design-credits {
-  margin-top: 0.75rem;
-  font-size: 0.68rem;
+.build-time {
+  margin-top: .4rem;
+  font-size: .75rem;
   color: var(--text-muted);
   line-height: 1.6;
-  max-width: 640px;
-  margin-left: auto;
-  margin-right: auto;
+  font-variant-numeric: tabular-nums;
 }
 
-.design-credits a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.design-credits a:hover {
-  text-decoration: underline;
-}
+.build-time time { white-space: nowrap; }
 
 /* Inner pages */
 .page-shell {

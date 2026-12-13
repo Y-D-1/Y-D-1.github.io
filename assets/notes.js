@@ -3,7 +3,7 @@
   const search = document.getElementById("courseSearch");
   const clear = document.getElementById("clearSearch");
   const tabs = document.querySelectorAll(".library-types [data-type]");
-  const groups = document.querySelectorAll(".resource-group");
+  const branches = document.querySelectorAll(".library-branch");
   const count = document.getElementById("searchResults");
   const empty = document.getElementById("emptyCourses");
   const names = {all: "资料", notes: "笔记", exercises: "习题集"};
@@ -38,35 +38,33 @@
       if (tab.dataset.type === type) tab.setAttribute("aria-current", "page");
       else tab.removeAttribute("aria-current");
     }
-    for (const group of groups) {
-      group.hidden = type !== "all" && group.dataset.type !== type;
-      let groupCount = 0;
-      for (const branch of group.querySelectorAll(".library-branch")) {
-        const namedBranch = branch.querySelector("h3").textContent.toLowerCase().includes(query);
-        let branchCount = 0;
-        for (const course of branch.querySelectorAll(".library-course")) {
-          const link = course.querySelector("h4 a");
-          const details = course.querySelector("details");
-          const namedCourse = namedBranch || course.querySelector("header").textContent.toLowerCase().includes(query);
-          let foundChapter = false;
-          for (const row of course.querySelectorAll("li")) {
-            const chapter = row.querySelector("a");
-            const hit = chapter.textContent.toLowerCase().includes(query);
-            row.hidden = !namedCourse && !hit;
-            foundChapter ||= hit;
-            highlight(chapter, query);
-          }
-          course.hidden = !namedCourse && !foundChapter;
-          if (query) details.open = (!namedCourse && foundChapter) || originalOpen.has(details);
-          else if (originalOpen) details.open = originalOpen.has(details);
-          highlight(link, query);
-          if (!course.hidden) branchCount++;
+    for (const branch of branches) {
+      const namedBranch = branch.querySelector("h2").textContent.toLowerCase().includes(query);
+      let branchCount = 0;
+      for (const course of branch.querySelectorAll(".library-course")) {
+        const link = course.querySelector("h3 a");
+        const details = course.querySelector("details");
+        // Match the start of each label so "Graduate" excludes "Undergraduate".
+        const level = course.querySelector(".course-level").textContent.toLowerCase();
+        const namedCourse = namedBranch || link.textContent.toLowerCase().includes(query) ||
+          course.querySelector("time").textContent.includes(query) ||
+          level.startsWith(query) || level.split(" · ").some(label => label.startsWith(query));
+        let foundChapter = false;
+        for (const row of course.querySelectorAll("li")) {
+          const chapter = row.querySelector("a");
+          const hit = chapter.textContent.toLowerCase().includes(query);
+          row.hidden = !namedCourse && !hit;
+          foundChapter ||= hit;
+          highlight(chapter, query);
         }
-        branch.hidden = branchCount === 0;
-        groupCount += branchCount;
+        course.hidden = (type !== "all" && course.dataset.type !== type) || (!namedCourse && !foundChapter);
+        if (query) details.open = (!namedCourse && foundChapter) || originalOpen.has(details);
+        else if (originalOpen) details.open = originalOpen.has(details);
+        highlight(link, query);
+        if (!course.hidden) branchCount++;
       }
-      group.hidden ||= groupCount === 0;
-      if (!group.hidden) total += groupCount;
+      branch.hidden = branchCount === 0;
+      total += branchCount;
     }
     if (!query) originalOpen = null;
     clear.hidden = !search.value;

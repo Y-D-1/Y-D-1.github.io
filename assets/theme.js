@@ -21,8 +21,9 @@
     });
     Promise.all([initialized, viewTransition.ready]).then(async () => {
       if (window.notesReady) return window.notesReady;
-      // Let the course filters and native fragment positioning finish before revealing the list.
+      // Account for the final text metrics before positioning a link into the course list.
       await new Promise(requestAnimationFrame);
+      await document.fonts.ready;
       if (location.hash && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
         document.querySelector(":target")?.scrollIntoView({behavior: "instant"});
       }

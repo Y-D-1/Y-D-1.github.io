@@ -1,0 +1,40 @@
+/* Variable Noto Sans SC subset for the home page, course catalogue and 404 page.
+   The reader keeps its own text and mathematics families. See OFL-NotoSansSC.txt. */
+@font-face {
+  font-family: "Noto Sans SC";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("noto-sans-sc-site.woff2") format("woff2");
+}
+
+/* Google Fonts Latin build, see OFL-Orbitron.txt */
+@font-face {
+  font-family: "Orbitron";
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("orbitron-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF;
+}
+
+/* Remix Icon 4.6.0, Copyright RemixIcon.com, Apache 2.0 (LICENSE-RemixIcon.txt)
+   Font and CSS reduced to the eight icons used here, from https://github.com/Remix-Design/RemixIcon */
+@font-face {
+  font-family: "remixicon";
+  src: url("remix-site.woff2") format("woff2");
+  font-display: swap;
+}
+
+[class^="ri-"], [class*=" ri-"] {
+  font-family: "remixicon" !important;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ri-book-open-line:before { content: "\eadb"; }
+.ri-file-code-line:before { content: "\ecd1"; }
+.ri-git-branch-line:before { content: "\edbd"; }
+.ri-heart-line:before { content: "\ee0f"; }
+.ri-mail-fill:before { content: "\eef3"; }
+.ri-pencil-ruler-2-line:before { content: "\efe2"; }
+.ri-wechat-line:before { content: "\f2b6"; }
+.ri-zhihu-fill:before { content: "\f2d8"; }

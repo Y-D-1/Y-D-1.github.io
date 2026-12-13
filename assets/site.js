@@ -27,18 +27,24 @@
       if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) return;
       const html = await response.text();
       const head = new DOMParser().parseFromString(html.split("</head>", 1)[0], "text/html");
-      const selector = 'link[rel="stylesheet"][href], script[src]';
+      const fontHint = 'link[rel="preload"][as="font"][href]';
+      const selector = fontHint + ', link[rel="stylesheet"][href], script[src]';
       const source = node => node.getAttribute("href") || node.getAttribute("src");
       const loaded = new Set(Array.from(document.head.querySelectorAll(selector), source));
-      const assets = new Set(Array.from(head.querySelectorAll(selector), source)
-        .filter(path => path?.startsWith("/assets/") && !loaded.has(path)));
-      if (html.includes("<math") && !window.MathJax && !navigator.connection?.saveData) {
-        assets.add("/assets/mathjax/mml-chtml.js");
-        assets.add("/assets/mathjax/woff-v2/MathJax_Main-Regular.woff");
-        assets.add("/assets/mathjax/woff-v2/MathJax_Math-Italic.woff");
+      const assets = new Map();
+      // Reuse the destination's font hints for in-site navigation as well as direct visits.
+      for (const node of head.querySelectorAll(selector)) {
+        const path = source(node);
+        if (path?.startsWith("/assets/") && !loaded.has(path)) {
+          assets.set(path, node.matches(fontHint) ? "high" : "auto");
+        }
       }
-      if (url.pathname === "/") assets.add("/images/image.jpg");
-      await Promise.allSettled([...assets].map(async path => (await fetch(path, options)).arrayBuffer()));
+      if (html.includes("<math") && !window.MathJax && !navigator.connection?.saveData) {
+        assets.set("/assets/mathjax/mml-chtml.js", "auto");
+      }
+      if (url.pathname === "/") assets.set("/images/image.jpg", "auto");
+      await Promise.allSettled([...assets].map(async ([path, priority]) =>
+        (await fetch(path, {...options, priority})).arrayBuffer()));
     }
 
     function cancel() {

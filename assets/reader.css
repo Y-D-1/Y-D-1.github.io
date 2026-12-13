@@ -144,13 +144,51 @@
 .course-book .course-chapter:target { outline: none; }
 .reader-toc .current-chapter { font-weight: 650; color: var(--note-ink); }
 .reader-toc a[aria-current="location"] { border-color: var(--note-ink); color: var(--note-ink); background: var(--bg-secondary); }
+.directory-toggle, .atlas-sections { display: none; }
+html:has(.reader-drawer[open]) { overflow: hidden; overscroll-behavior: none; }
 @media (max-width: 780px), (max-width: 960px) and (pointer: coarse) {
-  #app:has(.course-book) .navbar.is-hidden { transform: none; }
+  .is-reader .navbar.is-hidden { transform: none; }
   #reader-directory > nav {
     max-height: min(55vh, 26rem); overflow-y: auto; overscroll-behavior: contain;
   }
-  .course-book [id] { scroll-margin-top: calc(var(--nav-height) + 1rem); }
+  .note-reading [id] { scroll-margin-top: calc(var(--nav-height) + 1rem); }
+  .navbar__tools .directory-toggle {
+    display: inline-flex; width: auto; min-width: 44px; height: 44px;
+    font-family: inherit; font-weight: 500; font-size: 1rem; line-height: 1.4;
+    color: var(--text-primary);
+  }
+  .reader-drawer {
+    position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0;
+    width: min(88vw, 25rem); max-width: none; height: 100vh; height: 100dvh; max-height: none;
+    background: var(--bg-primary); color: var(--text-primary); border: 0;
+  }
+  .reader-drawer[open] { display: flex; flex-direction: column; }
+  .reader-drawer::backdrop { background: rgb(0 0 0 / 36%); }
+  .has-custom-cursor .reader-drawer::backdrop { cursor: none; }
+  .reader-drawer > header {
+    display: flex; align-items: center; justify-content: space-between; flex: none;
+    padding: calc(.45rem + env(safe-area-inset-top)) .7rem .45rem max(1.25rem, env(safe-area-inset-left));
+    font-weight: 600; font-size: 1.08rem; border-bottom: 1px solid var(--border-accent);
+  }
+  .reader-drawer button {
+    width: 44px; height: 44px; border: 0; color: inherit; background: transparent;
+    font: 400 1.65rem/1 system-ui, sans-serif;
+  }
+  .reader-drawer .reader-sidebar {
+    flex: 1; min-height: 0; margin: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: .5rem .7rem calc(1rem + env(safe-area-inset-bottom)) max(.7rem, env(safe-area-inset-left));
+  }
+  .reader-drawer #reader-directory { border: none; }
+  .reader-drawer #reader-directory > summary { display: none; }
+  .reader-drawer #reader-directory > nav { max-height: none; overflow: visible; }
+  .reader-drawer .reader-toc a, .reader-drawer .atlas-tree a { font-size: 1rem; padding-block: .73rem; }
+  .reader-drawer .reader-branch a, .reader-drawer .atlas-sections a { font-size: .96rem; }
+  .reader-drawer .atlas-sections { display: block; }
+  .reader-drawer .atlas-tree [aria-current="location"] {
+    color: var(--note-ink); font-weight: 600; box-shadow: inset 2px 0 currentColor; background: var(--bg-secondary);
+  }
 }
+@media print { .reader-drawer[open], .directory-toggle { display: none; } }
 
 /* Keep layout local to the portion of the book being read. */
 @media screen {

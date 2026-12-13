@@ -139,6 +139,7 @@
   window.addEventListener("hashchange", schedule);
   window.addEventListener("pageshow", schedule);
   directory.addEventListener("toggle", schedule);
+  directory.addEventListener("reader:open", track);
   book.addEventListener("notes:typeset", schedule, true);
   track();
 })();

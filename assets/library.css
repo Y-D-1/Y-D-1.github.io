@@ -23,3 +23,11 @@
 .library-course ul { margin: .35rem 0 0 1.2rem; list-style: none; }
 .library-course li { padding: .18rem 0; }
 #emptyCourses { margin: 2rem 0; }
+#atlasPreview { margin-top: 1.5rem; }
+#atlasPreview ul { list-style: none; padding: 0; }
+#atlasPreview li { border-bottom: 1px solid var(--border-accent); }
+#atlasPreview li a { display: block; padding: .9rem 0; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+#atlasPreview strong { font: 600 1.25rem/1.5 var(--notes-serif); }
+#atlasPreview li a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .22em; }
+#atlasPreview small { display: block; color: var(--text-secondary); font-size: .92rem; margin-top: .2rem; }
+#atlasPreview .all-results:not([hidden]) { display: inline-block; padding: 1rem 0; color: var(--text-primary); text-underline-offset: .22em; }

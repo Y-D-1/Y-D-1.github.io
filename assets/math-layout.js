@@ -2,17 +2,103 @@
   "use strict";
   const article = document.querySelector("article.note-reading");
   if (!article) return;
+  // Give atlas subheadings shareable fragments before restoring an incoming link.
+  // Use the first permanent reference in each section, independent of its order.
+  if (article.id === "atlasArticle") {
+    for (const heading of article.querySelectorAll(".atlas-topic > h3")) {
+      const topic = heading.parentElement;
+      const ref = topic.id || topic.querySelector("[id]")?.id;
+      if (ref && !heading.id) heading.id = "heading-" + ref;
+    }
+  }
   const directory = document.getElementById("reader-directory");
   if (directory) {
     const mobile = matchMedia("(max-width: 780px), (max-width: 960px) and (pointer: coarse)");
-    // Native details starts closed, so small screens never paint the full table of contents.
-    const fit = () => { directory.open = !mobile.matches; };
+    const sidebar = directory.closest(".reader-sidebar");
+    const layout = sidebar.parentElement;
+    const tools = document.querySelector(".navbar__tools");
+    const cursor = document.querySelector(".site-cursor");
+    let drawer;
+    let trigger;
+
+    function closeDrawer() {
+      if (drawer?.open) drawer.close();
+      if (cursor && cursor.parentElement === drawer) document.body.prepend(cursor);
+      trigger?.setAttribute("aria-expanded", "false");
+      if (mobile.matches) directory.open = false;
+    }
+
+    function openDrawer() {
+      document.querySelector('.nav-toggle[aria-expanded="true"]')?.click();
+      directory.open = true;
+      // A native modal sits above even the highest z-index on narrow desktops.
+      if (cursor) drawer.append(cursor);
+      drawer.showModal();
+      trigger.setAttribute("aria-expanded", "true");
+      // The course reader tracks headings only while its directory is open.
+      directory.dispatchEvent(new Event("reader:open"));
+      const active = directory.querySelector('a[aria-current="location"]') ||
+        directory.querySelector('a[aria-current="page"]');
+      if (active) {
+        for (let node = active.parentElement; node && node !== directory; node = node.parentElement) {
+          if (node.matches("details")) node.open = true;
+        }
+        const box = sidebar.getBoundingClientRect();
+        const row = active.getBoundingClientRect();
+        sidebar.scrollTop += row.top - box.top - (box.height - row.height) / 2;
+      } else sidebar.scrollTop = 0;
+    }
+
+    function createDrawer() {
+      drawer = document.createElement("dialog");
+      drawer.id = "readerDrawer";
+      drawer.className = "reader-drawer";
+      const label = directory.querySelector("summary").textContent;
+      drawer.setAttribute("aria-label", label);
+      const header = document.createElement("header");
+      header.textContent = label;
+      const close = document.createElement("button");
+      close.type = "button";
+      close.textContent = "×";
+      close.setAttribute("aria-label", "关闭目录");
+      close.addEventListener("click", closeDrawer);
+      header.append(close);
+      drawer.append(header);
+      layout.after(drawer);
+      trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "directory-toggle";
+      trigger.textContent = "目录";
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-expanded", "false");
+      trigger.setAttribute("aria-controls", drawer.id);
+      trigger.addEventListener("click", openDrawer);
+      tools.prepend(trigger);
+      drawer.addEventListener("close", () => { if (!drawer.open) closeDrawer(); });
+      drawer.addEventListener("click", event => {
+        if (event.target === drawer && event.clientX >= drawer.getBoundingClientRect().right) closeDrawer();
+      });
+      window.addEventListener("pagehide", closeDrawer);
+    }
+
+    function fit() {
+      // Move the existing sidebar so the mobile and desktop links always agree.
+      if (mobile.matches && tools && typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype.showModal) {
+        if (!drawer) createDrawer();
+        closeDrawer();
+        drawer.append(sidebar);
+      } else {
+        closeDrawer();
+        if (sidebar.parentElement !== layout) layout.prepend(sidebar);
+        directory.open = !mobile.matches;
+      }
+    }
     fit();
     mobile.addEventListener("change", fit);
     window.addEventListener("pageshow", event => { if (event.persisted && mobile.matches) fit(); });
     directory.addEventListener("click", event => {
       if (mobile.matches && event.target.closest("a[href]") && !event.ctrlKey && !event.metaKey &&
-          !event.shiftKey && !event.altKey && !event.defaultPrevented) directory.open = false;
+          !event.shiftKey && !event.altKey && !event.defaultPrevented) closeDrawer();
     });
   }
   const nearby = new Set();

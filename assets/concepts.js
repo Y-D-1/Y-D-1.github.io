@@ -8,7 +8,8 @@
   const count = byId("resultCount");
   const more = byId("moreConcepts");
   const pageSize = 20;
-  let database;
+  const library = document.querySelector('.reader-crumbs a[href="/notes/"]');
+  let normalize;
   let oldRoutes;
   let matches = [];
   let shown = 0;
@@ -29,56 +30,42 @@
     return a;
   }
 
-  function normalize(text) {
-    return text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
-      .replace(/\s+/gu, "").replace(/[‐‑–—−]/gu, "-");
-  }
+  // Only the mobile drawer needs a list of sections within the current topic.
+  const directory = byId("reader-directory");
+  const sections = [];
+  directory.addEventListener("reader:open", () => {
+    if (!sections.length) {
+      const tree = directory.querySelector(".atlas-tree");
+      const topic = tree.querySelector('a[aria-current="page"]');
+      const list = element("ul", null, "atlas-sections");
+      for (const heading of document.querySelectorAll(".atlas-topic > h3[id]")) {
+        const item = element("li");
+        const anchor = link("#" + encodeURIComponent(heading.id), heading.textContent);
+        item.append(anchor);
+        list.append(item);
+        sections.push({heading, anchor});
+      }
+      if (!sections.length) return;
+      if (topic) (topic.closest("summary") || topic).after(list);
+      else tree.prepend(list);
+    }
+    let margin = parseFloat(getComputedStyle(sections[0].heading).scrollMarginTop) + 2;
+    if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+      const top = document.querySelector(".atlas-article :target")?.getBoundingClientRect().top;
+      margin = top >= margin - 3 && top < innerHeight ? top + 2 : innerHeight;
+    }
+    let current;
+    for (const {heading, anchor} of sections) {
+      anchor.removeAttribute("aria-current");
+      if (heading.getBoundingClientRect().top <= margin) current = anchor;
+    }
+    current?.setAttribute("aria-current", "location");
+  });
 
   async function json(name) {
     const response = await fetch(root + name);
     if (!response.ok) throw Error(name);
     return response.json();
-  }
-
-  async function load() {
-    const {topics, concepts} = await json("data.json");
-    const topicTitles = new Map(topics.map(topic => [topic.url, topic.title]));
-    return {
-      topics: topics.map(topic => ({...topic, titleKey: normalize(topic.title),
-        key: normalize([topic.title, topic.intro].join(" "))})),
-      concepts: concepts.map(group => ({...group, titleKey: normalize(group.title),
-        entries: group.entries.map(entry => {
-          const topicTitle = topicTitles.get(entry.atlasUrl.split("#")[0]) || group.topicTitle;
-          const contextKey = normalize([topicTitle, entry.course, entry.chapter, entry.section, entry.scope].join(" "));
-          const labelKey = normalize(entry.label);
-          return {...entry, topicTitle, contextKey, labelKey, key: contextKey + labelKey + normalize(entry.text)};
-        })}))
-    };
-  }
-
-  function search(data, terms) {
-    const hits = [];
-    for (const topic of data.topics) {
-      if (!terms.every(term => topic.key.includes(term))) continue;
-      const score = terms.reduce((sum, term) => sum + (topic.titleKey === term ? 30 :
-        topic.titleKey.includes(term) ? 12 : 2), 0);
-      hits.push({topic, score});
-    }
-    for (const group of data.concepts) {
-      let best;
-      for (const entry of group.entries) {
-        if (!terms.every(term => group.titleKey.includes(term) || entry.key.includes(term))) continue;
-        const score = terms.reduce((sum, term) => sum + (group.titleKey === term ? 20 :
-          group.titleKey.includes(term) || entry.labelKey.includes(term) ? 8 :
-          entry.contextKey.includes(term) ? 4 : 2), 0);
-        if (!best || score > best.score) best = {group, entry, score};
-      }
-      if (best) {
-        best.url = terms.every(term => group.titleKey.includes(term)) ? group.atlasUrl : best.entry.atlasUrl;
-        hits.push(best);
-      }
-    }
-    return hits.sort((a, b) => b.score - a.score);
   }
 
   function versions(group) {
@@ -130,6 +117,10 @@
     lastQuery = query;
     const version = ++revision;
     wrapper.hidden = !query;
+    if (library) {
+      library.href = query ? "/notes/?" + new URLSearchParams({q: query}) : "/notes/";
+      library.textContent = query ? "在课程资料中查找 →" : "课程资料";
+    }
     results.replaceChildren();
     more.hidden = true;
     shown = 0;
@@ -137,11 +128,12 @@
     count.textContent = query ? "正在查找…" : "";
     if (!query) return;
     try {
-      database ??= load().catch(error => { database = null; throw error; });
-      const data = await database;
+      const engine = await import("./atlas-search.js");
       if (version !== revision) return;
-      const terms = query.split(/\s+/).map(normalize).filter(Boolean);
-      matches = terms.length ? search(data, terms) : [];
+      const hits = await engine.lookup(query);
+      if (version !== revision) return;
+      normalize = engine.normalize;
+      matches = hits;
       count.textContent = matches.length ? matches.length + " 个结果" : "没有找到匹配的条目，试试更短的关键词";
       renderNext();
     } catch {
@@ -195,9 +187,13 @@
   }
 
   byId("conceptForm").addEventListener("submit", event => { event.preventDefault(); syncQuery(); });
-  input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(syncQuery, 100); });
+  input.addEventListener("input", event => {
+    clearTimeout(timer);
+    if (!event.isComposing) timer = setTimeout(syncQuery, 100);
+  });
+  input.addEventListener("compositionend", syncQuery);
   input.addEventListener("keydown", event => {
-    if (event.key === "Escape" && input.value) {
+    if (!event.isComposing && event.key === "Escape" && input.value) {
       event.preventDefault();
       input.value = "";
       syncQuery();

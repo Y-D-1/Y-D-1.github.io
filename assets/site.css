@@ -428,15 +428,6 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
 .subtitle {
   color: var(--text-secondary);
   font-size: 1rem;
-  margin-bottom: 0.6rem;
-}
-
-.bio {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-bottom: 1.5rem;
-  max-width: 520px;
-  line-height: 1.7;
 }
 
 .is-home .hero {
@@ -447,8 +438,6 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
 .is-home .avatar-container { margin-bottom: 2.1rem; }
 .is-home .glitch-wrap { margin-bottom: .9rem; }
 .is-home .title { margin-bottom: 1.85rem; }
-.is-home .subtitle { margin-bottom: .75rem; }
-.is-home .bio { margin-bottom: 0; }
 
 /* Main */
 .main-content {
@@ -678,25 +667,6 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
   color: var(--text-secondary);
   margin-bottom: 0.4rem;
 }
-
-.copyright-sub {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.copyright-sub .divider { opacity: 0.3; }
-
-.copyright-sub a {
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
-.copyright-sub a:hover { color: var(--accent); }
 
 .build-time {
   margin-top: .4rem;

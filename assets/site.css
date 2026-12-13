@@ -530,6 +530,28 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
   color: var(--bg-primary);
 }
 
+/* Education */
+.education-list { list-style: none; }
+.education-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.16rem;
+  font-weight: 550;
+}
+.education-list li:first-child { padding-top: .55rem; }
+.education-years {
+  font-size: 1rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
 /* Resources */
 .links-grid { min-width: 0; }
 .link-card {

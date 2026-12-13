@@ -16,7 +16,9 @@
 
 [笔记全览](https://y-d-1.github.io/notes/concepts/) 从集合与映射出发，按数学结构串起各分支. 定义、定理、证明与习题依概念编排，正文附有单课出处，同一概念的不同表述并列呈现. 搜索可按名称、编号或正文关键词定位段落. 网页使用站内的 KaTeX 字体，所有课程和习题集的 PDF 共用泛函分析的彩色 LaTeX 模板.
 
-[习题集](https://y-d-1.github.io/notes/?type=exercises) 包括数学分析 III、泛函分析、流形上的分析和微分几何. 讲义保留随堂例题，独立习题册可从目录或配套讲义进入. 网页中的解答默认收起，可以逐题展开. 数学分析 III、泛函分析和微分几何的打印版也收录解答.
+[习题集](https://y-d-1.github.io/notes/?type=exercises) 包括数学分析 III、泛函分析、代数学 I(H)、流形上的分析和微分几何. 讲义保留随堂例题，独立习题册可从目录或配套讲义进入. 网页中的解答默认收起，可以逐题展开. 数学分析 III、泛函分析、代数学 I(H) 和微分几何的打印版也收录解答. 微分几何的脚注位于引用所在节的末尾，可以从脚注返回解答.
+
+[代数学 I(H) 习题集](https://y-d-1.github.io/notes/algebra_1-exercises/) 收录 11 次作业与 3 次大作业. 第一次大作业中的定义和习题共用编号. [多重线性代数](https://y-d-1.github.io/notes/algebra_1/chapter-04.html) 与第五次作业可以相互查阅.
 
 作者从 LaTeX 源码库的 `web-notes/build.py` 重新生成章节、插图和 `notes/catalog.json`. 将网站检出目录作为参数传入，加上 `--pdf` 会同时编译 `files/` 中的打印版. 静态站点可直接部署到 GitHub Pages.
 

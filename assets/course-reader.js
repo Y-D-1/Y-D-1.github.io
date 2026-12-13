@@ -39,8 +39,8 @@
           || document.getElementById(id)) return;
 
       for (const [file, ids] of Object.entries(chapters)) {
-        if (/^(?:chapter-\d+(?:-\d+)?|overview)\.html$/.test(file) && Array.isArray(ids) && ids.includes(id)) {
-          original.pathname = new URL(file, indexUrl).pathname;
+        if (/^(?:chapter-\d+(?:-\d+)?|overview|index)\.html$/.test(file) && Array.isArray(ids) && ids.includes(id)) {
+          original.pathname = new URL(file === "index.html" ? "./" : file, indexUrl).pathname;
           location.replace(original.href);
           return;
         }

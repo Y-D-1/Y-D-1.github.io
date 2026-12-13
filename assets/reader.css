@@ -37,11 +37,29 @@
 .note-reading p, .note-reading ul, .note-reading ol { margin: .7em 0; }
 .note-reading ol,.note-reading ul { padding-inline-start: 1.55rem; }
 .note-reading ol ol,.note-reading ul ul { margin-block: .3rem; }
+.note-reading ol.exercise-parts {
+  --part-indent: 2.05em;
+  list-style: none;
+  padding-inline-start: var(--part-indent);
+  margin-block: .5em;
+}
+.note-reading .exercise-parts > li + li { margin-top: .34em; }
+.note-reading .exercise-parts > li > p:first-child { margin-top: 0; }
+.note-reading .exercise-parts > li > p:last-child { margin-bottom: 0; }
+.note-reading .part-label {
+  display: inline-block;
+  width: var(--part-indent);
+  margin-inline-start: calc(-1 * var(--part-indent));
+  white-space: nowrap;
+}
 .note-reading img { display: inline-block; height: auto; max-width: 100%; vertical-align: middle; background: white; }
 .note-reading img[src$=".svg"] { background: transparent; }
 .note-reading figure { margin: 1.3rem 0; text-align: center; break-inside: avoid; }
 .note-reading figure > img { margin: .25rem 0; }
 .note-reading figure > img[src$=".svg"] { width: min(var(--diagram-width, 22rem), 100%); }
+.note-reading .commutative-diagram { display: block; overflow-x: auto; scrollbar-width: thin; text-align: center; }
+.note-reading span.commutative-diagram { margin-block: .7em; }
+.note-reading .commutative-diagram > img[src$=".svg"] { width: var(--diagram-width); max-width: none; }
 .note-reading figure > img[src*="/schwarz-lantern-"] { width: min(34rem, 100%); }
 .note-reading figure > img[src*="/koch"] { width: min(9rem, 100%); }
 .note-reading figcaption { margin-top: .4rem; color: var(--text-secondary); font-size: .9rem; }
@@ -56,7 +74,7 @@
 .note-reading .katex-html:has(> .katex-tag) { padding-inline: 3em; }
 .note-reading .katex-display > .katex > .katex-html > .katex-tag { right: .3em; }
 .note-reading .math.display { scrollbar-width: thin; }
-.note-reading .katex { font-size: 1.12em; }
+.note-reading .katex, .note-reading .commutative-diagram > img { font-size: 1.12em; }
 .note-reading .katex-mathml { pointer-events: none; }
 /* Exact KaTeX metrics shared by the static compiler. Empty boxes have no readable content. */
 .katex .mspace.thin { margin-right: .1667em; }

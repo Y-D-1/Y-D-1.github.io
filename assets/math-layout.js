@@ -2,8 +2,20 @@
   "use strict";
   const article = document.querySelector("article.note-reading");
   if (!article) return;
+  const directory = document.getElementById("reader-directory");
+  if (directory) {
+    const mobile = matchMedia("(max-width: 780px), (max-width: 960px) and (pointer: coarse)");
+    // Native details starts closed, so small screens never paint the full table of contents.
+    const fit = () => { directory.open = !mobile.matches; };
+    fit();
+    mobile.addEventListener("change", fit);
+    window.addEventListener("pageshow", event => { if (event.persisted && mobile.matches) fit(); });
+    directory.addEventListener("click", event => {
+      if (mobile.matches && event.target.closest("a[href]") && !event.ctrlKey && !event.metaKey &&
+          !event.shiftKey && !event.altKey && !event.defaultPrevented) directory.open = false;
+    });
+  }
   const nearby = new Set();
-  let library;
   const dirty = new Set();
   const inlineFormulas = new WeakMap();
   let frame = 0;
@@ -25,7 +37,7 @@
   }
 
   function maintainFragment() {
-    // Typesetting nearby formulas can move the native fragment after the browser has scrolled to it.
+    // Images and final font metrics can move a deep link after the initial scroll.
     let pinnedTarget;
     let anchorFrame;
     function alignAnchor() {
@@ -49,6 +61,9 @@
     for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
       window.addEventListener(event, () => { pinnedTarget = null; }, {passive: true, capture: true});
     }
+    // As an offscreen section enters layout its estimated height becomes exact.
+    // Keep the chosen heading in place until the reader starts scrolling.
+    if (window.ResizeObserver) new ResizeObserver(alignAnchor).observe(article);
     article.addEventListener("load", alignAnchor, true);
     window.addEventListener("load", alignAnchor);
     window.addEventListener("hashchange", trackAnchor);
@@ -76,9 +91,8 @@
         inlineFormulas.set(block, formulas);
       }
       for (const {span, parent} of formulas) {
-        // MathJax replaces the math child. The surrounding inline span is stable.
         const formula = span.firstElementChild;
-        if (!parent || !formula?.matches("math, mjx-container")) continue;
+        if (!parent || !formula?.matches(".katex")) continue;
         if (!widths.has(parent)) widths.set(parent, parent.clientWidth);
         const available = widths.get(parent);
         if (!available) continue;
@@ -94,36 +108,34 @@
     for (const block of nearby) measureSoon(block);
   }
 
-  function load() {
-    if (!library) {
-      library = new Promise((resolve, reject) => {
-        window.MathJax = {
-          startup: {typeset: false},
-          options: {enableMenu: false},
-          chtml: {fontURL: "/assets/mathjax/woff-v2", matchFontHeight: false}
-        };
-        const script = document.createElement("script");
-        script.src = "/assets/mathjax/mml-chtml.js";
-        script.addEventListener("load", () => window.MathJax.startup.promise.then(resolve, reject));
-        script.addEventListener("error", reject);
-        document.head.append(script);
-      });
+  // KaTeX is already in the document. Only unusually wide inline formulas need a scroll area.
+  if (units && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (isIntersecting) {
+          nearby.add(target);
+          measureSoon(target);
+        } else {
+          nearby.delete(target);
+          dirty.delete(target);
+        }
+      }
+    }, {rootMargin: "600px 0px"});
+    for (const block of article.querySelectorAll(units)) {
+      if (block.querySelector(".math.inline")) observer.observe(block);
     }
-    return library;
+  } else {
+    nearby.add(article);
+    measureSoon(article);
   }
+  window.addEventListener("resize", remeasureNearby, {passive: true});
+  article.addEventListener("toggle", remeasureNearby, true);
+  article.addEventListener("click", event => {
+    if (event.target.closest(".relation-arrow")) remeasureNearby();
+  });
+  document.fonts.addEventListener("loadingdone", remeasureNearby);
 
-  const pending = new Set();
-  const rendered = new WeakSet();
-  let running = false;
-
-  // The first observer delivery can come after window.load, especially at a deep link.
-  let ready;
-  let settling = false;
-  window.notesReady = new Promise(resolve => { ready = resolve; });
-
-  async function settleFirstView() {
-    if (!ready || settling || running || pending.size) return;
-    settling = true;
+  window.notesReady = (async () => {
     await new Promise(requestAnimationFrame);
     const pictures = Array.from(article.querySelectorAll("img")).filter(image => {
       const rect = image.getBoundingClientRect();
@@ -131,82 +143,8 @@
     });
     await Promise.allSettled([document.fonts.ready, ...pictures.map(image => image.decode())]);
     await new Promise(requestAnimationFrame);
-    settling = false;
-    if (running || pending.size) return;
-    ready();
-    ready = null;
-  }
-
-  async function renderPending() {
-    if (running || !pending.size) return;
-    running = true;
-    let batch = [];
-    try {
-      await load();
-      // Select after startup so a fragment jump or a scroll can cancel old work.
-      batch = Array.from(pending).slice(0, 8);
-      for (const block of batch) pending.delete(block);
-      if (!batch.length) return;
-      await window.MathJax.typesetPromise(batch);
-      for (const block of batch) rendered.add(block);
-      await document.fonts.ready;
-      for (const block of batch) {
-        if (nearby.has(block)) measureSoon(block);
-        block.dispatchEvent(new Event("notes:typeset"));
-      }
-    } catch {
-      // The native MathML remains readable if the optional renderer fails to load.
-      if (!batch.length) pending.clear();
-      for (const block of batch) if (nearby.has(block)) measureSoon(block);
-    } finally {
-      running = false;
-      if (pending.size) requestAnimationFrame(renderPending);
-      else settleFirstView();
-    }
-  }
-
-  function enter(block) {
-    nearby.add(block);
-    measureSoon(block);
-    if (!rendered.has(block) && block.querySelector(".math > math")) pending.add(block);
-  }
-
-  window.addEventListener("resize", remeasureNearby, {passive: true});
-  document.fonts?.addEventListener("loadingdone", remeasureNearby);
-  if (units && "IntersectionObserver" in window) {
-    let watching = false;
-    const observer = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting} of entries) {
-        if (isIntersecting) {
-          enter(target);
-        } else {
-          nearby.delete(target);
-          pending.delete(target);
-          dirty.delete(target);
-        }
-      }
-      renderPending();
-      settleFirstView();
-    }, {rootMargin: "600px 0px"});
-    // Observe answer bodies and diagram explanations separately. Their controls stay
-    // visible while the math inside is folded, including in the combined atlas.
-    function watch(block) {
-      if (block.matches(".exercise-answer")) {
-        watch(block.querySelector(".answer-body"));
-      } else if (block.matches(".interactive-convergence")) {
-        for (const panel of block.querySelectorAll(".relation-panel")) watch(panel);
-      } else if (block.matches(".atlas-unit") && block.querySelector(".exercise-answer, .interactive-convergence")) {
-        for (const child of block.children) watch(child);
-      } else if (block.querySelector(".math")) {
-        watching = true;
-        observer.observe(block);
-      }
-    }
-    for (const block of article.querySelectorAll(units)) watch(block);
-    if (!watching) settleFirstView();
-  } else {
-    enter(article);
-    renderPending();
-    settleFirstView();
-  }
+    measure();
+    article.dispatchEvent(new Event("notes:typeset"));
+    await new Promise(requestAnimationFrame);
+  })();
 })();

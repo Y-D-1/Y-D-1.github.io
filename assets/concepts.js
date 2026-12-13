@@ -194,14 +194,6 @@
     } catch { /* The static book is readable while a legacy route is unavailable. */ }
   }
 
-  const directory = byId("reader-directory");
-  if (directory) {
-    const mobile = matchMedia("(max-width: 780px)");
-    const fit = () => { directory.open = !mobile.matches; };
-    fit();
-    mobile.addEventListener("change", fit);
-  }
-
   byId("conceptForm").addEventListener("submit", event => { event.preventDefault(); syncQuery(); });
   input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(syncQuery, 100); });
   input.addEventListener("keydown", event => {

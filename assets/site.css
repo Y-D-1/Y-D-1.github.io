@@ -315,10 +315,10 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
   padding: calc(var(--nav-height) + 2rem) 1.5rem 2rem;
 }
 
-.hero-content { animation: fadeUp 0.8s ease-out; }
+.hero-content { animation: fadeUp 0.32s ease-out; }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(25px); }
+  from { opacity: .6; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -460,8 +460,8 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
 .section {
   margin-bottom: 3rem;
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transform: translateY(10px);
+  transition: opacity 0.32s ease-out, transform 0.32s ease-out;
 }
 
 .section.visible {

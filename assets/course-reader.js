@@ -64,7 +64,7 @@
   }
 
   if (!book || !directory) return;
-  const mobile = matchMedia("(max-width: 780px)");
+  const mobile = matchMedia("(max-width: 780px), (max-width: 960px) and (pointer: coarse)");
 
   function destination(url, container) {
     if (!url.hash || url.origin !== location.origin || url.pathname !== location.pathname
@@ -84,15 +84,6 @@
     chapters.push({link, target, branch, sections});
   }
   if (!chapters.length) return;
-
-  function fitDirectory() {
-    directory.open = !mobile.matches;
-  }
-  fitDirectory();
-  mobile.addEventListener("change", fitDirectory);
-  directory.addEventListener("click", event => {
-    if (mobile.matches && sameTabLink(event)) directory.open = false;
-  });
 
   let activeChapter;
   let activeLink;

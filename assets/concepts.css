@@ -79,10 +79,6 @@
 .atlas-branches a:is(:hover, :focus-visible) { text-decoration: underline; }
 .atlas-branches li > p { margin: .22rem 0 0; color: var(--text-secondary); font-size: .96rem; line-height: 1.65; }
 .atlas-topic + .atlas-topic { margin-top: 1.9rem; }
-.atlas-article .math.inline:has(> math) {
-  display: inline-block; max-width: 100%; vertical-align: middle;
-  overflow-x: auto; overflow-y: hidden;
-}
 .atlas-article .atlas-source { margin: .45rem 0; }
 .atlas-related { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin: 1.1rem 0; }
 .atlas-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }

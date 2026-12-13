@@ -53,6 +53,7 @@
     var dot = document.querySelector(".site-cursor-dot");
     if (!cursor || !dot) return;
 
+    var interactive = 'a[href], button:enabled, summary, [role="button"]';
     var frame = null;
     var mouseX = 0;
     var mouseY = 0;
@@ -114,13 +115,14 @@
 
     function trackPointer(event) {
       if (!cursorPreference.matches || event.pointerType !== "mouse" ||
+          !(event.target instanceof Element) ||
           event.target.closest("input, textarea, select, [contenteditable]:not([contenteditable=false]), iframe")) {
         hideCursor();
         return;
       }
       mouseX = event.clientX;
       mouseY = event.clientY;
-      document.body.classList.toggle("is-cursor-active", Boolean(event.target.closest("a[href], button:enabled")));
+      document.body.classList.toggle("is-cursor-active", Boolean(event.target.closest(interactive)));
       if (frame === null) {
         snapCursorToMouse();
         document.body.classList.add("has-custom-cursor");
@@ -128,11 +130,13 @@
       }
     }
 
-    document.addEventListener("pointerover", trackPointer);
-    document.addEventListener("pointermove", trackPointer);
+    document.addEventListener("pointerover", trackPointer, true);
+    document.addEventListener("pointermove", trackPointer, true);
+    document.addEventListener("pointerdown", trackPointer, true);
+    document.addEventListener("pointercancel", hideCursor, true);
     document.addEventListener("pointerout", function (event) {
       if (!event.relatedTarget) hideCursor();
-    });
+    }, true);
     window.addEventListener("blur", hideCursor);
     document.addEventListener("visibilitychange", hideCursor);
     cursorPreference.addEventListener("change", hideCursor);

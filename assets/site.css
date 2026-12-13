@@ -52,18 +52,14 @@ body.modern-site:not(.is-reader) #app *:not(input):not(textarea):not(select):not
   color: inherit;
 }
 
-body.modern-site a,
-body.modern-site button {
+body.modern-site :is(a[href], button:enabled, summary, [role="button"]) {
   cursor: pointer;
 }
 
-body.modern-site.has-custom-cursor {
-  cursor: none;
-}
-
-body.modern-site.has-custom-cursor a,
-body.modern-site.has-custom-cursor button {
-  cursor: none;
+/* Only suppress native cursors while the custom cursor is visible, including on nested controls. */
+body.modern-site.has-custom-cursor,
+body.modern-site.has-custom-cursor * {
+  cursor: none !important;
 }
 
 .site-cursor {
@@ -229,39 +225,27 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
   width: 100%;
 }
 
-.nav-toggle {
-  display: none;
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-}
-
-.nav-toggle i { font-size: 1.2rem; }
-
-.theme-toggle {
-  display: inline-flex;
+.navbar__tools button {
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid var(--border);
+  background: transparent;
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  background: var(--glass-bg);
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  font-size: 1.15rem;
+  color: var(--btn-text, var(--text-secondary));
 }
 
-.theme-toggle:hover {
-  color: var(--text-primary);
-  border-color: var(--border-accent);
+.navbar__tools button:hover { color: var(--text-primary); }
+
+.nav-toggle { display: none; }
+.nav-toggle i { font-size: 1.2rem; }
+
+.theme-toggle {
+  display: inline-flex;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .theme-toggle__icon {
@@ -432,14 +416,6 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
 .is-home .title { margin-bottom: 1.85rem; }
 .is-home .subtitle { margin-bottom: .75rem; }
 .is-home .bio { margin-bottom: 0; }
-
-.is-home .navbar__tools button {
-  background: transparent;
-  border-color: transparent;
-  font-size: 1.15rem;
-}
-
-.is-home .navbar__tools button:hover { color: var(--text-primary); }
 
 /* Main */
 .main-content {
@@ -808,7 +784,7 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
   html.modern-html { font-size: 14px; }
   .navbar { padding: 0.7rem 1.2rem; }
   .nav-toggle { display: inline-flex; }
-  .theme-toggle, .nav-toggle { width: 44px; height: 44px; }
+  .navbar__tools button { width: 44px; height: 44px; }
   .navbar__tools { flex-shrink: 0; }
   .nav-links {
     display: none;
@@ -913,20 +889,16 @@ button:focus-visible {
   animation: none;
 }
 
-[data-theme="light"] .btn-primary,
-[data-theme="light"] .theme-toggle,
-[data-theme="light"] .nav-toggle {
+[data-theme="light"] .btn-primary {
   background: var(--btn-bg);
   border: 1px solid var(--btn-border);
   color: var(--btn-text);
 }
 
 [data-theme="light"] .btn-primary:hover,
-[data-theme="light"] .theme-toggle:hover,
-[data-theme="light"] .nav-toggle:hover {
+[data-theme="light"] .navbar__tools button:hover {
   background: var(--btn-bg-hover);
   border-color: #afb8c1;
-  color: var(--btn-text);
 }
 
 [data-theme="light"] body.modern-site.has-custom-cursor .site-cursor-ring {

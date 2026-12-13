@@ -44,7 +44,7 @@ a.notes-trail:hover, .notes-trail a:hover { text-decoration: underline; }
 }
 .notes-search-row input { flex: 1; min-width: 0; padding: .7rem .15rem; font-size: max(1rem, 16px); }
 .notes-search-row input::placeholder { color: var(--text-muted); }
-.notes-search-row button { padding-inline: .4rem; text-decoration: underline; cursor: pointer; }
+.notes-search-row button { padding-inline: .4rem; text-decoration: underline; }
 .notes-shell :is(input, button, a):focus-visible {
   outline: 2px solid var(--text-primary);
   outline-offset: 2px;

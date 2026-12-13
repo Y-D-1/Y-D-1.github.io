@@ -32,7 +32,7 @@
 #conceptResults > li { padding: .7rem 0; border-bottom: 1px solid var(--border-accent); }
 #conceptResults > li:last-child { border-bottom: 0; }
 .result-sources { margin-top: .4rem; font-size: .9rem; }
-.result-sources summary { width: fit-content; color: var(--text-secondary); cursor: pointer; }
+.result-sources summary { width: fit-content; color: var(--text-secondary); }
 .result-sources ul { list-style: none; padding-inline-start: 1rem; }
 .result-sources li { padding-top: .4rem; }
 .result-sources .entry-scope { margin-top: .2rem; }
@@ -53,7 +53,7 @@
   display: block; padding: .33rem .35rem; color: var(--text-secondary);
   font-size: .93rem; line-height: 1.45; text-decoration: none; overflow-wrap: break-word;
 }
-.atlas-tree summary { cursor: pointer; color: var(--text-secondary); }
+.atlas-tree summary { color: var(--text-secondary); }
 .atlas-tree summary > a { display: inline-block; max-width: calc(100% - 1.35rem); vertical-align: middle; }
 .atlas-tree > ul > li > a { margin-inline-start: 1rem; }
 .atlas-tree a[aria-current="page"] {
@@ -61,7 +61,6 @@
   box-shadow: inset 2px 0 currentColor; background: var(--bg-secondary);
 }
 .atlas-tree a:is(:hover, :focus-visible) { color: var(--note-ink); text-decoration: underline; }
-.has-custom-cursor :is(.atlas-tree, .result-sources) summary { cursor: none; }
 
 .atlas-crumbs, .atlas-related, .atlas-source {
   color: var(--text-secondary);

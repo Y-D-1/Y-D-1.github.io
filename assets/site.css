@@ -532,35 +532,13 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
   color: var(--bg-primary);
 }
 
-/* Keep all three sections aligned with the text after the resource icons. */
-.education-list li, .profile-contact {
+/* Align contact links with the text column in both lists. */
+.profile-contact {
   padding-inline-start: calc(var(--link-icon-width) + var(--link-gap));
 }
 
-/* Education */
-.education-list { list-style: none; }
-.education-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .25rem 1rem;
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--border);
-  font-size: 1.16rem;
-  font-weight: 550;
-}
-.education-list li:first-child { padding-top: .55rem; }
-.education-list a { color: inherit; text-decoration: none; }
-.education-years {
-  font-size: 1rem;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-/* Resources */
+/* Education and resources */
+.education-years { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .links-grid { min-width: 0; }
 .link-card {
   display: grid;
@@ -578,11 +556,10 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
 .link-card:first-child { padding-top: .55rem; }
 .link-card i, .link-card p { color: var(--text-muted); }
 .link-card i { font-size: 1.1rem; }
-.link-card span { font-size: 1.16rem; font-weight: 550; }
+.link-card span { grid-column: 2; font-size: 1.16rem; font-weight: 550; }
 .link-card p { font-size: .95rem; }
 .link-card:is(:hover, :focus-visible) { border-color: var(--text-primary); }
-.link-card:is(:hover, :focus-visible) span,
-.education-list a:is(:hover, :focus-visible) {
+.link-card:is(:hover, :focus-visible) span {
   text-decoration: underline;
   text-underline-offset: .25em;
 }

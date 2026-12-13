@@ -5,12 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff" id="themeColorMeta">
   <meta name="robots" content="noindex">
+  <script>
+    // GitHub Pages serves this page for old shared PDF URLs. Keep page and destination fragments.
+    if (location.pathname.startsWith("/files/")) {
+      const editions = {
+        "advanced algebra 2.pdf": "advanced-algebra-2-notes.pdf",
+        "algebra.pdf": "algebra-1-notes.pdf",
+        "analysis3-exercises.pdf": "mathematical-analysis-3-exercises.pdf",
+        "analysis3.pdf": "mathematical-analysis-3-notes.pdf",
+        "complex-analysis.pdf": "complex-analysis-notes.pdf",
+        "fem.pdf": "finite-element-method-notes.pdf",
+        "functional-analysis.pdf": "functional-analysis-notes.pdf",
+        "manifold-exercises.pdf": "analysis-on-manifolds-exercises.pdf",
+        "manifold.pdf": "analysis-on-manifolds-notes.pdf",
+        "pde.pdf": "modern-pde-notes.pdf",
+        "real-analysis.pdf": "real-analysis-notes.pdf",
+        "topology.pdf": "topology-notes.pdf",
+        "variation.pdf": "calculus-of-variations-notes.pdf"
+      };
+      const file = location.pathname.slice(7).replace(/%20/g, " ").toLowerCase();
+      if (Object.hasOwn(editions, file)) {
+        location.replace("/files/" + editions[file] + location.search + location.hash);
+      }
+    }
+  </script>
   <title>这里什么都没有... · 鱼栋一</title>
-  <link rel="preload" as="font" href="/assets/fonts/noto-sans-sc-site.woff2" type="font/woff2" crossorigin fetchpriority="high">
-  <link rel="preload" as="font" href="/assets/fonts/orbitron-latin.woff2" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" as="font" href="/assets/fonts/noto-sans-sc-core.woff2" type="font/woff2" crossorigin fetchpriority="high">
   <link rel="preload" as="font" href="/assets/fonts/remix-site.woff2" type="font/woff2" crossorigin fetchpriority="high">
   <script src="/assets/theme.js"></script>
-  <link rel="stylesheet" href="/assets/fonts/site.css">
+  <link rel="stylesheet" href="/assets/fonts/site.css?v=2">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
   <link rel="icon" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png">
@@ -18,7 +41,7 @@
   <style>.social-icon::before { content: attr(data-fallback); font-style: normal; }</style>
   <link rel="stylesheet" href="/assets/site.css">
   <noscript><style>.section { opacity: 1; transform: none; }</style></noscript>
-  <script src="/assets/particles.min.js" async fetchpriority="low"></script>
+  <script src="/assets/background.js" async fetchpriority="low"></script>
   <script src="/assets/site.js" defer></script>
 </head>
 <body class="modern-site">

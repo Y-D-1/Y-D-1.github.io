@@ -90,6 +90,7 @@
   let frame = 0;
   function track() {
     frame = 0;
+    if (!directory.open) return;
     let top = parseFloat(getComputedStyle(chapters[0].target).scrollMarginTop) + 2;
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
       // Near the footer several fragment links can share the same final scroll position.
@@ -126,7 +127,7 @@
     }
   }
   function schedule() {
-    if (!frame) frame = requestAnimationFrame(track);
+    if (directory.open && !frame) frame = requestAnimationFrame(track);
   }
 
   directory.querySelectorAll("[aria-current], .current-chapter").forEach(link => {
@@ -137,6 +138,7 @@
   window.addEventListener("resize", schedule, {passive: true});
   window.addEventListener("hashchange", schedule);
   window.addEventListener("pageshow", schedule);
+  directory.addEventListener("toggle", schedule);
   book.addEventListener("notes:typeset", schedule, true);
   track();
 })();

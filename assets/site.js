@@ -72,6 +72,7 @@
 
     var interactive = 'a[href], button:enabled, summary, [role="button"]';
     var frame = null;
+    var visible = false;
     var mouseX = 0;
     var mouseY = 0;
     var ringX = mouseX;
@@ -90,8 +91,7 @@
     }
 
     function applyCursorPosition() {
-      cursor.style.left = ringX + "px";
-      cursor.style.top = ringY + "px";
+      cursor.style.transform = "translate3d(" + ringX + "px," + ringY + "px,0)";
 
       var scale = document.body.classList.contains("is-cursor-active") ? 0.5 : 1;
       dot.style.transform =
@@ -107,6 +107,7 @@
     }
 
     function animateCursor() {
+      frame = null;
       ringX += (mouseX - ringX) * 0.38;
       ringY += (mouseY - ringY) * 0.38;
 
@@ -119,13 +120,19 @@
       dotOffsetX = offset.x;
       dotOffsetY = offset.y;
 
+      if (Math.max(Math.abs(targetOffsetX), Math.abs(targetOffsetY),
+                   Math.abs(dotOffsetX), Math.abs(dotOffsetY)) < 0.05) {
+        snapCursorToMouse();
+        return;
+      }
       applyCursorPosition();
       frame = requestAnimationFrame(animateCursor);
     }
 
     function hideCursor() {
-      if (frame === null) return;
-      cancelAnimationFrame(frame);
+      if (!visible) return;
+      visible = false;
+      if (frame !== null) cancelAnimationFrame(frame);
       frame = null;
       document.body.classList.remove("has-custom-cursor", "is-cursor-active");
     }
@@ -140,9 +147,11 @@
       mouseX = event.clientX;
       mouseY = event.clientY;
       document.body.classList.toggle("is-cursor-active", Boolean(event.target.closest(interactive)));
-      if (frame === null) {
+      if (!visible) {
+        visible = true;
         snapCursorToMouse();
         document.body.classList.add("has-custom-cursor");
+      } else if (frame === null) {
         frame = requestAnimationFrame(animateCursor);
       }
     }
@@ -201,197 +210,6 @@
     tick();
   }
 
-  function getTheme() {
-    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-  }
-
-  var PARTICLE_PER_CLICK = 1;
-  var PARTICLE_MAX = { light: 72, dark: 64 };
-  var particleVanishLoopRunning = false;
-
-  function getParticleMax(theme) {
-    return theme === "light" ? PARTICLE_MAX.light : PARTICLE_MAX.dark;
-  }
-
-  function particleEdgeDistance(particle, width, height) {
-    return Math.min(particle.x, particle.y, width - particle.x, height - particle.y);
-  }
-
-  function startParticleVanishLoop() {
-    if (particleVanishLoopRunning) return;
-    particleVanishLoopRunning = true;
-
-    function tick() {
-      var pJS = window.pJSDom && window.pJSDom[0] && window.pJSDom[0].pJS;
-      if (!pJS || !pJS.particles || !Array.isArray(pJS.particles.array)) {
-        particleVanishLoopRunning = false;
-        return;
-      }
-
-      var stillVanishing = false;
-      var particles = pJS.particles.array;
-
-      for (var i = particles.length - 1; i >= 0; i -= 1) {
-        var particle = particles[i];
-        if (!particle.__vanishing) continue;
-
-        stillVanishing = true;
-        particle.opacity = Math.max(0, particle.opacity - 0.045);
-        if (particle.opacity <= 0.02) {
-          particles.splice(i, 1);
-        }
-      }
-
-      if (stillVanishing) {
-        requestAnimationFrame(tick);
-      } else {
-        particleVanishLoopRunning = false;
-      }
-    }
-
-    requestAnimationFrame(tick);
-  }
-
-  function vanishEdgeParticles(pJS, count) {
-    if (!count || !pJS.particles || !Array.isArray(pJS.particles.array)) return;
-
-    var width = pJS.canvas.w;
-    var height = pJS.canvas.h;
-    var candidates = pJS.particles.array.filter(function (particle) {
-      return !particle.__vanishing;
-    });
-
-    candidates.sort(function (a, b) {
-      return particleEdgeDistance(a, width, height) - particleEdgeDistance(b, width, height);
-    });
-
-    for (var i = 0; i < count && i < candidates.length; i += 1) {
-      candidates[i].__vanishing = true;
-    }
-
-    if (count > 0) {
-      startParticleVanishLoop();
-    }
-  }
-
-  function trimParticlesToMax(pJS, max) {
-    if (!pJS.particles || !Array.isArray(pJS.particles.array)) return;
-    var activeCount = pJS.particles.array.filter(function (particle) {
-      return !particle.__vanishing;
-    }).length;
-    var excess = activeCount - max;
-    if (excess > 0) {
-      vanishEdgeParticles(pJS, excess);
-    }
-  }
-
-  function bindParticleClickLimit(pJS) {
-    if (!pJS || pJS.__clickCapBound || !pJS.fn || !pJS.fn.modes || !pJS.fn.modes.pushParticles) return;
-    pJS.__clickCapBound = true;
-
-    var originalPush = pJS.fn.modes.pushParticles;
-    pJS.fn.modes.pushParticles = function (count, position) {
-      originalPush.call(this, count, position);
-      trimParticlesToMax(pJS, getParticleMax(getTheme()));
-    };
-  }
-
-  function particlesConfig(theme) {
-    var isLight = theme === "light";
-    return {
-      particles: {
-        number: { value: isLight ? 72 : 64, density: { enable: true, value_area: 900 } },
-        color: { value: isLight ? ["#57606a", "#6e7781", "#424a53"] : ["#8a8a8a", "#6b6b6b", "#a3a3a3"] },
-        shape: { type: "circle" },
-        opacity: { value: isLight ? 0.68 : 0.45, random: true },
-        size: { value: isLight ? 2.4 : 2.5, random: true },
-        line_linked: {
-          enable: true,
-          distance: 140,
-          color: isLight ? "#6e7781" : "#8a8a8a",
-          opacity: isLight ? 0.38 : 0.28,
-          width: 1
-        },
-        move: {
-          enable: true,
-          speed: isLight ? 1.5 : 1.8,
-          direction: "none",
-          out_mode: "out"
-        }
-      },
-      interactivity: {
-        detect_on: "window",
-        events: {
-          onhover: { enable: true, mode: "repulse" },
-          onclick: { enable: true, mode: "push" },
-          resize: true
-        },
-        modes: {
-          repulse: { distance: isLight ? 90 : 100, duration: 0.35 },
-          push: { particles_nb: PARTICLE_PER_CLICK }
-        }
-      },
-      retina_detect: true
-    };
-  }
-
-  function ensureParticles(theme) {
-    if (reducedMotion || !document.getElementById("particles-js") || !window.particlesJS) return;
-
-    if (!window.pJSDom || !Array.isArray(window.pJSDom) || !window.pJSDom.length || !window.pJSDom[0].pJS) {
-      if (!Array.isArray(window.pJSDom)) {
-        window.pJSDom = [];
-      }
-      window.particlesJS("particles-js", particlesConfig(theme));
-      if (window.pJSDom && window.pJSDom[0] && window.pJSDom[0].pJS) {
-        bindParticleClickLimit(window.pJSDom[0].pJS);
-        trimParticlesToMax(window.pJSDom[0].pJS, getParticleMax(theme));
-      }
-      return;
-    }
-
-    bindParticleClickLimit(window.pJSDom[0].pJS);
-    syncParticleTheme(theme);
-  }
-
-  function syncParticleTheme(theme) {
-    if (!window.pJSDom || !window.pJSDom.length || !window.pJSDom[0].pJS || typeof hexToRgb !== "function") {
-      ensureParticles(theme);
-      return;
-    }
-
-    var pJS = window.pJSDom[0].pJS;
-    var config = particlesConfig(theme);
-    var colors = config.particles.color.value;
-
-    pJS.particles.color.value = colors;
-    pJS.particles.opacity.value = config.particles.opacity.value;
-    pJS.particles.line_linked.color = config.particles.line_linked.color;
-    pJS.particles.line_linked.opacity = config.particles.line_linked.opacity;
-
-    for (var i = 0; i < pJS.particles.array.length; i += 1) {
-      if (pJS.particles.array[i].__vanishing) continue;
-      pJS.particles.array[i].color.rgb = hexToRgb(colors[i % colors.length]);
-      pJS.particles.array[i].opacity = config.particles.opacity.value;
-    }
-
-    trimParticlesToMax(pJS, getParticleMax(theme));
-  }
-
-  function initParticles() {
-    if (reducedMotion || !document.getElementById("particles-js")) return;
-
-    function boot() {
-      ensureParticles(getTheme());
-    }
-
-    if (window.particlesJS) {
-      boot();
-    } else {
-      window.addEventListener("load", boot);
-    }
-  }
-
   function initScrollReveal() {
     var sections = document.querySelectorAll(".section");
     if (!sections.length || !("IntersectionObserver" in window)) {
@@ -421,7 +239,7 @@
     var toggle = document.querySelector(".theme-toggle");
     var meta = document.getElementById("themeColorMeta");
 
-    function applyTheme(theme, options) {
+    function applyTheme(theme) {
       var next = theme === "light" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try {
@@ -435,15 +253,12 @@
       if (toggle) {
         toggle.setAttribute("aria-pressed", next === "light" ? "true" : "false");
       }
-      if (options && options.syncParticles) {
-        syncParticleTheme(next);
-      }
     }
 
     if (toggle) {
       toggle.addEventListener("click", function () {
         var current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
-        applyTheme(current === "light" ? "dark" : "light", { syncParticles: true });
+        applyTheme(current === "light" ? "dark" : "light");
         var links = document.getElementById("navLinks");
         var navToggle = document.querySelector(".nav-toggle");
         if (links) links.classList.remove("is-open");
@@ -535,7 +350,6 @@
     initWeChatCopy();
     initCustomCursor();
     initTypeWriter();
-    initParticles();
     initScrollReveal();
   });
 })();

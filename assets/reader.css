@@ -58,6 +58,20 @@
 .note-reading .math.display { scrollbar-width: thin; }
 .note-reading .katex { font-size: 1.12em; }
 .note-reading .katex-mathml { pointer-events: none; }
+/* Exact KaTeX metrics shared by the static compiler. Empty boxes have no readable content. */
+.katex .mspace.thin { margin-right: .1667em; }
+.katex .mspace.medium { margin-right: .2222em; }
+.katex .mspace.thick { margin-right: .2778em; }
+.katex .katex-base[class*=" strut-"]::before { content: ""; display: inline-block; }
+.katex .strut-paren::before { height: 1em; vertical-align: -.25em; }
+.katex .strut-cap::before { height: .6833em; }
+.katex .strut-desc::before { height: .8889em; vertical-align: -.1944em; }
+.katex .strut-digit::before { height: .6444em; }
+.katex .strut-lower::before { height: .4306em; }
+.katex .vlist > :is(.pstrut-27,.pstrut-3)::before {
+  content: ""; display: inline-block; width: 0; overflow: hidden; height: 2.7em;
+}
+.katex .vlist > .pstrut-3::before { height: 3em; }
 .note-reading .math.inline > .katex { display: inline-block; white-space: nowrap; vertical-align: baseline; }
 .note-reading .math.inline.wide-formula { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .35em; }
 .note-reading .theorem-block { color: var(--note-ink); margin: 1.6rem 0; padding-block: .05rem; }

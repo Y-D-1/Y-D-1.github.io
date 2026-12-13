@@ -135,13 +135,27 @@
   });
   document.fonts.addEventListener("loadingdone", remeasureNearby);
 
-  window.notesReady = (async () => {
-    await new Promise(requestAnimationFrame);
-    const pictures = Array.from(article.querySelectorAll("img")).filter(image => {
+  // Measuring every image directly forces layout of distant, otherwise skipped sections.
+  function visibleImages() {
+    const images = article.querySelectorAll("img");
+    if (!images.length) return [];
+    if (!window.IntersectionObserver) return Array.from(images).filter(image => {
       const rect = image.getBoundingClientRect();
-      return image.getClientRects().length && rect.top < innerHeight && rect.bottom >= 0;
+      return rect.width && rect.top < innerHeight && rect.bottom >= 0;
     });
-    await Promise.allSettled([document.fonts.ready, ...pictures.map(image => image.decode())]);
+    return new Promise(resolve => {
+      const observer = new IntersectionObserver(entries => {
+        observer.disconnect();
+        resolve(entries.filter(entry => entry.isIntersecting).map(entry => entry.target));
+      });
+      images.forEach(image => observer.observe(image));
+    });
+  }
+
+  window.notesReady = (async () => {
+    const pictures = visibleImages();
+    await new Promise(requestAnimationFrame);
+    await Promise.allSettled([document.fonts.ready, ...(await pictures).map(image => image.decode())]);
     await new Promise(requestAnimationFrame);
     measure();
     article.dispatchEvent(new Event("notes:typeset"));

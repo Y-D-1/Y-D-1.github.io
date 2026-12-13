@@ -102,7 +102,7 @@ body.modern-site.has-custom-cursor * {
   height: 0;
   pointer-events: none;
   z-index: 9999;
-  will-change: left, top;
+  will-change: transform;
 }
 
 .site-cursor-ring,
@@ -350,6 +350,8 @@ body.modern-site.has-custom-cursor.is-cursor-active .site-cursor-dot {
   border-radius: 50%;
   background: var(--bg-primary);
 }
+
+.avatar-container picture { display: contents; }
 
 .avatar {
   position: relative;

@@ -29,6 +29,37 @@ html.modern-html {
   background: var(--bg-primary);
 }
 
+html.page-loading::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10000;
+  height: 2px;
+  pointer-events: none;
+  background: var(--text-primary);
+  transform-origin: left;
+  animation: loading-page 3.5s .15s ease-out both;
+}
+
+@keyframes loading-page {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(.92); }
+}
+
+/* Keep the outgoing document visible while the destination lays out its first formulas. */
+@view-transition { navigation: auto; }
+html.waiting-for-content { scroll-behavior: auto; }
+.site-cursor { view-transition-name: site-cursor; }
+::view-transition-old(site-cursor) { display: none; }
+.waiting-for-content::view-transition-group(root),
+.waiting-for-content::view-transition-new(root) { animation: none; }
+.waiting-for-content::view-transition-new(root) { opacity: 0; }
+.waiting-for-content::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: hold-page 2s;
+}
+@keyframes hold-page { from, to { opacity: 1; } }
+
 body.modern-site {
   font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--bg-primary);

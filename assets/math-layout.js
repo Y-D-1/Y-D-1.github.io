@@ -116,6 +116,27 @@
   const rendered = new WeakSet();
   let running = false;
 
+  // The first observer delivery can come after window.load, especially at a deep link.
+  let ready;
+  let settling = false;
+  window.notesReady = new Promise(resolve => { ready = resolve; });
+
+  async function settleFirstView() {
+    if (!ready || settling || running || pending.size) return;
+    settling = true;
+    await new Promise(requestAnimationFrame);
+    const pictures = Array.from(article.querySelectorAll("img")).filter(image => {
+      const rect = image.getBoundingClientRect();
+      return image.getClientRects().length && rect.top < innerHeight && rect.bottom >= 0;
+    });
+    await Promise.allSettled([document.fonts.ready, ...pictures.map(image => image.decode())]);
+    await new Promise(requestAnimationFrame);
+    settling = false;
+    if (running || pending.size) return;
+    ready();
+    ready = null;
+  }
+
   async function renderPending() {
     if (running || !pending.size) return;
     running = true;
@@ -140,6 +161,7 @@
     } finally {
       running = false;
       if (pending.size) requestAnimationFrame(renderPending);
+      else settleFirstView();
     }
   }
 
@@ -152,6 +174,7 @@
   window.addEventListener("resize", remeasureNearby, {passive: true});
   document.fonts?.addEventListener("loadingdone", remeasureNearby);
   if (units && "IntersectionObserver" in window) {
+    let watching = false;
     const observer = new IntersectionObserver(entries => {
       for (const {target, isIntersecting} of entries) {
         if (isIntersecting) {
@@ -163,6 +186,7 @@
         }
       }
       renderPending();
+      settleFirstView();
     }, {rootMargin: "600px 0px"});
     // Observe answer bodies and diagram explanations separately. Their controls stay
     // visible while the math inside is folded, including in the combined atlas.
@@ -174,12 +198,15 @@
       } else if (block.matches(".atlas-unit") && block.querySelector(".exercise-answer, .interactive-convergence")) {
         for (const child of block.children) watch(child);
       } else if (block.querySelector(".math")) {
+        watching = true;
         observer.observe(block);
       }
     }
     for (const block of article.querySelectorAll(units)) watch(block);
+    if (!watching) settleFirstView();
   } else {
     enter(article);
     renderPending();
+    settleFirstView();
   }
 })();

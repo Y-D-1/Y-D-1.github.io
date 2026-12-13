@@ -3,6 +3,77 @@
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function initPageNavigation() {
+    if (!window.fetch || !window.AbortController || !/^https?:$/.test(location.protocol)) return;
+    let visit;
+
+    function destination(event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+      const link = event.target.closest("a[href]");
+      if (!(link instanceof HTMLAnchorElement) || link.hasAttribute("download") ||
+          (link.target && link.target !== "_self") || link.origin !== location.origin) return;
+      const url = new URL(link.href);
+      const page = url.pathname;
+      if (page !== "/" && !(page.startsWith("/notes/") && (page.endsWith("/") || page.endsWith(".html")))) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;
+      return url;
+    }
+
+    async function prepare(url, signal) {
+      // Warm the normal HTTP cache, keeping the browser in charge of history and scripts.
+      const options = {signal, mode: "same-origin"};
+      const response = await fetch(url, options);
+      if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) return;
+      const html = await response.text();
+      const head = new DOMParser().parseFromString(html.split("</head>", 1)[0], "text/html");
+      const selector = 'link[rel="stylesheet"][href], script[src]';
+      const source = node => node.getAttribute("href") || node.getAttribute("src");
+      const loaded = new Set(Array.from(document.head.querySelectorAll(selector), source));
+      const assets = new Set(Array.from(head.querySelectorAll(selector), source)
+        .filter(path => path?.startsWith("/assets/") && !loaded.has(path)));
+      if (html.includes("<math") && !window.MathJax && !navigator.connection?.saveData) {
+        assets.add("/assets/mathjax/mml-chtml.js");
+        assets.add("/assets/mathjax/woff-v2/MathJax_Main-Regular.woff");
+        assets.add("/assets/mathjax/woff-v2/MathJax_Math-Italic.woff");
+      }
+      if (url.pathname === "/") assets.add("/images/image.jpg");
+      await Promise.allSettled([...assets].map(async path => (await fetch(path, options)).arrayBuffer()));
+    }
+
+    function cancel() {
+      document.documentElement.classList.remove("page-loading");
+      if (!visit) return;
+      clearTimeout(visit.timeout);
+      visit.controller.abort();
+      visit = null;
+    }
+
+    document.addEventListener("click", event => {
+      const url = destination(event);
+      if (!url) {
+        if (event.target.closest("a[href]")) cancel();
+        return;
+      }
+      event.preventDefault();
+      if (visit?.url.href === url.href) return;
+      cancel();
+      const current = visit = {url, controller: new AbortController()};
+      document.documentElement.classList.add("page-loading");
+      function open() {
+        if (visit !== current) return;
+        visit = null;
+        clearTimeout(current.timeout);
+        location.assign(url.href);
+      }
+      // A failed or slow preload must never prevent ordinary navigation.
+      current.timeout = setTimeout(open, 3500);
+      prepare(url, current.controller.signal).then(open, open);
+    });
+    window.addEventListener("keydown", event => { if (event.key === "Escape") cancel(); });
+    for (const name of ["pagehide", "popstate", "hashchange"]) window.addEventListener(name, cancel);
+  }
+
   function initNav() {
     var toggle = document.querySelector(".nav-toggle");
     var links = document.getElementById("navLinks");
@@ -513,6 +584,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
     initNav();
+    initPageNavigation();
     initNoSelect();
     initWeChatCopy();
     initCustomCursor();

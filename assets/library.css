@@ -22,6 +22,7 @@
 .library-course summary { width: fit-content; padding: .3rem 0; }
 .library-course ul { margin: .35rem 0 0 1.2rem; list-style: none; }
 .library-course li { padding: .18rem 0; }
+.notes-shell .math.inline > .katex { display: inline-block; font-size: 1.12em; white-space: nowrap; }
 #emptyCourses { margin: 2rem 0; }
 #atlasPreview { margin-top: 1.5rem; }
 #atlasPreview ul { list-style: none; padding: 0; }

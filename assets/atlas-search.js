@@ -1,5 +1,24 @@
 // Both search fields use the same index and ranking. Load it only on demand.
 let database;
+const labels = new Map();
+
+// Only the compiler's static labels contain markup. Search input stays plain text.
+export function displayLabel(title) {
+  const fragment = document.createDocumentFragment();
+  const parts = title.split(" · ");
+  for (const [i, part] of parts.entries()) {
+    if (i) fragment.append(" · ");
+    const key = labels.has(part) ? part : part.replace(/的证明$/, "");
+    if (!labels.has(key)) {
+      fragment.append(part);
+      continue;
+    }
+    const template = document.createElement("template");
+    template.innerHTML = labels.get(key);
+    fragment.append(template.content, part.slice(key.length));
+  }
+  return fragment;
+}
 
 export function normalize(text) {
   return text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
@@ -9,7 +28,8 @@ export function normalize(text) {
 async function load() {
   const response = await fetch("/notes/concepts/data.json");
   if (!response.ok) throw Error("Search index unavailable");
-  const {topics, concepts} = await response.json();
+  const {topics, concepts, mathLabels = {}} = await response.json();
+  for (const [key, value] of Object.entries(mathLabels)) labels.set(key, value);
   const topicTitles = new Map(topics.map(topic => [topic.url, topic.title]));
   return {
     topics: topics.map(topic => ({...topic, titleKey: normalize(topic.title),

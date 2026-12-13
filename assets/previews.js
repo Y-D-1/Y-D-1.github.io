@@ -90,7 +90,7 @@
       if (current !== version || !panel.open) return;
       // Only static, same-origin HTML generated from the typeset notes.
       const [title, markup] = excerpts[href];
-      heading.textContent = title;
+      heading.innerHTML = title;
       body.innerHTML = markup;
       const id = link.closest("[data-kind]")?.id;
       for (const course of body.querySelectorAll(".comparison .atlas-source a")) {

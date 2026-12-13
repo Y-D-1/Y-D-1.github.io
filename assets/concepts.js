@@ -10,6 +10,7 @@
   const pageSize = 20;
   const library = document.querySelector('.reader-crumbs a[href="/notes/"]');
   let normalize;
+  let displayLabel;
   let oldRoutes;
   let matches = [];
   let shown = 0;
@@ -19,7 +20,7 @@
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
-    if (text) node.textContent = text;
+    if (text) node.append(text);
     if (className) node.className = className;
     return node;
   }
@@ -40,7 +41,9 @@
       const list = element("ul", null, "atlas-sections");
       for (const heading of document.querySelectorAll(".atlas-topic > h3[id]")) {
         const item = element("li");
-        const anchor = link("#" + encodeURIComponent(heading.id), heading.textContent);
+        const anchor = link("#" + encodeURIComponent(heading.id));
+        // Keep the accessible MathML and the visible KaTeX layer together.
+        for (const child of heading.childNodes) anchor.append(child.cloneNode(true));
         item.append(anchor);
         list.append(item);
         sections.push({heading, anchor});
@@ -74,8 +77,8 @@
     const list = element("ul");
     for (const entry of group.entries) {
       const li = element("li");
-      li.append(link(entry.atlasUrl, entry.course + " · " + entry.label));
-      if (entry.scope || entry.section) li.append(element("p", entry.scope || entry.section, "entry-scope"));
+      li.append(link(entry.atlasUrl, displayLabel(entry.course + " · " + entry.label)));
+      if (entry.scope || entry.section) li.append(element("p", displayLabel(entry.scope || entry.section), "entry-scope"));
       list.append(li);
     }
     details.append(list);
@@ -90,7 +93,7 @@
       if (topic) {
         li.append(link(topic.url, topic.title, "result-title"), element("p", "主题", "result-source"));
       } else {
-        li.append(link(url, group.title, "result-title"));
+        li.append(link(url, displayLabel(group.title), "result-title"));
         const number = entry.label.replace(/（.+）$/, "");
         li.append(element("p", [entry.topicTitle, entry.course, number].filter(Boolean).join(" · "), "result-source"));
         if (!words.every(t => group.titleKey.includes(normalize(t)) || entry.labelKey.includes(normalize(t)))) {
@@ -128,11 +131,12 @@
     count.textContent = query ? "正在查找…" : "";
     if (!query) return;
     try {
-      const engine = await import("./atlas-search.js");
+      const engine = await import("./atlas-search.js?v=2");
       if (version !== revision) return;
       const hits = await engine.lookup(query);
       if (version !== revision) return;
       normalize = engine.normalize;
+      displayLabel = engine.displayLabel;
       matches = hits;
       count.textContent = matches.length ? matches.length + " 个结果" : "没有找到匹配的条目，试试更短的关键词";
       renderNext();

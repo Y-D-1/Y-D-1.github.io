@@ -23,6 +23,31 @@
   }
 
   function highlight(link, query) {
+    if (link.hasAttribute("data-label")) {
+      // Never split the visible and accessible layers of a formula.
+      for (const mark of link.querySelectorAll(":scope > mark")) mark.replaceWith(...mark.childNodes);
+      link.normalize();
+      if (!query) return;
+      const at = link.dataset.label.toLowerCase().indexOf(query);
+      if (at < 0) return;
+      let offset = 0;
+      for (const node of Array.from(link.childNodes)) {
+        const text = node.querySelector?.("math")?.textContent ?? node.textContent;
+        const start = Math.max(0, at - offset);
+        const end = Math.min(text.length, at + query.length - offset);
+        offset += text.length;
+        if (start >= end) continue;
+        const mark = document.createElement("mark");
+        if (node.nodeType === Node.TEXT_NODE) {
+          mark.textContent = text.slice(start, end);
+          node.replaceWith(text.slice(0, start), mark, text.slice(end));
+        } else {
+          node.replaceWith(mark);
+          mark.append(node);
+        }
+      }
+      return;
+    }
     const text = link.textContent;
     const at = query ? text.toLowerCase().indexOf(query) : -1;
     if (at < 0) {
@@ -43,7 +68,7 @@
 
   async function searchAtlas(query, version) {
     try {
-      const {lookup} = await import("./atlas-search.js");
+      const {lookup, displayLabel} = await import("./atlas-search.js?v=2");
       if (revision !== version) return;
       const hits = await lookup(query);
       if (revision !== version) return;
@@ -59,7 +84,7 @@
         const link = document.createElement("a");
         link.href = url;
         const name = document.createElement("strong");
-        name.textContent = title;
+        name.append(displayLabel(title));
         const source = document.createElement("small");
         source.textContent = entry ? [entry.course, entry.label.replace(/（.+）$/, "")].filter(Boolean).join(" · ") : "主题";
         link.append(name, source);
@@ -113,7 +138,7 @@
         let foundChapter = false;
         for (const row of course.querySelectorAll("li")) {
           const chapter = row.querySelector("a");
-          const hit = chapter.textContent.toLowerCase().includes(query);
+          const hit = (chapter.dataset.label ?? chapter.textContent).toLowerCase().includes(query);
           row.hidden = !namedCourse && !hit;
           foundChapter ||= hit;
           highlight(chapter, query);

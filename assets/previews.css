@@ -1,0 +1,57 @@
+html:has(.reference-preview[open]) { overflow: hidden; overscroll-behavior: none; }
+.reference-preview {
+  --gutter: clamp(1.15rem, 4vw, 2.25rem);
+  width: min(45rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: 80vh;
+  max-height: 80dvh;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+.reference-preview[open] { display: flex; flex-direction: column; }
+.reference-preview::backdrop { background: rgb(0 0 0 / 38%); }
+[data-theme="dark"] .reference-preview { outline: 1px solid var(--border-accent); }
+[data-theme="dark"] .reference-preview::backdrop { background: rgb(0 0 0 / 68%); }
+.has-custom-cursor .reference-preview::backdrop { cursor: none; }
+.reference-preview > header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .65rem var(--gutter);
+  border-bottom: 1px solid var(--border);
+}
+.reference-preview > header h2 {
+  flex: 1; min-width: 0;
+  font-size: 1.04rem; font-weight: 600; line-height: 1.5;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.reference-preview a { color: inherit; text-underline-offset: .2em; }
+.reference-preview > header a,
+.reference-preview .atlas-source { color: var(--text-secondary); font: .88rem/1.6 system-ui, sans-serif; }
+.reference-preview > header a { padding-block: .6rem; }
+.reference-preview :is(header, .atlas-source) a { text-decoration: none; }
+.reference-preview :is(header, .atlas-source) a:hover,
+.reference-preview .note-reading button { text-decoration: underline; text-underline-offset: .25em; }
+.reference-preview button { background: transparent; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.reference-preview > header button { width: 2.75rem; height: 2.75rem; margin-right: -.8rem; font: 1.55rem/1 sans-serif; }
+.reference-preview :is(a, button):focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+.reference-preview .note-reading {
+  overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding: 1.4rem var(--gutter) 1.65rem;
+}
+.reference-preview .note-reading:focus-visible { outline: 1px dotted var(--border-accent); outline-offset: -3px; }
+.reference-preview .note-reading .theorem-block { margin: .85rem 0 0; border: 0; padding: 0; }
+.reference-preview .note-reading > :first-child,
+.reference-preview .comparison .atlas-source { margin-top: 0; }
+.reference-preview .note-reading > :last-child { margin-bottom: 0; }
+.reference-preview .comparison { border-top: 1px solid var(--border); margin-top: 1.25rem; padding-top: 1.25rem; }
+.reference-preview .comparison .entry-scope { color: var(--text-secondary); font-size: .94rem; line-height: 1.75; }
+.reference-preview .comparison .atlas-source a { color: var(--note-ink); font-weight: 600; }
+@media (max-width: 600px) {
+  .reference-preview { max-height: 86dvh; }
+  .reference-preview > header { gap: .6rem; padding-block: .35rem; }
+  .reference-preview .note-reading { padding-block: 1.15rem 1.35rem; }
+}
+@media print { .reference-preview[open] { display: none; } }

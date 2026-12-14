@@ -2,6 +2,77 @@
   "use strict";
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var readerAssets = document.currentScript?.dataset.readerAssets;
+
+  function prepareChapters() {
+    if (!location.pathname.startsWith("/notes/")) return;
+    var connection = navigator.connection;
+    var canWarm = () => !document.hidden && !connection?.saveData &&
+      !/^(slow-2g|2g|3g)$/.test(connection?.effectiveType);
+    if (!canWarm() || !document.createElement("link").relList.supports?.("prefetch")) return;
+
+    function prefetch(href) {
+      const hint = document.createElement("link");
+      hint.rel = "prefetch";
+      hint.fetchPriority = "low";
+      hint.href = href;
+      document.head.append(hint);
+    }
+
+    // Allow one automatic next chapter and a few deliberate choices, never a full book.
+    const pages = new Set();
+    function warm(link) {
+      if (!link || !canWarm() || pages.size >= 3 || link.origin !== location.origin ||
+          link.pathname === location.pathname || !/^\/notes\/.+(?:\/|\.html)$/.test(link.pathname) ||
+          link.search || link.hasAttribute("download") || pages.has(link.pathname)) return;
+      pages.add(link.pathname);
+      prefetch(link.pathname);
+    }
+
+    // A brief pause on a chapter, including a nested formula, signals intent.
+    // Do not intercept clicks or change history. Hash links stay in the current page.
+    const targets = ".reader-toc a, .reader-next a, .atlas-tree a, .atlas-next a, " +
+      ".library-course a, .concept-entry, .related-chapters a, .reader-editions a";
+    let timer;
+    let hovered;
+    function cancel() {
+      clearTimeout(timer);
+      hovered = null;
+    }
+    document.addEventListener("pointerover", event => {
+      if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
+      const link = event.target.closest("a[href]");
+      if (!link || link === hovered || !link.matches(targets)) return;
+      hovered = link;
+      timer = setTimeout(() => warm(link), 85);
+    });
+    document.addEventListener("pointerout", event => {
+      if (hovered && !hovered.contains(event.relatedTarget)) cancel();
+    });
+    document.addEventListener("click", cancel, true);
+    document.addEventListener("focusin", event => {
+      if (event.target.matches(":focus-visible")) warm(event.target.closest(targets));
+    });
+    window.addEventListener("pagehide", cancel);
+
+    function idle() {
+      if (!canWarm()) return;
+      if (readerAssets) {
+        // Small shared files only. Never download the entire course list.
+        for (const file of readerAssets.split(" ")) prefetch("/assets/" + file);
+        for (const face of ["16px KaTeX_Main", "italic 16px KaTeX_Math", "16px KaTeX_AMS"]) {
+          document.fonts.load(face).catch(() => {});
+        }
+      } else {
+        const next = document.querySelector(".reader-next a:last-child");
+        if (next?.querySelector("small")?.textContent.startsWith("下")) warm(next);
+      }
+    }
+    window.addEventListener("load", () => {
+      if ("requestIdleCallback" in window) requestIdleCallback(idle);
+      else setTimeout(idle, 350);
+    }, {once: true});
+  }
 
   function initPageNavigation() {
     // Leave requests, cancellation and history to the browser. The new document holds
@@ -346,6 +417,7 @@
     initTheme();
     initNav();
     initPageNavigation();
+    prepareChapters();
     initNoSelect();
     initWeChatCopy();
     initCustomCursor();

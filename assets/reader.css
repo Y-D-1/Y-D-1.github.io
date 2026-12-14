@@ -69,6 +69,16 @@
 .note-reading .commutative-diagram { display: block; overflow-x: auto; scrollbar-width: thin; text-align: center; }
 .note-reading span.commutative-diagram { margin-block: .7em; }
 .note-reading .commutative-diagram > img[src$=".svg"] { width: var(--diagram-width); max-width: none; }
+.note-reading .diagram-pair { display: flex; flex-wrap: wrap; gap: 1.2em 2.5em; justify-content: center; }
+/* One source drawing contains two squares separated by a wide empty strip. */
+.note-reading .commutative-diagram.diagram-pair > img[src$=".svg"] {
+  flex: none;
+  width: min(100%, calc(.45 * var(--diagram-width)));
+  aspect-ratio: var(--panel-ratio);
+  object-fit: cover;
+  object-position: left;
+}
+.note-reading .diagram-pair > img + img[src$=".svg"]:last-child { object-position: right; }
 .note-reading figure > img[src*="/schwarz-lantern-"] { width: min(34rem, 100%); }
 .note-reading figcaption { margin-top: .4rem; color: var(--text-secondary); font-size: .9rem; }
 .note-reading .figure-panels {
@@ -99,7 +109,8 @@
   .note-reading .figure-panels figcaption { font-size: .84rem; }
 }
 @media screen {
-  [data-theme="dark"] .note-reading img[src$=".svg"] { filter: invert(1); }
+  /* Leave red direction marks red while reversing the paper and ink. */
+  [data-theme="dark"] .note-reading img[src$=".svg"] { filter: invert(1) hue-rotate(180deg); }
 }
 .note-reading table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1rem 0; }
 .note-reading th,.note-reading td { border-bottom: 1px solid var(--border); padding: .25rem .55rem; }

@@ -34,6 +34,23 @@
   // Only the mobile drawer needs a list of sections within the current topic.
   const directory = byId("reader-directory");
   const sections = [];
+  document.addEventListener("reader:change", event => {
+    sections.length = 0;
+    directory.querySelector(".atlas-sections")?.remove();
+    for (const link of directory.querySelectorAll(".atlas-tree a")) {
+      if (link.pathname !== event.detail.path) {
+        link.removeAttribute("aria-current");
+        continue;
+      }
+      link.setAttribute("aria-current", "page");
+      for (let node = link.parentElement; node && node !== directory; node = node.parentElement) {
+        if (node.matches("details")) node.open = true;
+      }
+      if (directory.open) link.scrollIntoView({block: "nearest", behavior: "instant"});
+    }
+    restore();
+    redirectLegacy();
+  });
   directory.addEventListener("reader:open", () => {
     if (!sections.length) {
       const tree = directory.querySelector(".atlas-tree");
@@ -54,7 +71,7 @@
     }
     let margin = parseFloat(getComputedStyle(sections[0].heading).scrollMarginTop) + 2;
     if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
-      const top = document.querySelector(".atlas-article :target")?.getBoundingClientRect().top;
+      const top = document.querySelector(".atlas-article :is(:target, [data-reader-target])")?.getBoundingClientRect().top;
       margin = top >= margin - 3 && top < innerHeight ? top + 2 : innerHeight;
     }
     let current;

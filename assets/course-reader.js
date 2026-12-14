@@ -19,15 +19,18 @@
     return link && (!link.target || link.target === "_self") && !link.hasAttribute("download") ? link : null;
   }
 
-  if (book?.dataset.bookmarks === "bookmarks.json") {
-    const indexUrl = new URL(book.dataset.bookmarks, location.href);
+  if (book) {
+    const indexUrl = new URL("bookmarks.json", location.href);
     let index;
     let navigation = 0;
     const invalidate = () => { navigation++; };
 
     async function followBookmark() {
       const visit = ++navigation;
+      if (book.dataset.bookmarks !== "bookmarks.json") return;
       const original = new URL(location.href);
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical && new URL(canonical.href).pathname !== original.pathname.replace(/\/index\.html$/, "/")) return;
       const id = fragmentId(original.hash);
       if (!id || document.getElementById(id)) return;
 
@@ -60,6 +63,7 @@
     window.addEventListener("pagehide", invalidate);
     window.addEventListener("pageshow", event => { if (event.persisted) followBookmark(); });
     window.addEventListener("hashchange", followBookmark);
+    book.addEventListener("reader:change", followBookmark);
     followBookmark();
   }
 
@@ -73,47 +77,43 @@
     return container.contains(target) ? target : null;
   }
 
-  const chapters = [];
-  for (const link of directory.querySelectorAll(".reader-chapter-link")) {
-    const target = destination(link, book);
-    if (!target?.matches(".course-chapter")) continue;
-    const branch = link.parentElement.querySelector(".reader-branch");
-    const sections = Array.from(branch?.querySelectorAll("a") ?? [], link => ({
-      link, target: destination(link, target)
-    })).filter(item => item.target);
-    chapters.push({link, target, branch, sections});
-  }
-  if (!chapters.length) return;
-
   let activeChapter;
   let activeLink;
   let frame = 0;
+  function selectChapter() {
+    const chapter = book.querySelector(".course-chapter");
+    const link = Array.from(directory.querySelectorAll(".reader-chapter-link"))
+      .find(link => destination(link, book) === chapter);
+    if (!link) return;
+    const branch = link.parentElement.querySelector(".reader-branch");
+    const sections = Array.from(branch?.querySelectorAll("a") ?? [], item => ({
+      link: item, target: destination(item, chapter)
+    })).filter(item => item.target);
+    if (activeChapter?.branch && activeChapter.branch !== branch) activeChapter.branch.open = false;
+    directory.querySelectorAll("[aria-current], .current-chapter").forEach(item => {
+      item.removeAttribute("aria-current");
+      item.classList.remove("current-chapter");
+    });
+    activeChapter = {link, branch, sections, target: chapter};
+    activeLink = null;
+    link.classList.add("current-chapter");
+    if (branch) branch.open = true;
+    schedule();
+  }
   function track() {
     frame = 0;
-    if (!directory.open) return;
-    let top = parseFloat(getComputedStyle(chapters[0].target).scrollMarginTop) + 2;
+    if (!directory.open || !activeChapter) return;
+    let top = parseFloat(getComputedStyle(activeChapter.target).scrollMarginTop) + 2;
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
       // Near the footer several fragment links can share the same final scroll position.
       const fragmentTop = destination(location, book)?.getBoundingClientRect().top;
       if (fragmentTop >= top - 3 && fragmentTop < window.innerHeight) top = fragmentTop + 2;
       else if (window.scrollY > 0) top = window.innerHeight;
     }
-    let chapter = chapters[0];
-    for (const item of chapters) {
-      if (item.target.getBoundingClientRect().top > top) break;
-      chapter = item;
-    }
-    let link = chapter.link;
-    for (const section of chapter.sections) {
+    let link = activeChapter.link;
+    for (const section of activeChapter.sections) {
       if (section.target.getBoundingClientRect().top > top) break;
       link = section.link;
-    }
-    if (chapter !== activeChapter) {
-      activeChapter?.link.classList.remove("current-chapter");
-      if (activeChapter?.branch) activeChapter.branch.open = false;
-      chapter.link.classList.add("current-chapter");
-      if (chapter.branch) chapter.branch.open = true;
-      activeChapter = chapter;
     }
     if (link === activeLink) return;
     activeLink?.removeAttribute("aria-current");
@@ -130,10 +130,6 @@
     if (directory.open && !frame) frame = requestAnimationFrame(track);
   }
 
-  directory.querySelectorAll("[aria-current], .current-chapter").forEach(link => {
-    link.removeAttribute("aria-current");
-    link.classList.remove("current-chapter");
-  });
   window.addEventListener("scroll", schedule, {passive: true});
   window.addEventListener("resize", schedule, {passive: true});
   window.addEventListener("hashchange", schedule);
@@ -141,5 +137,6 @@
   directory.addEventListener("toggle", schedule);
   directory.addEventListener("reader:open", track);
   book.addEventListener("notes:typeset", schedule, true);
-  track();
+  book.addEventListener("reader:change", selectChapter);
+  selectChapter();
 })();

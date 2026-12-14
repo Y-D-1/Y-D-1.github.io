@@ -9,9 +9,10 @@
     var connection = navigator.connection;
     var canWarm = () => !document.hidden && !connection?.saveData &&
       !/^(slow-2g|2g|3g)$/.test(connection?.effectiveType);
-    if (!canWarm() || !document.createElement("link").relList.supports?.("prefetch")) return;
+    const canPrefetch = document.createElement("link").relList.supports?.("prefetch");
 
     function prefetch(href) {
+      if (!canPrefetch) return;
       const hint = document.createElement("link");
       hint.rel = "prefetch";
       hint.fetchPriority = "low";
@@ -26,7 +27,8 @@
           link.pathname === location.pathname || !/^\/notes\/.+(?:\/|\.html)$/.test(link.pathname) ||
           link.search || link.hasAttribute("download") || pages.has(link.pathname)) return;
       pages.add(link.pathname);
-      prefetch(link.pathname);
+      const hint = new CustomEvent("reader:warm", {detail: link.pathname, cancelable: true});
+      if (document.dispatchEvent(hint)) prefetch(link.pathname);
     }
 
     // A brief pause on a chapter, including a nested formula, signals intent.
@@ -68,10 +70,16 @@
         if (next?.querySelector("small")?.textContent.startsWith("下")) warm(next);
       }
     }
-    window.addEventListener("load", () => {
+    function scheduleIdle() {
       if ("requestIdleCallback" in window) requestIdleCallback(idle);
       else setTimeout(idle, 350);
-    }, {once: true});
+    }
+    window.addEventListener("load", scheduleIdle, {once: true});
+    document.addEventListener("reader:change", () => {
+      cancel();
+      pages.clear();
+      scheduleIdle();
+    });
   }
 
   function initPageNavigation() {

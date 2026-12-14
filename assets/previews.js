@@ -2,31 +2,40 @@
   "use strict";
   const article = document.querySelector("article.note-reading");
   if (!article || !window.HTMLDialogElement?.prototype.showModal) return;
-  const source = document.currentScript.dataset.previews;
-  const here = location.pathname.replace(/index\.html$/, "");
-  for (const link of article.querySelectorAll('a[href^="/notes/"][href*="#"]')) {
-    if (!link.hash || link.pathname === here ||
-        link.closest("nav, .atlas-source, .workbook-link, .permalink, .footnote-back")) continue;
-    link.setAttribute("aria-haspopup", "dialog");
-  }
+  const script = document.currentScript;
+  let source, here;
 
   // The build includes just the excerpts linked from this chapter. Reuse an
   // in-flight idle request when a reader opens a reference on a slow connection.
   let loading;
   function load(priority) {
-    loading ??= fetch(source, {mode: "same-origin", priority})
+    const request = loading ??= fetch(source, {mode: "same-origin", priority})
       .then(response => {
         if (!response.ok) throw new Error("Unavailable chapter excerpts");
         return response.json();
       }).catch(error => {
-        loading = null;
+        if (loading === request) loading = null;
         throw error;
       });
     return loading;
   }
-  if (!navigator.connection?.saveData) {
+  function bindChapter() {
+    version++;
+    if (panel?.open) panel.close();
+    opener = null;
+    loading = null;
+    source = script.dataset.previews;
+    if (!source) return;
+    here = location.pathname.replace(/index\.html$/, "");
+    for (const link of article.querySelectorAll('a[href^="/notes/"][href*="#"]')) {
+      if (!link.hash || link.pathname === here ||
+          link.closest("nav, .atlas-source, .workbook-link, .permalink, .footnote-back")) continue;
+      link.setAttribute("aria-haspopup", "dialog");
+    }
+    if (navigator.connection?.saveData) return;
+    const chapter = source;
     Promise.resolve(window.notesReady).then(() => {
-      const warm = () => load("low").catch(() => {});
+      const warm = () => { if (chapter === source) load("low").catch(() => {}); };
       if (window.requestIdleCallback) requestIdleCallback(warm, {timeout: 1800});
       else setTimeout(warm, 400);
     });
@@ -34,6 +43,8 @@
 
   let panel, body, heading, original, opener;
   let version = 0;
+  article.addEventListener("reader:change", bindChapter);
+  bindChapter();
   function fitMath() {
     if (!panel.open) return;
     const readings = [];

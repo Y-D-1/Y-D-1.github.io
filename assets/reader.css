@@ -2,6 +2,13 @@
 [data-theme="dark"] .is-reader { --note-ink: #fff; }
 .is-reader #particles-js { opacity: .52; }
 @media print { .is-reader #particles-js { display: none; } }
+@media screen {
+  .is-reader, .is-reader dialog { -webkit-user-select: none; user-select: none; }
+  .is-reader :is(input, textarea, [contenteditable]:not([contenteditable="false"])) {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
 .reader-shell { width: min(100%, 104rem); min-width: 0; margin: 0 auto; padding: 7.5rem clamp(1rem, 2.3vw, 2.5rem) 4rem; }
 .reader-header { margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-accent); }
 .reader-crumbs { display: flex; gap: .85rem; align-items: baseline; font-size: .9rem; color: var(--text-secondary); }
@@ -63,8 +70,34 @@
 .note-reading span.commutative-diagram { margin-block: .7em; }
 .note-reading .commutative-diagram > img[src$=".svg"] { width: var(--diagram-width); max-width: none; }
 .note-reading figure > img[src*="/schwarz-lantern-"] { width: min(34rem, 100%); }
-.note-reading figure > img[src*="/koch"] { width: min(9rem, 100%); }
 .note-reading figcaption { margin-top: .4rem; color: var(--text-secondary); font-size: .9rem; }
+.note-reading .figure-panels {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: min(4%, 1.7rem);
+  max-width: 38rem;
+  margin-inline: auto;
+}
+.note-reading .figure-panels > figure {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  min-width: 0;
+  margin: 0;
+}
+.note-reading .figure-panels > figure > img { width: 100%; margin: 0; }
+.note-reading .figure-panels figcaption { line-height: 1.45; text-wrap: balance; }
+.note-reading .figure-panels figcaption em { font-style: normal; }
+.note-reading .figure-panels:has(img[src*="/koch1-"]) { max-width: 33rem; gap: 5%; }
+.note-reading .figure-panels:has(img[src*="/exp-map-"]) {
+  grid-template-columns: minmax(0, 1fr) 20% minmax(0, 1fr);
+  gap: 1%;
+}
+.note-reading .figure-group > figcaption { margin-top: .75rem; }
+@media (max-width: 480px) {
+  .note-reading .figure-panels figcaption { font-size: .84rem; }
+}
 @media screen {
   [data-theme="dark"] .note-reading img[src$=".svg"] { filter: invert(1); }
 }

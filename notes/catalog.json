@@ -128,7 +128,7 @@
     },
     {
       "slug": "real-analysis",
-      "title": "实分析",
+      "title": "实分析(H)",
       "type": "notes",
       "branch": "分析",
       "year": "2025",
@@ -562,7 +562,7 @@
     },
     {
       "slug": "topology",
-      "title": "拓扑学（部分）",
+      "title": "拓扑学(H)（部分）",
       "type": "notes",
       "branch": "几何与拓扑",
       "year": "2025",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta id="themeColorMeta" name="theme-color" content="#ffffff">
-<title>拓扑与可测空间 · 实分析 · 鱼栋一</title>
+<title>拓扑与可测空间 · 实分析(H) · 鱼栋一</title>
 <link rel="preload" as="font" href="/assets/katex/fonts/KaTeX_Main-Regular.woff2" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" as="font" href="/assets/katex/fonts/KaTeX_Math-Italic.woff2" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" as="font" href="/assets/katex/fonts/KaTeX_AMS-Regular.woff2" type="font/woff2" crossorigin fetchpriority="high">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/site.js?v=2037b7b5b709" defer></script><script src="/assets/math-layout.js?v=74ede33e7930" defer></script>
 <link rel="canonical" href="/notes/real-analysis/chapter-02.html"><script src="/assets/course-reader.js?v=8b892169472e" defer></script>
-<link rel="stylesheet" href="/assets/previews.css?v=9f3bee0eb62b"><script src="/assets/previews.js?v=a6cdd9868dd3" data-previews="/notes/previews/real-analysis--chapter-02.json?v=f394c884d131" defer></script>
+<link rel="stylesheet" href="/assets/previews.css?v=9f3bee0eb62b"><script src="/assets/previews.js?v=a6cdd9868dd3" data-previews="/notes/previews/real-analysis--chapter-02.json?v=761e5a404758" defer></script>
 <script src="/assets/background.js" async fetchpriority="low"></script>
 <script src="/assets/chapters.js?v=d9de0ffef949" defer></script></head>
 <body class="modern-site is-reader">
@@ -20,7 +20,7 @@
 <div id="particles-js" aria-hidden="true"></div>
 <div id="app"><nav class="navbar" aria-label="主导航"><a class="nav-brand" href="/">鱼栋一</a><div class="nav-links" id="navLinks"><a href="/#about">关于</a><a href="/notes/" aria-current="page">笔记</a><a href="/#contact">联系</a></div><div class="navbar__tools"><button class="theme-toggle" type="button" aria-label="切换日间/夜间模式">◐</button><button class="nav-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="导航菜单">☰</button></div></nav>
 <main id="main" class="reader-shell"><header class="reader-header"><nav class="reader-crumbs" aria-label="所在位置"><a href="/notes/?type=notes">课程笔记</a><span aria-hidden="true">/</span><span>分析</span></nav>
-<div class="reader-heading"><h1>实分析</h1><a href="/files/real-analysis-notes.pdf">阅读 PDF</a></div></header>
+<div class="reader-heading"><h1>实分析(H)</h1><a href="/files/real-analysis-notes.pdf">阅读 PDF</a></div></header>
 <div class="reader-layout">
 <aside class="reader-sidebar" aria-label="阅读目录">
 <details id="reader-directory"><summary>目录</summary><nav class="reader-toc" aria-label="课程目录"><ol role="list"><li><a class="reader-chapter-link" href="/notes/real-analysis/#overview">概览</a></li><li><a class="reader-chapter-link" href="/notes/real-analysis/chapter-01.html#chapter-01"><span class="reader-chapter-number">第 1 章</span>集和直线上点集</a><details class="reader-branch"><summary aria-label="《集和直线上点集》的小节"></summary><ul role="list"><li><a href="/notes/real-analysis/chapter-01.html#sec:ra-set-limits">集和集的运算</a></li><li><a href="/notes/real-analysis/chapter-01.html#sec:ra-cardinality">势、无限集与有限集</a></li></ul></details></li><li><a class="reader-chapter-link" href="#chapter-02" aria-current="page"><span class="reader-chapter-number">第 2 章</span>拓扑与可测空间</a><details class="reader-branch" open><summary aria-label="《拓扑与可测空间》的小节"></summary><ul role="list"><li><a href="#sec:ra-monotone-class">集环、单调类与生成</a></li><li><a href="#sec:ra-premeasure">环上的准测度</a></li><li><a href="#sec:ra-extension">测度的延拓</a></li><li><a href="#sec:ra-lebesgue">Lebesgue 测度与 Lebesgue–Stieltjes 测度</a></li></ul></details></li><li><a class="reader-chapter-link" href="/notes/real-analysis/chapter-03.html#chapter-03"><span class="reader-chapter-number">第 3 章</span>可测函数与积分（上）</a><details class="reader-branch"><summary aria-label="《可测函数与积分（上）》的小节"></summary><ul role="list"><li><a href="/notes/real-analysis/chapter-03.html#sec:ra-measurable-functions">可测函数及其基本性质</a></li><li><a href="/notes/real-analysis/chapter-03.html#sec:ra-function-convergence">可测函数列的收敛性与 Lebesgue 可测函数的结构</a></li><li><a href="/notes/real-analysis/chapter-03.html#sec:ra-integral-properties">积分及其性质</a></li><li><a href="/notes/real-analysis/chapter-03.html#sec:ra-integral-convergence">极限与积分换序定理</a></li></ul></details></li><li><a class="reader-chapter-link" href="/notes/real-analysis/chapter-03-2.html#chapter-03-2"><span class="reader-chapter-number">第 3 章</span>可测函数与积分（下）</a><details class="reader-branch"><summary aria-label="《可测函数与积分（下）》的小节"></summary><ul role="list"><li><a href="/notes/real-analysis/chapter-03-2.html#sec:ra-product">重积分与累次积分</a></li><li><a href="/notes/real-analysis/chapter-03-2.html#sec:ra-bv">单调函数与有界变差函数</a></li><li><a href="/notes/real-analysis/chapter-03-2.html#sec:ra-ac">不定积分与绝对连续函数</a></li><li><a href="/notes/real-analysis/chapter-03-2.html#sec:ra-signed">广义测度和积分</a></li></ul></details></li></ol></nav></details></aside>

@@ -79,7 +79,14 @@
   object-position: left;
 }
 .note-reading .diagram-pair > img + img[src$=".svg"]:last-child { object-position: right; }
-.note-reading figure > img[src*="/schwarz-lantern-"] { width: min(34rem, 100%); }
+.note-reading .notation-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: .25em clamp(1em, 6vw, 5em);
+  margin: 1em 0;
+}
+.note-reading .notation-list dd { margin: 0; }
 .note-reading figcaption { margin-top: .4rem; color: var(--text-secondary); font-size: .9rem; }
 .note-reading .figure-panels {
   display: grid;
@@ -103,6 +110,19 @@
 .note-reading .figure-panels:has(img[src*="/exp-map-"]) {
   grid-template-columns: minmax(0, 1fr) 20% minmax(0, 1fr);
   gap: 1%;
+}
+.note-reading .figure-panels:has(img[src*="/schwarz-10-"]) {
+  max-width: 37em;
+  gap: 1em 5%;
+  align-items: start;
+}
+.note-reading .figure-panels:has(img[src*="/schwarz-10-"]) figcaption { font-size: inherit; }
+@media (max-width: 680px) {
+  .note-reading .figure-panels:has(img[src*="/schwarz-10-"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    max-width: 19em;
+  }
 }
 .note-reading .figure-group > figcaption { margin-top: .75rem; }
 @media (max-width: 480px) {

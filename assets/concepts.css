@@ -26,7 +26,7 @@
   max-height: min(48vh, 28rem); overflow-y: auto; padding: 0 .5rem .75rem 0;
   margin-bottom: 1.6rem; border-bottom: 1px solid var(--border-accent);
 }
-#resultCount, .result-source, .entry-scope { color: var(--text-secondary); }
+#resultCount, .result-source, .source-section { color: var(--text-secondary); }
 #resultCount { font-size: .94rem; }
 #conceptResults { list-style: none; padding: 0; }
 #conceptResults > li { padding: .7rem 0; border-bottom: 1px solid var(--border-accent); }
@@ -35,7 +35,7 @@
 .result-sources summary { width: fit-content; color: var(--text-secondary); }
 .result-sources ul { list-style: none; padding-inline-start: 1rem; }
 .result-sources li { padding-top: .4rem; }
-.result-sources .entry-scope { margin-top: .2rem; }
+.result-sources .source-section { margin-top: .2rem; }
 .result-title { font-size: 1.05rem; font-weight: 600; text-decoration: none; }
 .result-title:is(:hover,:focus-visible) { text-decoration: underline; }
 .result-source { font-size: .9rem; margin-top: .15rem; }

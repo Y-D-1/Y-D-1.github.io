@@ -574,7 +574,7 @@
     },
     {
       "slug": "topology",
-      "title": "拓扑学(H)（部分）",
+      "title": "拓扑学(H)（点集拓扑部分）",
       "type": "notes",
       "branch": "几何与拓扑",
       "year": "2025",
@@ -590,12 +590,6 @@
           "order": 2,
           "title": "重要拓扑性质",
           "url": "/notes/topology/chapter-02.html#chapter-02"
-        },
-        {
-          "number": 3,
-          "order": 3,
-          "title": "闭曲面的分类定理（一）",
-          "url": "/notes/topology/chapter-03.html#chapter-03"
         }
       ],
       "url": "/notes/topology/",
@@ -820,7 +814,7 @@
     },
     {
       "slug": "pde",
-      "title": "偏微分方程现代理论（部分）",
+      "title": "偏微分方程现代理论",
       "type": "notes",
       "branch": "微分方程与数值方法",
       "year": "2026",
@@ -866,6 +860,30 @@
           "order": 7,
           "title": "调和方程",
           "url": "/notes/pde/chapter-07.html#chapter-07"
+        },
+        {
+          "number": 7,
+          "order": 8,
+          "title": "热方程",
+          "url": "/notes/pde/chapter-08.html#chapter-08"
+        },
+        {
+          "number": 8,
+          "order": 9,
+          "title": "波动方程",
+          "url": "/notes/pde/chapter-09.html#chapter-09"
+        },
+        {
+          "number": 9,
+          "order": 10,
+          "title": "Sobolev 空间",
+          "url": "/notes/pde/chapter-10.html#chapter-10"
+        },
+        {
+          "number": 10,
+          "order": 11,
+          "title": "Laplace 算子的特征值",
+          "url": "/notes/pde/chapter-11.html#chapter-11"
         }
       ],
       "url": "/notes/pde/",

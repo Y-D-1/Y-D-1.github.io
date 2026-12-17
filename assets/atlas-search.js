@@ -37,7 +37,7 @@ async function load() {
     concepts: concepts.map(group => ({...group, titleKey: normalize(group.title),
       entries: group.entries.map(entry => {
         const topicTitle = topicTitles.get(entry.atlasUrl.split("#")[0]) || group.topicTitle;
-        const contextKey = normalize([topicTitle, entry.course, entry.chapter, entry.section, entry.scope].join(" "));
+        const contextKey = normalize([topicTitle, entry.course, entry.chapter, entry.section].join(" "));
         const labelKey = normalize(entry.label);
         return {...entry, topicTitle, contextKey, labelKey, key: contextKey + labelKey + normalize(entry.text)};
       })}))

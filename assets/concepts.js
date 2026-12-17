@@ -95,7 +95,7 @@
     for (const entry of group.entries) {
       const li = element("li");
       li.append(link(entry.atlasUrl, displayLabel(entry.course + " · " + entry.label)));
-      if (entry.scope || entry.section) li.append(element("p", displayLabel(entry.scope || entry.section), "entry-scope"));
+      if (entry.section) li.append(element("p", displayLabel(entry.section), "source-section"));
       list.append(li);
     }
     details.append(list);

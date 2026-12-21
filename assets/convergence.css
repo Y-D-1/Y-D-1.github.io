@@ -2,7 +2,7 @@
   container-type: inline-size;
   color: var(--note-ink);
 }
-.interactive-convergence > img { display: none; }
+.interactive-convergence > :is(img, picture) { display: none; }
 .interactive-convergence:target { outline: none; }
 .convergence-map {
   display: grid;
@@ -97,6 +97,6 @@
   }
 }
 @media print {
-  .interactive-convergence > img { display: inline-block; }
+  .interactive-convergence > :is(img, picture) { display: inline-block; }
   .convergence-map, .relation-hint, .relation-panels { display: none; }
 }

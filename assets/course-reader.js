@@ -1,8 +1,7 @@
 (() => {
   "use strict";
   const book = document.querySelector(".course-book");
-  const sidebar = document.querySelector(".reader-sidebar");
-  const directory = sidebar?.querySelector("#reader-directory");
+  const directory = document.getElementById("reader-directory");
 
   function fragmentId(hash) {
     try {
@@ -119,11 +118,11 @@
     activeLink?.removeAttribute("aria-current");
     activeLink = link;
     link.setAttribute("aria-current", "location");
-    if (!mobile.matches && directory.open) {
-      const bounds = sidebar.getBoundingClientRect();
+    if (!mobile.matches && directory.open && !directory.inert) {
+      const bounds = directory.getBoundingClientRect();
       const highlight = link.getBoundingClientRect();
-      if (highlight.height && highlight.bottom > bounds.bottom) sidebar.scrollTop += highlight.bottom - bounds.bottom;
-      else if (highlight.height && highlight.top < bounds.top) sidebar.scrollTop += highlight.top - bounds.top;
+      if (highlight.height && highlight.bottom > bounds.bottom) directory.scrollTop += highlight.bottom - bounds.bottom;
+      else if (highlight.height && highlight.top < bounds.top) directory.scrollTop += highlight.top - bounds.top;
     }
   }
   function schedule() {

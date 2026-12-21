@@ -40,16 +40,17 @@
       trigger.setAttribute("aria-expanded", "true");
       // The course reader tracks headings only while its directory is open.
       directory.dispatchEvent(new Event("reader:open"));
+      if (directory.inert) return;
       const active = directory.querySelector('a[aria-current="location"]') ||
         directory.querySelector('a[aria-current="page"]');
       if (active) {
         for (let node = active.parentElement; node && node !== directory; node = node.parentElement) {
           if (node.matches("details")) node.open = true;
         }
-        const box = sidebar.getBoundingClientRect();
+        const box = directory.getBoundingClientRect();
         const row = active.getBoundingClientRect();
-        sidebar.scrollTop += row.top - box.top - (box.height - row.height) / 2;
-      } else sidebar.scrollTop = 0;
+        directory.scrollTop += row.top - box.top - (box.height - row.height) / 2;
+      } else directory.scrollTop = 0;
     }
 
     function createDrawer() {
@@ -83,6 +84,7 @@
       });
       window.addEventListener("pagehide", closeDrawer);
       article.addEventListener("reader:change", closeDrawer);
+      article.addEventListener("reader:find", closeDrawer);
     }
 
     function fit() {
@@ -131,9 +133,17 @@
     let offset;
     let marker;
     function align() {
-      if (!pinnedTarget?.isConnected) return;
+      if (!(pinnedTarget?.startContainer ?? pinnedTarget)?.isConnected) return;
       if (offset != null) {
-        const delta = pinnedTarget.getBoundingClientRect().top - offset;
+        const rect = pinnedTarget.getBoundingClientRect();
+        const math = pinnedTarget.startContainer?.parentElement?.closest(".math.display, .math.wide-formula");
+        if (math && math.scrollWidth > math.clientWidth) {
+          const box = math.getBoundingClientRect();
+          if (rect.left < box.left || rect.right > box.right) {
+            math.scrollLeft += rect.left - box.left - Math.max(0, (box.width - rect.width) / 2);
+          }
+        }
+        const delta = rect.top - offset;
         if (Math.abs(delta) > 1) window.scrollBy({top: delta, behavior: "instant"});
       } else {
         pinnedTarget.scrollIntoView({block: "start", behavior: "instant"});
@@ -182,6 +192,13 @@
     article.addEventListener("load", alignAnchor, true);
     window.addEventListener("load", alignAnchor);
     window.addEventListener("hashchange", () => trackAnchor());
+    // A search match can sit deep inside a long proof. Pin its exact line as the
+    // surrounding formulas settle, without adding an entry to browser history.
+    article.addEventListener("reader:find", event => {
+      pinnedTarget = event.detail;
+      offset = Math.max(85, innerHeight * .32);
+      alignAnchor();
+    });
     article.addEventListener("reader:change", event => trackAnchor(event.detail.position, true));
     document.addEventListener("notes:typeset", alignAnchor, true);
     if (performance.getEntriesByType("navigation")[0]?.type !== "back_forward") trackAnchor();

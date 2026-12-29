@@ -2,18 +2,6 @@
   "use strict";
   const article = document.querySelector("article.note-reading");
   if (!article) return;
-  // Give atlas subheadings shareable fragments before restoring an incoming link.
-  // Use the first permanent reference in each section, independent of its order.
-  function labelSections() {
-    if (article.id !== "atlasArticle") return;
-    for (const heading of article.querySelectorAll(".atlas-topic > h3")) {
-      const topic = heading.parentElement;
-      const ref = topic.id || topic.querySelector("[id]")?.id;
-      if (ref && !heading.id) heading.id = "heading-" + ref;
-    }
-  }
-  labelSections();
-  article.addEventListener("reader:change", labelSections);
   const directory = document.getElementById("reader-directory");
   if (directory) {
     const mobile = matchMedia("(max-width: 780px), (max-width: 960px) and (pointer: coarse)");
@@ -112,8 +100,7 @@
   const inlineFormulas = new WeakMap();
   let frame = 0;
 
-  const units = article.matches(".course-book") ? ".course-chapter > *"
-    : article.id === "atlasArticle" ? ".atlas-unit, .atlas-intro" : "";
+  const units = article.matches(".course-book") ? ".course-chapter > *" : "";
   if (units) maintainFragment();
 
   let closedBeforePrint = [];
@@ -171,7 +158,7 @@
         marker.setAttribute("data-reader-target", "");
       }
       if (position) {
-        pinnedTarget = article.querySelectorAll(".course-chapter > *, .atlas-unit, .atlas-topic > h3")[position.block];
+        pinnedTarget = article.querySelectorAll(units)[position.block];
         offset = position.top;
         if (!pinnedTarget) window.scrollTo({top: position.y, behavior: "instant"});
       } else if (changed && !pinnedTarget) {

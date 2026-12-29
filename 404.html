@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#ffffff" id="themeColorMeta">
   <meta name="robots" content="noindex">
   <script>
+    // Old topic bookmarks now lead to the course library.
+    if (location.pathname === "/notes/concepts" || location.pathname.startsWith("/notes/concepts/")) {
+      location.replace("/notes/");
+    }
     // GitHub Pages serves this page for old shared PDF URLs. Keep page and destination fragments.
     if (location.pathname.startsWith("/files/")) {
       const editions = {
@@ -42,7 +46,7 @@
   <link rel="stylesheet" href="/assets/site.css?v=9abbab20585a">
   <noscript><style>.section { opacity: 1; transform: none; }</style></noscript>
   <script src="/assets/background.js" async fetchpriority="low"></script>
-  <script src="/assets/site.js?v=2037b7b5b709" defer></script>
+  <script src="/assets/site.js?v=e22e3f934aa2" defer></script>
 </head>
 <body class="modern-site">
   <div class="site-cursor" aria-hidden="true">

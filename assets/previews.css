@@ -29,10 +29,10 @@ html:has(.reference-preview[open]) { overflow: hidden; overscroll-behavior: none
 }
 .reference-preview a { color: inherit; text-underline-offset: .2em; }
 .reference-preview > header a,
-.reference-preview .atlas-source { color: var(--text-secondary); font: .88rem/1.6 system-ui, sans-serif; }
+.reference-preview .comparison-source { color: var(--text-secondary); font: .88rem/1.6 system-ui, sans-serif; }
 .reference-preview > header a { padding-block: .6rem; }
-.reference-preview :is(header, .atlas-source) a { text-decoration: none; }
-.reference-preview :is(header, .atlas-source) a:hover,
+.reference-preview :is(header, .comparison-source) a { text-decoration: none; }
+.reference-preview :is(header, .comparison-source) a:hover,
 .reference-preview .note-reading button { text-decoration: underline; text-underline-offset: .25em; }
 .reference-preview button { background: transparent; border: 0; color: inherit; font: inherit; cursor: pointer; }
 .reference-preview > header button { width: 2.75rem; height: 2.75rem; margin-right: -.8rem; font: 1.55rem/1 sans-serif; }
@@ -44,10 +44,10 @@ html:has(.reference-preview[open]) { overflow: hidden; overscroll-behavior: none
 .reference-preview .note-reading:focus-visible { outline: 1px dotted var(--border-accent); outline-offset: -3px; }
 .reference-preview .note-reading .theorem-block { margin: .85rem 0 0; border: 0; padding: 0; }
 .reference-preview .note-reading > :first-child,
-.reference-preview .comparison .atlas-source { margin-top: 0; }
+.reference-preview .comparison .comparison-source { margin-top: 0; }
 .reference-preview .note-reading > :last-child { margin-bottom: 0; }
 .reference-preview .comparison { border-top: 1px solid var(--border); margin-top: 1.25rem; padding-top: 1.25rem; }
-.reference-preview .comparison .atlas-source a { color: var(--note-ink); font-weight: 600; }
+.reference-preview .comparison .comparison-source a { color: var(--note-ink); font-weight: 600; }
 @media (max-width: 600px) {
   .reference-preview { max-height: 86dvh; }
   .reference-preview > header { gap: .6rem; padding-block: .35rem; }

@@ -1,4 +1,4 @@
-// Find within the current article, independently of the library and atlas indexes.
+// Find within the current article, independently of the library search.
 (() => {
   "use strict";
   const directory = document.getElementById("reader-directory");
@@ -50,7 +50,7 @@
       if (node.nodeType === Node.TEXT_NODE) {
         text = node.data;
       } else if (node.nodeType === Node.ELEMENT_NODE) {
-        if (node.matches("nav, summary, button, script, style, svg, [hidden], .permalink, .concept-backlink, .atlas-source")) return;
+        if (node.matches("nav, summary, button, script, style, svg, [hidden], .permalink, .concept-backlink")) return;
         if (!node.matches(".katex")) {
           const block = node.matches("section, div, h2, h3, h4, h5, p, li, dt, dd, td, th, figcaption, br");
           if (block) row = null;
@@ -270,7 +270,6 @@
   const article = content?.querySelector("article.note-reading");
   if (!directory || !article || !/^https?:$/.test(location.protocol)) return;
 
-  const atlas = article.id === "atlasArticle";
   const canonical = document.querySelector('link[rel="canonical"]');
   const companionSelector = '.reader-editions a[href^="/notes/"]';
   const companion = document.querySelector(companionSelector);
@@ -283,9 +282,8 @@
     if (link.origin !== location.origin) continue;
     const path = pathOf(link);
     pages.add(path);
-    if (!atlas) directoryLinks.push({link, path, hash: link.hash});
+    directoryLinks.push({link, path, hash: link.hash});
   }
-  if (atlas) pages.add("/notes/concepts/");
   if (pages.size < 2) return;
 
   const pending = new Map();
@@ -346,8 +344,7 @@
     if (visit !== revision) return;
     const doc = new DOMParser().parseFromString(text, "text/html");
     const next = doc.querySelector(".reader-content > article.note-reading");
-    if (!next || !doc.title || (atlas ? next.id !== "atlasArticle" :
-        !next.dataset.course || next.dataset.course !== article.dataset.course)) {
+    if (!next || !doc.title || !next.dataset.course || next.dataset.course !== article.dataset.course) {
       throw Error("Unexpected chapter");
     }
     const needs = [];
@@ -374,7 +371,7 @@
   }
   let key = entry();
   function remember() {
-    const blocks = article.querySelectorAll(".course-chapter > *, .atlas-unit, .atlas-topic > h3");
+    const blocks = article.querySelectorAll(".course-chapter > *");
     // A paragraph or the space between formulas often has no id. The ordinal of
     // the nearest block is stable while the browser is estimating offscreen heights.
     let low = 0, high = blocks.length;
@@ -586,16 +583,10 @@
     const course = plain(document.querySelector(".reader-heading h1"));
     const number = plain(document.querySelector(".reader-chapter-link.current-chapter .reader-chapter-number"));
     const heading = plain((chapter || article).querySelector("h2"));
-    const source = block?.closest(".atlas-unit")?.querySelector(".atlas-source a");
-    const where = [course, [number, heading].filter(Boolean).join(" "), plain(source)];
+    const where = [course, [number, heading].filter(Boolean).join(" ")];
     if (block) {
       const answer = block.closest(".exercise-answer");
-      // The atlas remaps anchors but keeps the book's original data-for.
-      let owner = answer && document.getElementById(answer.dataset.for);
-      if (answer && !owner) {
-        owner = answer.previousElementSibling;
-        while (owner && owner.dataset.kind !== "exercise") owner = owner.previousElementSibling;
-      }
+      const owner = answer && document.getElementById(answer.dataset.for);
       if (owner) {
         where.push(titleOf(owner), "解答");
       } else if (block.dataset.kind === "proof") {

@@ -29,7 +29,7 @@
     here = location.pathname.replace(/index\.html$/, "");
     for (const link of article.querySelectorAll('a[href^="/notes/"][href*="#"]')) {
       if (!link.hash || link.pathname === here ||
-          link.closest("nav, .atlas-source, .workbook-link, .permalink, .footnote-back")) continue;
+          link.closest("nav, .workbook-link, .permalink, .footnote-back")) continue;
       link.setAttribute("aria-haspopup", "dialog");
     }
     if (navigator.connection?.saveData) return;
@@ -91,7 +91,10 @@
   async function display(link) {
     const current = ++version;
     const href = link.getAttribute("href");
-    heading.textContent = link.classList.contains("concept-backlink") ? "对照定义" : "引用";
+    const comparison = link.dataset.comparison;
+    heading.textContent = comparison ? "对照定义" : "引用";
+    // Each definition in a comparison already links to its own source.
+    original.hidden = Boolean(comparison);
     original.href = href;
     body.textContent = "正在加载…";
     body.setAttribute("aria-busy", "true");
@@ -100,11 +103,11 @@
       const excerpts = await load("high");
       if (current !== version || !panel.open) return;
       // Only static, same-origin HTML generated from the typeset notes.
-      const [title, markup] = excerpts[href];
+      const [title, markup] = excerpts[comparison ? "compare:" + comparison : href];
       heading.innerHTML = title;
       body.innerHTML = markup;
       const id = link.closest("[data-kind]")?.id;
-      for (const course of body.querySelectorAll(".comparison .atlas-source a")) {
+      for (const course of body.querySelectorAll(".comparison-source a")) {
         if (course.pathname === here && decodeURIComponent(course.hash.slice(1)) === id) {
           course.setAttribute("aria-current", "location");
           course.after(" · 当前");

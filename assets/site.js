@@ -33,8 +33,7 @@
 
     // A brief pause on a chapter, including a nested formula, signals intent.
     // Do not intercept clicks or change history. Hash links stay in the current page.
-    const targets = ".reader-toc a, .reader-next a, .atlas-tree a, .atlas-next a, " +
-      ".library-course a, .concept-entry, .related-chapters a, .reader-editions a";
+    const targets = ".reader-toc a, .reader-next a, .library-course a, .related-chapters a, .reader-editions a";
     let timer;
     let hovered;
     function cancel() {

@@ -266,7 +266,7 @@
 .course-book .course-chapter:is(:target, [data-reader-target]) { outline: none; }
 .reader-toc .current-chapter { font-weight: 650; color: var(--note-ink); }
 .reader-toc a[aria-current="location"] { border-color: var(--note-ink); color: var(--note-ink); background: var(--bg-secondary); }
-.directory-toggle, .atlas-sections { display: none; }
+.directory-toggle { display: none; }
 html:has(.reader-drawer[open]) { overflow: hidden; overscroll-behavior: none; }
 @media (max-width: 780px), (max-width: 960px) and (pointer: coarse) {
   .is-reader .navbar.is-hidden { transform: none; }
@@ -305,18 +305,14 @@ html:has(.reader-drawer[open]) { overflow: hidden; overscroll-behavior: none; }
   .reader-drawer .chapter-results button { font-size: 1rem; }
   .reader-drawer #reader-directory > summary { display: none; }
   .reader-drawer #reader-directory > nav { max-height: none; overflow: visible; }
-  .reader-drawer .reader-toc a, .reader-drawer .atlas-tree a { font-size: 1rem; padding-block: .73rem; }
-  .reader-drawer .reader-branch a, .reader-drawer .atlas-sections a { font-size: .96rem; }
-  .reader-drawer .atlas-sections { display: block; }
-  .reader-drawer .atlas-tree [aria-current="location"] {
-    color: var(--note-ink); font-weight: 600; box-shadow: inset 2px 0 currentColor; background: var(--bg-secondary);
-  }
+  .reader-drawer .reader-toc a { font-size: 1rem; padding-block: .73rem; }
+  .reader-drawer .reader-branch a { font-size: .96rem; }
 }
 @media print { .reader-drawer[open], .directory-toggle { display: none; } }
 
 /* Keep layout local to the portion of the book being read. */
 @media screen {
-  .atlas-unit, .course-chapter > .theorem-block {
+  .course-chapter > .theorem-block {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 12rem;
   }

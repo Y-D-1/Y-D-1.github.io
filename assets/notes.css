@@ -25,7 +25,6 @@ a.notes-trail:hover, .notes-trail a:hover { text-decoration: underline; }
   font: 600 clamp(1.5rem, 2.8vw, 2.05rem)/1.25 var(--notes-serif);
   text-wrap: balance;
 }
-.notes-page-lead { color: var(--text-secondary); line-height: 1.75; }
 .notes-search { width: min(100%, 21rem); min-width: 0; justify-self: end; }
 .notes-search-row {
   display: flex;
@@ -49,7 +48,7 @@ a.notes-trail:hover, .notes-trail a:hover { text-decoration: underline; }
   outline: 2px solid var(--text-primary);
   outline-offset: 2px;
 }
-.search-results { justify-self: end; font-size: .94rem; color: var(--text-muted); }
-.notes-shell [hidden] { display: none; }
+.search-results { grid-column: 2; justify-self: end; font-size: .94rem; color: var(--text-muted); }
+.search-results:empty, .notes-shell [hidden] { display: none; }
 .notes-shell mark { color: var(--bg-primary); background: var(--text-primary); }
 .notes-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

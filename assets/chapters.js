@@ -488,3 +488,186 @@
   });
   window.addEventListener("pagehide", cancel);
 })();
+
+// Reader actions stay local. A feedback draft leaves the page only when the
+// reader explicitly opens a mail client or copies it.
+(() => {
+  "use strict";
+  const article = document.querySelector(".reader-content > article.note-reading");
+  if (!article) return;
+  const email = "jp20103117@163.com";
+  const timers = new WeakMap();
+
+  function button(label, name) {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = name;
+    el.textContent = label;
+    return el;
+  }
+
+  function showDialog(title, opener) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "reader-dialog";
+    dialog.setAttribute("aria-label", title);
+    const header = document.createElement("header");
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    const close = button("×", "reader-dialog-close");
+    close.setAttribute("aria-label", "关闭");
+    close.addEventListener("click", () => dialog.close());
+    header.append(heading, close);
+    dialog.append(header);
+    const cursor = document.querySelector(".site-cursor");
+    const home = cursor?.parentElement;
+    if (cursor) dialog.append(cursor);
+    document.body.append(dialog);
+    const dismiss = () => dialog.close();
+    window.addEventListener("pagehide", dismiss);
+    article.addEventListener("reader:change", dismiss);
+    dialog.addEventListener("close", () => {
+      window.removeEventListener("pagehide", dismiss);
+      article.removeEventListener("reader:change", dismiss);
+      if (cursor && cursor.parentElement === dialog) (home.isConnected ? home : document.body).prepend(cursor);
+      dialog.remove();
+      if (opener.isConnected) opener.focus({preventScroll: true});
+    });
+    return dialog;
+  }
+
+  async function copy(trigger, text) {
+    const initial = trigger.dataset.label || trigger.textContent;
+    trigger.dataset.label = initial;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      if (!trigger.isConnected) return;
+      // A blocked clipboard or a non-secure local preview can still copy the exact text.
+      const field = document.createElement("textarea");
+      field.readOnly = true;
+      field.value = text;
+      field.setAttribute("aria-label", "待复制内容");
+      field.className = "copy-buffer";
+      (trigger.closest("dialog") || document.body).append(field);
+      field.focus({preventScroll: true});
+      field.select();
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch { /* offer manual selection */ }
+      field.remove();
+      if (!copied) {
+        const dialog = showDialog("手动复制", trigger);
+        field.removeAttribute("class");
+        field.rows = 8;
+        dialog.append(field);
+        dialog.showModal();
+        field.focus();
+        field.select();
+        return;
+      }
+      trigger.focus({preventScroll: true});
+    }
+    clearTimeout(timers.get(trigger));
+    trigger.setAttribute("aria-live", "polite");
+    trigger.textContent = "已复制";
+    timers.set(trigger, setTimeout(() => { trigger.textContent = initial; }, 1700));
+  }
+
+  // Use only the accessible math text once, without permalink or control labels.
+  function plain(node) {
+    if (!node) return "";
+    const clone = node.cloneNode(true);
+    clone.querySelectorAll(".katex-html, button, .permalink, .concept-backlink").forEach(el => el.remove());
+    return clone.textContent.replace(/\s+/g, " ").trim();
+  }
+  const titleOf = block => plain(block?.querySelector(":scope > .theorem-title > strong"));
+
+  function reference(block) {
+    const chapter = article.querySelector(".course-chapter");
+    const course = plain(document.querySelector(".reader-heading h1"));
+    const number = plain(document.querySelector(".reader-chapter-link.current-chapter .reader-chapter-number"));
+    const heading = plain((chapter || article).querySelector("h2"));
+    const source = block?.closest(".atlas-unit")?.querySelector(".atlas-source a");
+    const where = [course, [number, heading].filter(Boolean).join(" "), plain(source)];
+    if (block) {
+      const answer = block.closest(".exercise-answer");
+      // The atlas remaps anchors but keeps the book's original data-for.
+      let owner = answer && document.getElementById(answer.dataset.for);
+      if (answer && !owner) {
+        owner = answer.previousElementSibling;
+        while (owner && owner.dataset.kind !== "exercise") owner = owner.previousElementSibling;
+      }
+      if (owner) {
+        where.push(titleOf(owner), "解答");
+      } else if (block.dataset.kind === "proof") {
+        let prior = block.previousElementSibling;
+        while (prior && !prior.matches("h2, h3, h4, .theorem-block")) prior = prior.previousElementSibling;
+        where.push(titleOf(prior), titleOf(block) || "证明");
+      } else {
+        where.push(titleOf(block));
+      }
+    }
+    const url = new URL(document.querySelector('link[rel="canonical"]')?.href || location.href);
+    url.search = "";
+    url.hash = block?.id || chapter?.id || "";
+    return {label: where.filter(Boolean).join(" · "), url: url.href};
+  }
+
+  function report(trigger, block) {
+    const {label, url} = reference(block);
+    const dialog = showDialog("勘误反馈", trigger);
+    const context = document.createElement("p");
+    context.className = "report-context";
+    context.textContent = label;
+    const note = document.createElement("textarea");
+    note.rows = 5;
+    note.placeholder = "哪里有误？建议如何修改？";
+    note.setAttribute("aria-label", "勘误内容");
+    note.required = true;
+    note.autofocus = true;
+    const footer = document.createElement("footer");
+    const address = document.createElement("span");
+    address.textContent = email;
+    const duplicate = button("复制反馈", "reader-action");
+    const mail = document.createElement("a");
+    mail.textContent = "打开邮箱";
+    mail.href = "mailto:" + email;
+    mail.className = "reader-action";
+    const draft = () => [label, url, "", note.value.trim()].join("\n");
+    function valid() {
+      note.setCustomValidity(note.value.trim() ? "" : "请填写勘误内容");
+      return note.reportValidity();
+    }
+    duplicate.addEventListener("click", () => { if (valid()) copy(duplicate, draft()); });
+    mail.addEventListener("click", event => {
+      if (!valid()) {
+        event.preventDefault();
+        return;
+      }
+      mail.href = "mailto:" + email + "?subject=" + encodeURIComponent("勘误 · " + label)
+        + "&body=" + encodeURIComponent(draft().replace(/\n/g, "\r\n"));
+    });
+    footer.append(address, duplicate, mail);
+    dialog.append(context, note, footer);
+    dialog.showModal();
+  }
+
+  function attachFeedback() {
+    for (const title of article.querySelectorAll(".theorem-block[id] > .theorem-title")) {
+      const entry = button("勘误", "reader-action entry-report");
+      entry.setAttribute("aria-haspopup", "dialog");
+      title.append(entry);
+    }
+  }
+  const page = button("勘误反馈", "reader-action chapter-report");
+  page.setAttribute("aria-haspopup", "dialog");
+  document.querySelector(".reader-crumbs")?.append(page);
+  page.addEventListener("click", () => report(page));
+  article.addEventListener("reader:change", attachFeedback);
+  attachFeedback();
+  document.addEventListener("click", event => {
+    const trigger = event.target.closest("button.copy-tex, button.entry-report");
+    if (!trigger) return;
+    if (trigger.classList.contains("copy-tex")) copy(trigger, trigger.dataset.tex);
+    else report(trigger, trigger.closest(".theorem-block"));
+  });
+})();

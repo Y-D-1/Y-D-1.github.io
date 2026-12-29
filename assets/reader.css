@@ -321,3 +321,58 @@ html:has(.reader-drawer[open]) { overflow: hidden; overscroll-behavior: none; }
     contain-intrinsic-block-size: auto 12rem;
   }
 }
+
+/* Keep the print layout untouched. Leave the right edge free for the source action. */
+.reader-action, .note-reading .theorem-title .copy-tex {
+  appearance: none; border: 0; border-radius: 0; padding: 0; color: var(--text-secondary);
+  font: 400 .87rem/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  background: transparent; text-decoration: underline; text-underline-offset: .22em;
+  white-space: nowrap;
+}
+.reader-action:is(:hover, :focus-visible), .note-reading .theorem-title .copy-tex:is(:hover, :focus-visible) { color: var(--note-ink); }
+.reader-action:focus-visible, .copy-tex:focus-visible, .reader-dialog button:focus-visible {
+  outline: 1px solid var(--note-ink); outline-offset: 3px;
+}
+.chapter-report { margin-inline-start: auto; }
+.exercise > .theorem-title { position: relative; padding-inline-end: 4.4rem; }
+.note-reading .theorem-title .copy-tex {
+  position: absolute; inset-block-start: 0; inset-inline-end: 0; line-height: 1.62rem;
+  min-width: 3.5rem; text-align: right;
+}
+.entry-report { margin-inline-start: .2rem; }
+@media (hover: hover) and (pointer: fine) {
+  .theorem-block:not(:hover, :focus-within) > .theorem-title .entry-report { opacity: 0; }
+}
+@media (pointer: coarse) {
+  .theorem-title :is(.entry-report, .copy-tex)::before { content: ""; position: absolute; inset: -.42rem -.2rem; }
+  .entry-report { position: relative; }
+}
+.copy-buffer { position: fixed; inset: 0 auto auto 0; width: 1px; height: 1px; opacity: 0; font-size: 16px; }
+html:has(.reader-dialog[open]) { overflow: hidden; }
+.reader-dialog {
+  width: min(34rem, calc(100% - 2rem)); max-width: none; max-height: 88dvh;
+  margin: auto; padding: clamp(1.1rem, 4vw, 1.7rem); color: var(--note-ink); background: var(--bg-primary);
+  border: 1px solid var(--border-accent); overscroll-behavior: contain;
+}
+.reader-dialog::backdrop { background: rgb(0 0 0 / 40%); }
+.has-custom-cursor .reader-dialog::backdrop { cursor: none; }
+.reader-dialog :is(header, footer) { display: flex; align-items: center; gap: .75rem 1.15rem; }
+.reader-dialog h2 { flex: 1; font: 600 1.2rem/1.5 system-ui, sans-serif; }
+.reader-dialog-close { border: 0; color: inherit; background: none; width: 44px; height: 44px; margin: -.6rem -.7rem -.6rem 0; font: 400 1.55rem/1 system-ui, sans-serif; }
+.reader-dialog :is(p, footer) { font-size: .92rem; line-height: 1.6; color: var(--text-secondary); }
+.reader-dialog .report-context { margin: .7rem 0 0; overflow-wrap: anywhere; }
+.reader-dialog textarea:not(.copy-buffer) {
+  display: block; width: 100%; margin: 1.15rem 0 0; padding: .7rem .8rem; resize: vertical;
+  border: 1px solid var(--border-accent); border-radius: 0; font: 400 max(1rem,16px)/1.6 system-ui, sans-serif;
+  color: inherit; background: var(--bg-primary);
+}
+.reader-dialog textarea:focus { outline: 1px solid var(--note-ink); outline-offset: -1px; }
+.reader-dialog footer { flex-wrap: wrap; justify-content: flex-end; margin-top: 1rem; }
+.reader-dialog footer span { margin-inline-end: auto; user-select: text; -webkit-user-select: text; }
+.reader-dialog .reader-action { font-size: .95rem; color: inherit; }
+.reader-dialog a.reader-action { color: var(--note-ink); }
+@media (max-width: 440px) { .reader-dialog footer span { flex-basis: 100%; } }
+@media print {
+  .reader-action, .copy-tex, .reader-dialog[open] { display: none; }
+  .exercise > .theorem-title { padding-inline-end: 0; }
+}
